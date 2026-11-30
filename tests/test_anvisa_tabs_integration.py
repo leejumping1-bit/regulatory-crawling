@@ -25,3 +25,4 @@ def test_anvisa_candidate_in_details_tab_marks_failed_revalidation(monkeypatch, 
     assert any('old wording' in x.value for x in details.text)
     assert any('new wording' in x.value for x in details.text)
     assert any('최신 여부 미확인' in x.value for x in details.caption)
+    assert any('발췌 표시' in x.value and '생략' in x.value for x in details.caption)

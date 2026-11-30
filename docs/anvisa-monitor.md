@@ -1,0 +1,5 @@
+# ANVISA English reference monitor
+
+The English PDF is a reference, not an amendment feed. Extracted normalized-text differences are bounded excerpts, not a complete legal comparison; page and section locations are not retained. The UI warns even for legacy comparisons without omission metadata.
+
+`--local` stages collection first, writes an error/in-progress status marker, then the ledger, version files and watermark, and finally the resulting status. Each replacement is atomic individually, not a multi-file transaction or concurrency lock. An interruption after the marker leaves the status unverified until a successful retry; readers may temporarily see mixed generations, and concurrent local writers are unsupported. An interruption before the marker leaves the old published generation untouched. There is no power-loss durability guarantee (no fsync). `--push` publishes the resulting files together in a Git commit; its remote branch update is atomic, and it checks for concurrent ANVISA changes. Neither route proves legal currency.

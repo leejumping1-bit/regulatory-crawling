@@ -194,3 +194,30 @@ def test_discovery_flags_english_pdf_linked_on_portuguese_site(monkeypatch):
     monkeypatch.setattr(anvisa, 'get', lambda url: (html.encode(), url))
     with pytest.raises(RuntimeError, match='found 2'):
         anvisa.fetch_pdf()
+
+
+def test_comparison_records_excerpt_and_omissions(tmp_path):
+    from collectors.anvisa import collect
+    fetch = lambda: (b"%PDF-fixture", "https://www.gov.br/anvisa/en/example.pdf")
+    old = " ".join(f"anchor{i} " * 15 + f"old{i}" for i in range(7))
+    new = " ".join(f"anchor{i} " * 15 + f"new{i}" for i in range(7))
+    collect(tmp_path, fetch, lambda _: old)
+    c = collect(tmp_path, fetch, lambda _: new)["row"]["anvisa_comparison"]
+    assert c["excerpt"] is True and c["omitted_changes"] == 2
+    assert json.loads((tmp_path / "state.json").read_text())["comparison"] == c
+
+def test_comparison_marks_character_truncation(tmp_path):
+    from collectors.anvisa import collect
+    fetch = lambda: (b"%PDF-fixture", "https://www.gov.br/anvisa/en/example.pdf")
+    collect(tmp_path, fetch, lambda _: "A" * 2000)
+    c = collect(tmp_path, fetch, lambda _: "B" * 2000)["row"]["anvisa_comparison"]
+    assert c["snippets"][0]["before_truncated"] and c["snippets"][0]["after_truncated"]
+
+def test_pt_candidate_discovery_handles_download_suffix(monkeypatch):
+    from collectors import anvisa
+    import pytest
+    pt = "https://www.gov.br/anvisa/pt-br/arquivos/rdc-751-2022-en.pdf/@@download/file"
+    html = f'<a href="{anvisa.FALLBACK}">RDC 751</a><a href="{pt}">RDC 751</a>'
+    monkeypatch.setattr(anvisa, "get", lambda url: (html.encode(), url))
+    with pytest.raises(RuntimeError, match="found 2"):
+        anvisa.fetch_pdf()

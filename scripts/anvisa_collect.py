@@ -37,7 +37,12 @@ def apply_row(ledger, row):
     if len(indexes) > 1:
         raise ValueError('duplicate ANVISA document')
     if indexes:
-        row = {**ledger[indexes[0]], **row, 'no': ledger[indexes[0]]['no']}
+        old = ledger[indexes[0]]
+        if old.get('summary') and old.get('summary_source') and not row.get('summary_source'):
+            row = {**row, 'summary': old['summary']}
+        elif row.get('summary') != old.get('summary'):
+            old = {k: v for k, v in old.items() if not k.startswith('summary_')}
+        row = {**old, **row, 'no': old['no']}
         ledger[indexes[0]] = row
     else:
         row['no'] = max((x.get('no', 0) for x in ledger), default=0) + 1
@@ -93,10 +98,13 @@ def main():
             if DIRECTORY.exists():
                 shutil.copytree(DIRECTORY, output)
             result = collect(output)
+            # A durable in-progress marker prevents readers seeing a fresh status
+            # if any of the following independent replacements is interrupted.
+            write_json(DIRECTORY / 'status.json', {'schema_version': 1, 'status': 'error', 'error': 'local publication interrupted or in progress'})
             if result.get('row'):
                 write_json(LEDGER, apply_row(read_ledger(), result['row']))
             changes = tree(output)
-            for name in sorted(changes, key=lambda n: (n == 'state.json', n)):
+            for name in sorted(changes, key=lambda n: (2 if n == 'status.json' else 1 if n == 'state.json' else 0, n)):
                 path = DIRECTORY / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 temporary = path.with_suffix(path.suffix + '.tmp')

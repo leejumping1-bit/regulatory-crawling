@@ -74,7 +74,7 @@ def fetch_pdf():
                 pt_english = (urlsplit(url).scheme == 'https'
                               and urlsplit(url).netloc == 'www.gov.br'
                               and urlsplit(url).path.startswith('/anvisa/pt-br/')
-                              and re.search(r'[-_]en\.pdf$', urlsplit(url).path, re.I))
+                              and re.search(r'[-_]en\.pdf(?:/@@(?:display|download)(?:-file)?/file)?$', urlsplit(url).path, re.I))
                 if is_pdf and is_target and (official(url) or pt_english):
                     url = re.sub(r'/@@(?:display|download)-file/file$', '/@@download/file', url)
                     if url == ALTERNATE.removesuffix('/@@download/file'):
@@ -167,12 +167,16 @@ def collect(directory, fetch=fetch_pdf, extract=extract_pdf):
             old_words, new_words = previous['text'].split(), text.split()
             matcher = difflib.SequenceMatcher(None, old_words, new_words, autojunk=False)
             snippets = []
-            for tag, i, j, k, l in matcher.get_opcodes():
-                if tag != 'equal':
-                    snippets.append({'before': ' '.join(old_words[max(0, i-12):min(len(old_words), j+12)])[:1600], 'after': ' '.join(new_words[max(0, k-12):min(len(new_words), l+12)])[:1600]})
-                    if len(snippets) == 5:
-                        break
-            comparison = {'before': snippets[0]['before'], 'after': snippets[0]['after'], 'snippets': snippets, 'previous': old_hash, 'current': text_hash, 'detected_at': now}
+            changes = [op for op in matcher.get_opcodes() if op[0] != 'equal']
+            for _, i, j, k, l in changes[:5]:
+                before = ' '.join(old_words[max(0, i-12):min(len(old_words), j+12)])
+                after = ' '.join(new_words[max(0, k-12):min(len(new_words), l+12)])
+                snippets.append({'before': before[:1600], 'after': after[:1600],
+                                 'before_truncated': len(before) > 1600, 'after_truncated': len(after) > 1600})
+            comparison = {'before': snippets[0]['before'], 'after': snippets[0]['after'], 'snippets': snippets,
+                          'excerpt': True, 'total_changes': len(changes), 'omitted_changes': max(0, len(changes)-len(snippets)),
+                          'location': 'normalized text; page/section not available',
+                          'previous': old_hash, 'current': text_hash, 'detected_at': now}
         if outcome != 'unchanged':
             versions = directory / 'versions'
             versions.mkdir(exist_ok=True)

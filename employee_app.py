@@ -527,6 +527,9 @@ with details_tab:
             comparison = selected_item.get("anvisa_comparison")
             if comparison:
                 st.caption("영문본 차이 후보 · 감지시각: " + str(comparison.get("detected_at", "")))
+                st.caption("발췌 표시: 최대 5개 차이와 각 1,600자까지 표시하며 나머지 원문과 차이는 생략될 수 있습니다. 페이지·조문 위치는 확인되지 않았습니다.")
+                if comparison.get("omitted_changes") is not None:
+                    st.caption("표시하지 않은 차이 구간: " + str(comparison["omitted_changes"]) + "개")
                 for snippet in comparison.get("snippets", []):
                     st.text("이전 원문: " + snippet.get("before", ""))
                     st.text("현재 원문: " + snippet.get("after", ""))
