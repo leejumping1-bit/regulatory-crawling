@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
@@ -34,18 +35,27 @@ def get(url):
     for _ in range(5):
         if not official(url):
             raise ValueError('untrusted source or redirect')
-        with requests.get(url, timeout=(15, 45), stream=True, allow_redirects=False, headers={'User-Agent': 'RegulatoryMonitor/1.0'}) as response:
-            if response.status_code in (301, 302, 303, 307, 308):
-                url = urljoin(url, response.headers['Location'])
-                continue
-            response.raise_for_status()
-            chunks, size = [], 0
-            for chunk in response.iter_content(65536):
-                size += len(chunk)
-                if size > MAX_BYTES:
-                    raise ValueError('response exceeds size limit')
-                chunks.append(chunk)
-            return b''.join(chunks), url
+        for attempt in range(3):
+            try:
+                with requests.get(url, timeout=(15, 45), stream=True, allow_redirects=False, headers={'User-Agent': 'RegulatoryMonitor/1.0'}) as response:
+                    if response.status_code in (301, 302, 303, 307, 308):
+                        url = urljoin(url, response.headers['Location'])
+                        break
+                    response.raise_for_status()
+                    chunks, size = [], 0
+                    for chunk in response.iter_content(65536):
+                        size += len(chunk)
+                        if size > MAX_BYTES:
+                            raise ValueError('response exceeds size limit')
+                        chunks.append(chunk)
+                    return b''.join(chunks), url
+            except (requests.exceptions.SSLError, requests.exceptions.ProxyError):
+                raise
+            except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as exc:
+                if attempt == 2:
+                    raise
+                print(f'ANVISA transient {type(exc).__name__} at {urlsplit(url).path}; retry {attempt + 1}/2', flush=True)
+                time.sleep(attempt + 1)
     raise ValueError('too many redirects')
 
 
