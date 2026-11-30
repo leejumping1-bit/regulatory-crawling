@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
   "status": "error",
-  "checked_at": "2026-11-30T03:31:05.363864+00:00",
+  "checked_at": "2026-11-30T03:46:40.713103+00:00",
   "error": "official reference discovery failed; manual review required: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
 }
