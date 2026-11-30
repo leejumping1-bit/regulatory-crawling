@@ -14,6 +14,7 @@ from pypdf import PdfReader
 
 LANDING = 'https://www.gov.br/anvisa/en/regulation-of-products/medical-devices'
 FALLBACK = 'https://www.gov.br/anvisa/en/rules-and-regulations/arquivos/rdc-751_2022.pdf/@@download/file'
+ALTERNATE = 'https://www.gov.br/anvisa/pt-br/assuntos/produtosparasaude/temas-em-destaque/arquivos/2024/rdc-751-2022-en.pdf/@@download/file'
 MAX_BYTES = 15 * 1024 * 1024
 
 
@@ -23,7 +24,7 @@ def official(url):
         path = unquote(u.path)
         return (u.scheme == 'https' and u.hostname == 'www.gov.br'
                 and u.port in (None, 443) and not u.username and not u.password
-                and path.startswith('/anvisa/en/') and '%' not in path
+                and (path.startswith('/anvisa/en/') or path == urlsplit(ALTERNATE).path) and '%' not in path
                 and '\\' not in path and all(part not in ('.', '..') for part in path.split('/')))
     except ValueError:
         return False
@@ -76,14 +77,32 @@ def fetch_pdf():
                               and re.search(r'[-_]en\.pdf$', urlsplit(url).path, re.I))
                 if is_pdf and is_target and (official(url) or pt_english):
                     url = re.sub(r'/@@(?:display|download)-file/file$', '/@@download/file', url)
+                    if url == ALTERNATE.removesuffix('/@@download/file'):
+                        url = ALTERNATE
                     candidates.add(url)
                 elif not is_pdf and official(url) and re.search(r'\b(?:archive|archives|arquivos|previous versions)\b', label, re.I):
                     if url not in seen and url not in pages:
                         pages.append(url)
+        if candidates == {FALLBACK, ALTERNATE}:
+            data, final = get(FALLBACK)
+            alternate, alternate_final = get(ALTERNATE)
+            if final != FALLBACK or alternate_final != ALTERNATE:
+                raise ValueError('known reference redirect changed; manual review required')
+            if not data.startswith(b'%PDF-') or not alternate.startswith(b'%PDF-'):
+                raise ValueError('linked reference is not a PDF')
+            extract_pdf(data)
+            extract_pdf(alternate)
+            if sha(data) != sha(alternate):
+                raise ValueError(f'conflict: canonical SHA-256 {sha(data)}, alternate SHA-256 {sha(alternate)}; manual review required')
+            return data, final
         if len(candidates) != 1:
             raise ValueError(f'expected one linked English reference, found {len(candidates)}')
         url = next(iter(candidates))
+        if url != FALLBACK:
+            raise ValueError('canonical link missing; replacement requires manual review')
         data, final = get(url)
+        if final != FALLBACK:
+            raise ValueError('canonical reference redirected; manual review required')
         if not data.startswith(b'%PDF-'):
             raise ValueError('linked reference is not a PDF')
         extract_pdf(data)
@@ -163,8 +182,8 @@ def collect(directory, fetch=fetch_pdf, extract=extract_pdf):
             # Retain the actual byte version even if only PDF metadata changed.
             (directory / 'versions' / (pdf_hash + '.pdf')).write_bytes(pdf)
         newstate = {'schema_version': 1, 'current': text_hash, 'previous': old_hash if outcome == 'candidate' else state.get('previous'), 'comparison': comparison, 'last_pdf_sha256': pdf_hash, 'url': url}
-        row = {'search_month': '2022-09', 'publish_date': '', 'original_issue_date': '2022-09-15', 'effective_date': '2023-03-01', 'publisher': 'ANVISA (Brazil)', 'doc_no': 'RDC 751/2022', 'title': 'RDC 751/2022 — Medical Devices (English reference)', 'scope': '의료기기', 'manufacturer_obligation': '', 'url': url, 'summary': '브라질 의료기기의 위험분류, 신고·허가, 표시 및 사용설명서 요건에 관한 영문 참고자료입니다. 원 규정은 2022-09-15 제정, 원래 시행일은 2023-03-01입니다. 영문 파일의 게시·수정일이나 이후 법령 개정일을 뜻하지 않습니다. 영문본 변경은 법령 개정의 증거가 아니며, 영문본이 변하지 않아도 법령은 개정될 수 있습니다.', 'anvisa_comparison': comparison}
-        status = {'schema_version': 1, 'status': 'ok', 'outcome': outcome, 'checked_at': now, 'pdf_sha256': pdf_hash, 'url': url}
+        row = {'search_month': comparison['detected_at'][:7] if comparison else '2022-09', 'publish_date': '', 'original_issue_date': '2022-09-15', 'effective_date': '2023-03-01', 'publisher': 'ANVISA (Brazil)', 'doc_no': 'RDC 751/2022', 'title': 'RDC 751/2022 — Medical Devices (English reference)', 'scope': '의료기기', 'manufacturer_obligation': '', 'url': url, 'summary': '브라질 의료기기의 위험분류, 신고·허가, 표시 및 사용설명서 요건에 관한 영문 참고자료입니다. 원 규정은 2022-09-15 제정, 원래 시행일은 2023-03-01입니다. 영문 파일의 게시·수정일이나 이후 법령 개정일을 뜻하지 않습니다. 영문본 변경은 법령 개정의 증거가 아니며, 영문본이 변하지 않아도 법령은 개정될 수 있습니다.', 'anvisa_comparison': comparison}
+        status = {'schema_version': 1, 'status': 'ok', 'outcome': outcome, 'checked_at': now, 'pdf_sha256': pdf_hash, 'pdf_bytes_changed': None if previous is None else pdf_hash != state.get('last_pdf_sha256'), 'url': url}
         write_json(directory / 'status.json', status)
         write_json(state_path, newstate)
         return {'status': outcome, 'row': row, 'status_data': status}

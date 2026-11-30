@@ -175,6 +175,13 @@ def monthly_report_date(item):
     from datetime import date
 
     publication = item.get("publish_date") or "-"
+    if item.get("publisher") == "ANVISA (Brazil)" and item.get("anvisa_comparison"):
+        detected = item["anvisa_comparison"].get("detected_at", "")[:10]
+        try:
+            date.fromisoformat(detected)
+        except (ValueError, TypeError):
+            return publication, " (감지일 미확인)"
+        return detected, " (감지일)"
     if item.get("publisher") not in {"MHRA", "MHRA (UK)"}:
         return publication, ""
     month = item.get("search_month")

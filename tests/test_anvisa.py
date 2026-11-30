@@ -1,6 +1,50 @@
 import json
 
 
+def test_known_duplicate_links_compare_and_keep_canonical(monkeypatch):
+    from collectors import anvisa
+    html = f'<a href="{anvisa.FALLBACK}">RDC 751</a><a href="{anvisa.ALTERNATE}">RDC 751</a>'
+    def get(url):
+        if url == anvisa.LANDING:
+            return html.encode(), url
+        return b'%PDF-same', url
+    monkeypatch.setattr(anvisa, 'get', get)
+    monkeypatch.setattr(anvisa, 'extract_pdf', lambda b: 'verified English text')
+    assert anvisa.fetch_pdf() == (b'%PDF-same', anvisa.FALLBACK)
+    def changed(url):
+        if url == anvisa.LANDING:
+            return html.encode(), url
+        return (b'%PDF-changed' if url == anvisa.ALTERNATE else b'%PDF-same'), url
+    monkeypatch.setattr(anvisa, 'get', changed)
+    import pytest
+    with pytest.raises(RuntimeError, match='conflict'):
+        anvisa.fetch_pdf()
+
+
+def test_changed_reference_uses_detection_month_and_retains_it_on_repeat(tmp_path):
+    from collectors.anvisa import collect
+    from app_logic import monthly_report_date
+    fetch = lambda: (b'%PDF-fixture', 'https://www.gov.br/anvisa/en/example.pdf')
+    collect(tmp_path, fetch, lambda _: 'original')
+    changed = collect(tmp_path, fetch, lambda _: 'changed')['row']
+    repeated = collect(tmp_path, fetch, lambda _: 'changed')['row']
+    detected = changed['anvisa_comparison']['detected_at'][:10]
+    assert changed['search_month'] == detected[:7] == repeated['search_month']
+    assert monthly_report_date(changed) == (detected, ' (감지일)')
+    assert changed['publish_date'] == ''
+    assert changed['original_issue_date'] == '2022-09-15'
+
+
+def test_pdf_byte_only_change_is_separate_from_text_change(tmp_path):
+    from collectors.anvisa import collect
+    url = 'https://www.gov.br/anvisa/en/example.pdf'
+    collect(tmp_path, lambda: (b'%PDF-first', url), lambda _: 'same text')
+    result = collect(tmp_path, lambda: (b'%PDF-second', url), lambda _: 'same text')
+    assert result['status'] == 'unchanged'
+    assert result['status_data']['pdf_bytes_changed'] is True
+    assert result['row']['anvisa_comparison'] is None
+
+
 def test_baseline_unchanged_changed_and_error_preserve_evidence(tmp_path):
     from collectors.anvisa import collect
     texts = iter(['RDC 751 Article 1. Original text.', 'RDC 751  Article 1. Original text.', 'RDC 751 Article 1. Changed text.'])
@@ -94,7 +138,7 @@ def test_status_write_failure_does_not_advance_watermark_and_retry_reports_candi
     assert anvisa.collect(tmp_path, fetch, lambda _: 'new')['status'] == 'candidate'
 
 
-def test_discovery_changed_named_link_does_not_fallback_to_old(monkeypatch):
+def test_discovery_changed_named_link_requires_review(monkeypatch):
     from collectors import anvisa
     new = 'https://www.gov.br/anvisa/en/rules-and-regulations/arquivos/new-reference.pdf'
     def get(url):
@@ -107,7 +151,9 @@ def test_discovery_changed_named_link_does_not_fallback_to_old(monkeypatch):
         raise OSError(url)
     monkeypatch.setattr(anvisa, 'get', get)
     monkeypatch.setattr(anvisa, 'extract_pdf', lambda data: 'verified')
-    assert anvisa.fetch_pdf() == (b'%PDF-new', new)
+    import pytest
+    with pytest.raises(RuntimeError, match='canonical link missing'):
+        anvisa.fetch_pdf()
 
 
 def test_discovery_unavailable_or_ambiguous_is_error_even_if_old_exists(monkeypatch):
