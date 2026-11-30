@@ -146,6 +146,19 @@ html, body, [class*="css"], .stApp, .stApp p, .stApp button, .stApp input,
 #MainMenu, footer, header[data-testid="stHeader"] { visibility: visible; }
 .block-container { padding-top: 1.4rem; max-width: 1180px; }
 
+/* Tab navigation */
+.stTabs [role="tablist"] { gap:8px; overflow-x:auto; padding:4px 2px; }
+.stTabs [role="tab"] {
+  background:#fff; color:#173958; border:1px solid #a8bfd5;
+  border-radius:9px; padding:10px 16px; height:auto; min-height:44px;
+  font-weight:600; white-space:nowrap;
+}
+.stTabs [role="tab"]:hover { background:#eaf4ff; color:#123d75; border-color:#6595ca; }
+.stTabs [role="tab"][aria-selected="true"] { background:#1d4ed8; color:#fff; border-color:#1d4ed8; font-weight:700; }
+.stTabs [role="tab"][aria-selected="true"]:hover { background:#1e40af; color:#fff; border-color:#1e40af; }
+.stTabs [role="tab"]:focus-visible { outline:3px solid #60a5fa; outline-offset:2px; }
+.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display:none; }
+
 /* 상단 배너 */
 .rw-topbar {
   background: #fff;
