@@ -87,9 +87,21 @@ def main():
     if sys.argv[1:] == ['--push']:
         publish()
     elif sys.argv[1:] == ['--local']:
-        result = collect(DIRECTORY)
-        if result.get('row'):
-            write_json(LEDGER, apply_row(read_ledger(), result['row']))
+        # Stage the entire collection; commit the watermark only after the ledger.
+        with tempfile.TemporaryDirectory(prefix='anvisa-local-') as tmp:
+            output = Path(tmp) / 'anvisa'
+            if DIRECTORY.exists():
+                shutil.copytree(DIRECTORY, output)
+            result = collect(output)
+            if result.get('row'):
+                write_json(LEDGER, apply_row(read_ledger(), result['row']))
+            changes = tree(output)
+            for name in sorted(changes, key=lambda n: (n == 'state.json', n)):
+                path = DIRECTORY / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                temporary = path.with_suffix(path.suffix + '.tmp')
+                temporary.write_bytes(changes[name])
+                temporary.replace(path)
         print(json.dumps(result, ensure_ascii=False))
         if result['status'] == 'error':
             sys.exit(1)

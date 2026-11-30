@@ -49,33 +49,47 @@ def get(url):
 
 
 def fetch_pdf():
-    # Discovery is best effort; only explicitly English ANVISA URLs are eligible.
-    urls = []
+    # The linked documents, not a previously reachable URL, establish currency.
+    # Include explicitly English references on the Portuguese site, but never
+    # follow links outside ANVISA or infer that several versions are equivalent.
+    pages, seen, candidates = [LANDING], set(), set()
     try:
-        html, base = get(LANDING)
-        for a in BeautifulSoup(html, 'html.parser').select('a[href]'):
-            url = urljoin(base, a['href'])
-            if official(url) and re.search(r'rdc[-_ ]?751', url, re.I) and '.pdf' in url.lower():
-                if not url.endswith('/@@download/file'):
-                    url = url.rstrip('/') + '/@@download/file'
-                if url not in urls:
-                    urls.append(url)
-    except Exception:
-        pass
-    if FALLBACK not in urls:
-        urls.append(FALLBACK)
-    errors = []
-    for url in urls:
-        try:
-            data, final = get(url)
-            if not data.startswith(b'%PDF-'):
-                raise ValueError('not a PDF')
-            # A reachable unrelated PDF is not an acceptable baseline.
-            extract_pdf(data)
-            return data, final
-        except Exception as exc:
-            errors.append(str(exc))
-    raise RuntimeError('official PDF unavailable: ' + '; '.join(errors))
+        while pages:
+            page = pages.pop(0)
+            if page in seen:
+                continue
+            if len(seen) >= 10:
+                raise ValueError('discovery page limit reached')
+            seen.add(page)
+            html, base = get(page)
+            for a in BeautifulSoup(html, 'html.parser').select('a[href]'):
+                url = urljoin(base, a['href']).split('#')[0]
+                label = a.get_text(' ', strip=True)
+                identity = label + ' ' + url
+                is_pdf = '.pdf' in url.lower()
+                is_target = re.search(r'(?:rdc\s*)?751(?:[-_/ ]?2022)?', identity, re.I)
+                # A second English-labelled file on the Portuguese ANVISA
+                # site is evidence of ambiguity, not permission to ignore it.
+                pt_english = (urlsplit(url).scheme == 'https'
+                              and urlsplit(url).netloc == 'www.gov.br'
+                              and urlsplit(url).path.startswith('/anvisa/pt-br/')
+                              and re.search(r'[-_]en\.pdf$', urlsplit(url).path, re.I))
+                if is_pdf and is_target and (official(url) or pt_english):
+                    url = re.sub(r'/@@(?:display|download)-file/file$', '/@@download/file', url)
+                    candidates.add(url)
+                elif not is_pdf and official(url) and re.search(r'\b(?:archive|archives|arquivos|previous versions)\b', label, re.I):
+                    if url not in seen and url not in pages:
+                        pages.append(url)
+        if len(candidates) != 1:
+            raise ValueError(f'expected one linked English reference, found {len(candidates)}')
+        url = next(iter(candidates))
+        data, final = get(url)
+        if not data.startswith(b'%PDF-'):
+            raise ValueError('linked reference is not a PDF')
+        extract_pdf(data)
+        return data, final
+    except Exception as exc:
+        raise RuntimeError('official reference discovery failed; manual review required: ' + str(exc)) from exc
 
 
 def extract_pdf(data):
@@ -149,10 +163,10 @@ def collect(directory, fetch=fetch_pdf, extract=extract_pdf):
             # Retain the actual byte version even if only PDF metadata changed.
             (directory / 'versions' / (pdf_hash + '.pdf')).write_bytes(pdf)
         newstate = {'schema_version': 1, 'current': text_hash, 'previous': old_hash if outcome == 'candidate' else state.get('previous'), 'comparison': comparison, 'last_pdf_sha256': pdf_hash, 'url': url}
-        write_json(state_path, newstate)
         row = {'search_month': '2022-09', 'publish_date': '', 'original_issue_date': '2022-09-15', 'effective_date': '2023-03-01', 'publisher': 'ANVISA (Brazil)', 'doc_no': 'RDC 751/2022', 'title': 'RDC 751/2022 — Medical Devices (English reference)', 'scope': '의료기기', 'manufacturer_obligation': '', 'url': url, 'summary': '브라질 의료기기의 위험분류, 신고·허가, 표시 및 사용설명서 요건에 관한 영문 참고자료입니다. 원 규정은 2022-09-15 제정, 원래 시행일은 2023-03-01입니다. 영문 파일의 게시·수정일이나 이후 법령 개정일을 뜻하지 않습니다. 영문본 변경은 법령 개정의 증거가 아니며, 영문본이 변하지 않아도 법령은 개정될 수 있습니다.', 'anvisa_comparison': comparison}
         status = {'schema_version': 1, 'status': 'ok', 'outcome': outcome, 'checked_at': now, 'pdf_sha256': pdf_hash, 'url': url}
         write_json(directory / 'status.json', status)
+        write_json(state_path, newstate)
         return {'status': outcome, 'row': row, 'status_data': status}
     except Exception as exc:
         status = {'schema_version': 1, 'status': 'error', 'checked_at': now, 'error': str(exc)[:500]}

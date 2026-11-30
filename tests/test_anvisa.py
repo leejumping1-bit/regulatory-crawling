@@ -73,3 +73,78 @@ def test_last_comparison_is_not_presented_as_fresh_after_error():
     from datetime import datetime, timezone
     now = datetime.now(timezone.utc)
     assert any('수동 확인 권장' in x for x in anvisa_status_messages({'status': 'error', 'checked_at': now.isoformat()}, now))
+
+
+def test_status_write_failure_does_not_advance_watermark_and_retry_reports_candidate(tmp_path, monkeypatch):
+    from collectors import anvisa
+    fetch = lambda: (b'%PDF-fixture', 'https://www.gov.br/anvisa/en/example.pdf')
+    assert anvisa.collect(tmp_path, fetch, lambda _: 'old')['status'] == 'baseline'
+    before = (tmp_path / 'state.json').read_bytes()
+    write = anvisa.write_json
+    def fail_status(path, value):
+        if path.name == 'status.json':
+            raise OSError('injected status failure')
+        return write(path, value)
+    monkeypatch.setattr(anvisa, 'write_json', fail_status)
+    import pytest
+    with pytest.raises(OSError, match='injected'):
+        anvisa.collect(tmp_path, fetch, lambda _: 'new')
+    assert (tmp_path / 'state.json').read_bytes() == before
+    monkeypatch.setattr(anvisa, 'write_json', write)
+    assert anvisa.collect(tmp_path, fetch, lambda _: 'new')['status'] == 'candidate'
+
+
+def test_discovery_changed_named_link_does_not_fallback_to_old(monkeypatch):
+    from collectors import anvisa
+    new = 'https://www.gov.br/anvisa/en/rules-and-regulations/arquivos/new-reference.pdf'
+    def get(url):
+        if url == anvisa.LANDING:
+            return f'<a href="{new}">RDC 751/2022 English</a>'.encode(), url
+        if url == new:
+            return b'%PDF-new', url
+        if url == anvisa.FALLBACK:
+            return b'%PDF-old', url
+        raise OSError(url)
+    monkeypatch.setattr(anvisa, 'get', get)
+    monkeypatch.setattr(anvisa, 'extract_pdf', lambda data: 'verified')
+    assert anvisa.fetch_pdf() == (b'%PDF-new', new)
+
+
+def test_discovery_unavailable_or_ambiguous_is_error_even_if_old_exists(monkeypatch):
+    from collectors import anvisa
+    import pytest
+    def get(url):
+        if url == anvisa.LANDING:
+            raise OSError('landing unavailable')
+        return b'%PDF-old', url
+    monkeypatch.setattr(anvisa, 'get', get)
+    monkeypatch.setattr(anvisa, 'extract_pdf', lambda data: 'verified')
+    with pytest.raises(RuntimeError, match='discovery'):
+        anvisa.fetch_pdf()
+
+
+def test_discovery_checks_linked_archive_and_rejects_ambiguous_versions(monkeypatch):
+    from collectors import anvisa
+    import pytest
+    archive = 'https://www.gov.br/anvisa/en/archive'
+    first = 'https://www.gov.br/anvisa/en/rdc-751-old.pdf'
+    second = 'https://www.gov.br/anvisa/en/renamed.pdf'
+    def get(url):
+        if url == anvisa.LANDING:
+            return f'<a href="{first}">RDC 751</a><a href="{archive}">Archives</a>'.encode(), url
+        if url == archive:
+            return f'<a href="{second}">RDC 751/2022 English</a>'.encode(), url
+        raise AssertionError('ambiguous documents must not be selected')
+    monkeypatch.setattr(anvisa, 'get', get)
+    with pytest.raises(RuntimeError, match='found 2'):
+        anvisa.fetch_pdf()
+
+
+def test_discovery_flags_english_pdf_linked_on_portuguese_site(monkeypatch):
+    from collectors import anvisa
+    import pytest
+    html = '''<a href="/anvisa/en/rdc-751.pdf">RDC 751</a>
+              <a href="/anvisa/pt-br/arquivos/rdc-751-2022-en.pdf">RDC 751/2022</a>'''
+    monkeypatch.setattr(anvisa, 'get', lambda url: (html.encode(), url))
+    with pytest.raises(RuntimeError, match='found 2'):
+        anvisa.fetch_pdf()
