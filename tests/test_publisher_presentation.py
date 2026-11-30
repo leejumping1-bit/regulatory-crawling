@@ -29,7 +29,7 @@ def test_configured_count_and_publisher_presentation(monkeypatch, filename):
     st.cache_data.clear()
     app = AppTest.from_file(str(ROOT / filename), default_timeout=30).run()
     assert not app.exception
-    assert any(f'수집 대상 {len(AUTO_AGENCIES)}개' in m.value for m in app.markdown)
+    assert any(f'수집 대상 {len(AUTO_AGENCIES) + 1}개' in m.value for m in app.markdown)
     assert 'MDSAP AU' in app.selectbox[1].options
     app.selectbox[1].select('MDSAP AU').run()
     assert not app.exception

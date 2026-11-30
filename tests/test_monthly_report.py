@@ -41,7 +41,7 @@ def test_report_matches_filtered_ledger_and_saved_summary(monkeypatch, filename)
     calls = []
     def get(url, **kwargs):
         calls.append(url)
-        assert url.endswith(('/regulations.json', '/mdsap_status.json'))
+        assert url.endswith(('/regulations.json', '/mdsap_status.json', '/anvisa/status.json'))
         return Response()
     monkeypatch.setattr('requests.get', get)
     app = AppTest.from_file(str(ROOT / filename), default_timeout=30).run()
@@ -68,7 +68,7 @@ def test_report_matches_filtered_ledger_and_saved_summary(monkeypatch, filename)
     app.selectbox[1].select('전체').run()
     report = next(m.value for m in app.markdown if 'class="monthly-report"' in m.value)
     assert report.count('<tr class="monthly-row">') == 3 and '전체' in report
-    assert calls and all(url.endswith(('/regulations.json', '/mdsap_status.json')) for url in calls)
+    assert calls and all(url.endswith(('/regulations.json', '/mdsap_status.json', '/anvisa/status.json')) for url in calls)
 
 
 def test_report_table_excerpts_are_verbatim_for_real_records_and_escaping():
@@ -114,7 +114,7 @@ def test_report_table_excerpts_are_verbatim_for_real_records_and_escaping():
             assert '한글 요약을 생성하지 못했습니다' in row[4]
     assert all(excerpt in (item.get('summary') or '') for item, excerpts in zip(items, parser.row_excerpts) for excerpt in excerpts)
     assert '&lt;script&gt;' in html and '<script>' not in html and 'A&amp;B' in html
-    assert '발췌 · 전체 내용은 아래 02' in html
+    assert '발췌 · 전체 내용은 03 탭' in html
     assert '요약 근거:' not in html and '문서 상태:' not in html and '이전에 저장한 요약' in html
     assert html.count('MHRA는 해당 월의 업데이트일 우선 표시') == 1
     assert '첫 번째 <핵심> 문장입니다.' in parser.excerpts

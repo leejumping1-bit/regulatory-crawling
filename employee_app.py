@@ -27,6 +27,7 @@ from app_logic import (
     extract_core_content,
     display_doc_no,
     mdsap_source_messages,
+    anvisa_status_messages,
 )
 
 st.set_page_config(
@@ -248,6 +249,17 @@ def _load_mdsap_status():
 
 
 @st.cache_data(ttl=60)
+def _load_anvisa_status():
+    try:
+        response = requests.get(REMOTE_DATA_URL.rsplit("/", 1)[0] + "/anvisa/status.json", timeout=15)
+        response.raise_for_status()
+        value = response.json()
+        return value if isinstance(value, dict) else None
+    except Exception:
+        return None
+
+
+@st.cache_data(ttl=60)
 def _load():
     """Use the GitHub Actions artifact as the app's source of truth."""
     try:
@@ -277,7 +289,7 @@ render_html(f"""
       <p>Global Regulatory &amp; Standards Watch — Gap Analysis Console</p>
     </div>
   </div>
-  <div class="rw-topbar-meta">수집 항목 {len(data)}건 · 수집 대상 {len(AUTO_AGENCIES)}개 (기관·프로그램)</div>
+  <div class="rw-topbar-meta">수집 항목 {len(data)}건 · 수집 대상 {len(AUTO_AGENCIES) + 1}개 (기관·프로그램, ANVISA 별도 수집 포함)</div>
 </div>
 """)
 
@@ -402,113 +414,133 @@ with st.expander("데이터 출처 및 수집 안내"):
     st.caption("MFDS는 robots.txt 상 자동접근 비권장 사이트이나, 비상업적 사내 QA 모니터링 목적으로 서버 부담을 최소화(요청 간 딜레이 적용)하며 수집합니다.")
     for message in mdsap_source_messages(_load_mdsap_status(), data):
         st.caption(message)
+    for message in anvisa_status_messages(_load_anvisa_status()):
+        st.caption(message)
 
 if data_source == "local-fallback":
     st.warning("GitHub 데이터 접근 실패: 로컬 fallback 데이터를 표시합니다.")
 
-st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+report_tab, ledger_tab, details_tab = st.tabs([
+    "01. 월별 업데이트 요약 보고서",
+    "02. 국내외 규격 및 가이던스 검토대장",
+    "03. 업데이트 내용 요약 및 개정이력",
+])
 
 if not filtered_data:
     st.info("GitHub 영구 데이터에 접근할 수 없습니다." if data_source == "unavailable" else "해당 조건의 데이터가 없습니다.")
     st.stop()
 
-with st.container(border=True):
-    render_html(monthly_report_html(filtered_data, selected_month, selected_publisher))
+with report_tab:
+    with st.container(border=True):
+        render_html(monthly_report_html(filtered_data, selected_month, selected_publisher).replace("<h2>월별 업데이트 요약 보고서</h2>", "", 1))
 
-# ==================== 1. 검토대장 ====================
-with st.container(border=True):
-    render_html('<div class="rw-panel-head"><span class="rw-step">01</span>'
-                '<h2>국내외 규격 및 가이던스 검토대장</h2></div>')
 
-    rows_html = ""
-    for item in filtered_data:
-        doc_no_clean = display_doc_no(item)
-        manufacturer_obligation = item.get("manufacturer_obligation", item.get("sop_required")) or ""
-        rows_html += (
-            f'<tr>'
-            f'<td>{item["no"]}</td>'
-            f'<td class="date-cell">{item.get("publish_date") or "-"}</td>'
-            f'<td class="date-cell">{item.get("change_date") or item.get("revision_date") or "-"}</td>'
-            f'<td class="date-cell">{item.get("effective_date") or "-"}</td>'
-            f'<td>{escape(str(display_publisher(item)))}</td>'
-            f'<td>{doc_no_clean}</td>'
-            f'<td class="title-cell"><a href="{item.get("url") or "#"}" target="_blank">{item["title"]}</a></td>'
-            f'<td><span class="reg-scope-tag">{item.get("scope") or "-"}</span></td>'
-            f'<td style="color:var(--amber);font-weight:bold;">{manufacturer_obligation}</td>'
-            f'</tr>'
+with ledger_tab:
+    # ==================== 1. 검토대장 ====================
+    with st.container(border=True):
+        rows_html = ""
+        for item in filtered_data:
+            doc_no_clean = display_doc_no(item)
+            manufacturer_obligation = item.get("manufacturer_obligation", item.get("sop_required")) or ""
+            rows_html += (
+                f'<tr>'
+                f'<td>{item["no"]}</td>'
+                f'<td class="date-cell">{item.get("publish_date") or "-"}</td>'
+                f'<td class="date-cell">{item.get("change_date") or item.get("revision_date") or "-"}</td>'
+                f'<td class="date-cell">{item.get("effective_date") or "-"}</td>'
+                f'<td>{escape(str(display_publisher(item)))}</td>'
+                f'<td>{doc_no_clean}</td>'
+                f'<td class="title-cell"><a href="{item.get("url") or "#"}" target="_blank">{item["title"]}</a></td>'
+                f'<td><span class="reg-scope-tag">{item.get("scope") or "-"}</span></td>'
+                f'<td style="color:var(--amber);font-weight:bold;">{manufacturer_obligation}</td>'
+                f'</tr>'
+            )
+
+        table_html = (
+            '<div class="reg-table-container"><table class="reg-table"><thead><tr>'
+            '<th style="width:4%;">No.</th><th style="width:10%;">고시일</th>'
+            '<th style="width:10%;">개정·업데이트일</th><th style="width:10%;">시행일</th><th style="width:8%;">발행처</th>'
+            '<th style="width:11%;">규격/가이던스 번호</th><th style="width:29%;">제목 (클릭 시 이동)</th>'
+            '<th style="width:7%;">적용범위</th><th style="width:11%;">Manufacturer<br>obligation</th>'
+            f'</tr></thead><tbody>{rows_html}</tbody></table></div>'
         )
+        render_html(table_html)
+        st.caption(f"조회 월: {selected_month} · 발행처: {publisher_label(selected_publisher)} · 총 {len(filtered_data)}건")
 
-    table_html = (
-        '<div class="reg-table-container"><table class="reg-table"><thead><tr>'
-        '<th style="width:4%;">No.</th><th style="width:10%;">고시일</th>'
-        '<th style="width:10%;">개정·업데이트일</th><th style="width:10%;">시행일</th><th style="width:8%;">발행처</th>'
-        '<th style="width:11%;">규격/가이던스 번호</th><th style="width:29%;">제목 (클릭 시 이동)</th>'
-        '<th style="width:7%;">적용범위</th><th style="width:11%;">Manufacturer<br>obligation</th>'
-        f'</tr></thead><tbody>{rows_html}</tbody></table></div>'
-    )
-    render_html(table_html)
-    st.caption(f"조회 월: {selected_month} · 발행처: {publisher_label(selected_publisher)} · 총 {len(filtered_data)}건")
+    st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 
-st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 
-# ==================== 2. 요약 ====================
-with st.container(border=True):
-    render_html('<div class="rw-panel-head"><span class="rw-step">02</span>'
-                '<h2>업데이트 내용 요약 <span class="rw-subtle">— 선택 항목 원문 또는 요약</span></h2></div>')
+with details_tab:
+    # ==================== 2. 요약 ====================
+    with st.container(border=True):
+        items_by_no = {item["no"]: item for item in reversed(filtered_data)}
+        selected_no = st.selectbox(
+            "GAP 분석 및 세부 요약을 확인할 규격 [No.]를 선택하세요:",
+            options=[item["no"] for item in filtered_data],
+            format_func=lambda x: f"No. {x} - {items_by_no[x]['title']}",
+        )
+        selected_item = items_by_no[selected_no]
 
-    items_by_no = {item["no"]: item for item in reversed(filtered_data)}
-    selected_no = st.selectbox(
-        "GAP 분석 및 세부 요약을 확인할 규격 [No.]를 선택하세요:",
-        options=[item["no"] for item in filtered_data],
-        format_func=lambda x: f"No. {x} - {items_by_no[x]['title']}",
-    )
-    selected_item = items_by_no[selected_no]
+        summary_html = (
+            '<div class="summary-card">'
+            f'<h4>📌 {escape(str(selected_item["title"]))}</h4>'
+            f'<p><b>• 규격 번호:</b> {escape(str(display_doc_no(selected_item)))} '
+            f'| <b>발행처:</b> {escape(str(display_publisher(selected_item)))}</p>'
+            f'<p><b>• 적용 범위:</b> {escape(str(selected_item.get("scope") or "-"))} '
+            f'| <b>Manufacturer obligation:</b> <span style="color:var(--amber);font-weight:bold;">{escape(str(selected_item.get("manufacturer_obligation", selected_item.get("sop_required")) or "-"))}</span></p>'
+            '<hr><p><b>[요약 내용]</b></p>'
+            f'<p class="summary-text">{escape(str(selected_item.get("summary") or "")).replace(chr(10), "<br>")}</p>'
+            '</div>'
+        )
+        render_html(summary_html)
+        if selected_item.get("document_status") in ("draft", "final"):
+            st.caption("문서 상태: " + ("초안" if selected_item["document_status"] == "draft" else "최종 규칙·최종 안내"))
+        source_type = (selected_item.get("summary_source") or {}).get("type")
+        if source_type in {"official_abstract", "official_change_note", "third_party_extracted_official_revision_history"}:
+            label = {"official_abstract": "공식 초록", "official_change_note": "공식 변경 설명", "third_party_extracted_official_revision_history": "공식 개정 이력(제3자 추출)"}[source_type]
+            st.caption(f"요약 근거: {label}. 문서 전체 요약이나 신구 대조 결과는 아닙니다.")
+        elif source_type in {"official_document_excerpt", "official_announcement"}:
+            label = "공식 문서에서 추출한 내용" if source_type == "official_document_excerpt" else "공식 공지·설명"
+            st.caption(f"요약 근거: {label}. 출처의 확인된 내용만 요약했습니다.")
+            source_url = selected_item["summary_source"].get("url")
+            if source_url and urlsplit(source_url).scheme == "https" and urlsplit(source_url).hostname in {"health.ec.europa.eu", "ec.europa.eu", "eur-lex.europa.eu"}:
+                st.link_button("요약 출처 열기", source_url)
+        if selected_item.get("summary_status") == "summary_unavailable":
+            st.warning("한글 요약을 생성하지 못했습니다. 아래 내용은 공식 영문 원문입니다.")
+        if selected_item.get("summary_retained_stale"):
+            reason = selected_item.get("summary_retained_stale_reason")
+            if reason == "generation_failed_or_deferred":
+                st.warning("이번 원문의 한글 요약 생성이 실패하거나 미뤄져 이전 요약을 표시합니다. 현재 원문과 다를 수 있습니다.")
+            else:
+                st.warning("원문 재조회에 실패해 이전에 저장한 요약을 표시합니다. 최신 여부는 확인되지 않았습니다.")
 
-    summary_html = (
-        '<div class="summary-card">'
-        f'<h4>📌 {escape(str(selected_item["title"]))}</h4>'
-        f'<p><b>• 규격 번호:</b> {escape(str(display_doc_no(selected_item)))} '
-        f'| <b>발행처:</b> {escape(str(display_publisher(selected_item)))}</p>'
-        f'<p><b>• 적용 범위:</b> {escape(str(selected_item.get("scope") or "-"))} '
-        f'| <b>Manufacturer obligation:</b> <span style="color:var(--amber);font-weight:bold;">{escape(str(selected_item.get("manufacturer_obligation", selected_item.get("sop_required")) or "-"))}</span></p>'
-        '<hr><p><b>[요약 내용]</b></p>'
-        f'<p class="summary-text">{escape(str(selected_item.get("summary") or "")).replace(chr(10), "<br>")}</p>'
-        '</div>'
-    )
-    render_html(summary_html)
-    if selected_item.get("document_status") in ("draft", "final"):
-        st.caption("문서 상태: " + ("초안" if selected_item["document_status"] == "draft" else "최종 규칙·최종 안내"))
-    source_type = (selected_item.get("summary_source") or {}).get("type")
-    if source_type in {"official_abstract", "official_change_note", "third_party_extracted_official_revision_history"}:
-        label = {"official_abstract": "공식 초록", "official_change_note": "공식 변경 설명", "third_party_extracted_official_revision_history": "공식 개정 이력(제3자 추출)"}[source_type]
-        st.caption(f"요약 근거: {label}. 문서 전체 요약이나 신구 대조 결과는 아닙니다.")
-    elif source_type in {"official_document_excerpt", "official_announcement"}:
-        label = "공식 문서에서 추출한 내용" if source_type == "official_document_excerpt" else "공식 공지·설명"
-        st.caption(f"요약 근거: {label}. 출처의 확인된 내용만 요약했습니다.")
-        source_url = selected_item["summary_source"].get("url")
-        if source_url and urlsplit(source_url).scheme == "https" and urlsplit(source_url).hostname in {"health.ec.europa.eu", "ec.europa.eu", "eur-lex.europa.eu"}:
-            st.link_button("요약 출처 열기", source_url)
-    if selected_item.get("summary_status") == "summary_unavailable":
-        st.warning("한글 요약을 생성하지 못했습니다. 아래 내용은 공식 영문 원문입니다.")
-    if selected_item.get("summary_retained_stale"):
-        reason = selected_item.get("summary_retained_stale_reason")
-        if reason == "generation_failed_or_deferred":
-            st.warning("이번 원문의 한글 요약 생성이 실패하거나 미뤄져 이전 요약을 표시합니다. 현재 원문과 다를 수 있습니다.")
+    st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
+
+    # ==================== 3. 개정 이력 ====================
+    with st.container(border=True):
+        render_html('<div class="rw-panel-head"><span class="rw-step">03</span>'
+                    '<h2>개정 이력 <span class="rw-subtle">— 공식 출처 기반</span></h2></div>')
+        if selected_item.get("publisher") == "ANVISA (Brazil)":
+            st.caption("영문 참고본의 직접 비교 결과입니다. 법령 개정 여부를 판정하지 않습니다. 최초 저장본은 과거 개정 이력이 아닙니다.")
+            for message in anvisa_status_messages(_load_anvisa_status())[1:]:
+                st.caption(message)
+            comparison = selected_item.get("anvisa_comparison")
+            if comparison:
+                st.caption("영문본 차이 후보 · 감지시각: " + str(comparison.get("detected_at", "")))
+                for snippet in comparison.get("snippets", []):
+                    st.text("이전 원문: " + snippet.get("before", ""))
+                    st.text("현재 원문: " + snippet.get("after", ""))
+            else:
+                st.caption("저장된 영문본 차이 후보 없음 · 이전 이력은 확인되지 않았습니다.")
+            st.link_button("ANVISA 영문 PDF 열기", selected_item["url"])
         else:
-            st.warning("원문 재조회에 실패해 이전에 저장한 요약을 표시합니다. 최신 여부는 확인되지 않았습니다.")
+            render_revision_evidence(st, selected_item)
+        render_mfds_pdf_evidence(st, selected_item)
 
-st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
-
-# ==================== 3. 개정 이력 ====================
-with st.container(border=True):
-    render_html('<div class="rw-panel-head"><span class="rw-step">03</span>'
-                '<h2>개정 이력 <span class="rw-subtle">— 공식 출처 기반</span></h2></div>')
-    render_revision_evidence(st, selected_item)
-    render_mfds_pdf_evidence(st, selected_item)
 
 st.markdown(
     "<p style='text-align:center;font-size:11px;color:var(--slate-500);padding:14px 0;'>"
-    "데이터 출처: MFDS · MDCG(EU) · FDA(US) · MHRA(UK) · MDSAP AU · TGA(AU) · Health Canada · PMDA(JP). "
+    "데이터 출처: MFDS · MDCG(EU) · FDA(US) · MHRA(UK) · MDSAP AU · TGA(AU) · Health Canada · PMDA(JP) · ANVISA(Brazil, 영문 참고본). "
     "각 항목의 원문 링크에서 최종 확인하시기 바랍니다.</p>",
     unsafe_allow_html=True,
 )

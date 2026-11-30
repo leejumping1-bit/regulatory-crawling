@@ -213,7 +213,7 @@ def monthly_report_html(items, selected_month, selected_publisher):
         excerpts, shortened = monthly_summary_excerpts(item.get("summary"))
         summary = '<br>'.join('<span class="monthly-excerpt">' + e(x).replace("\n", "<br>") + '</span>' for x in excerpts) or '요약 없음'
         if shortened:
-            summary += '<div class="monthly-note">발췌 · 전체 내용은 아래 02</div>'
+            summary += '<div class="monthly-note">발췌 · 전체 내용은 03 탭</div>'
         if item.get("summary_status") == "summary_unavailable":
             summary += '<div class="monthly-warning">⚠ 한글 요약을 생성하지 못했습니다. 아래 내용은 공식 영문 원문입니다.</div>'
         if item.get("summary_retained_stale"):
@@ -225,3 +225,17 @@ def monthly_report_html(items, selected_month, selected_publisher):
         parts.append(f'<tr class="monthly-row"><td>{e(item["no"])}</td><td><span style="white-space:nowrap">{e(date)}</span>{e(annotation)}</td><td>{e(display_publisher(item))}</td><td>{title}</td><td>{summary}</td><td>{e(obligation)}</td></tr>')
     parts.append('</tbody></table></div></div>')
     return ''.join(parts)
+
+
+def anvisa_status_messages(state, now=None):
+    """Show only neutral freshness guidance for the English reference."""
+    from datetime import datetime, timedelta, timezone
+    messages = ['ANVISA RDC 751 영문 참고본만 확인합니다. 법령 개정 감시가 아닙니다.']
+    try:
+        checked = datetime.fromisoformat(state['checked_at'])
+        age = (now or datetime.now(timezone.utc)) - checked
+        if checked.utcoffset() is None or age < timedelta(0) or age > timedelta(hours=12) or state['status'] != 'ok':
+            raise ValueError('not current')
+    except (TypeError, KeyError, ValueError, OverflowError):
+        messages.append('ANVISA 영문 참고본 최신 여부 미확인 · 수동 확인 권장')
+    return messages
