@@ -23,12 +23,18 @@ from app_logic import (
     display_publisher,
     publisher_label,
     filter_by_publisher,
+    filter_by_tab,
+    tab_counts,
+    category_counts,
+    doc_category_of,
+    view_tab_of,
     estimate_export_row_height,
     extract_core_content,
     display_doc_no,
     mdsap_source_messages,
     anvisa_status_messages,
 )
+from collectors.applicability import VIEW_GENERAL, VIEW_TAEWOONG
 
 PERMANENT_UPDATE_WORKFLOW_URL = (
     "https://github.com/leejumping1-bit/regulatory-crawling/"
@@ -215,6 +221,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 .reg-table td.title-cell a { color:var(--teal-dark); text-decoration:underline; font-weight:600; }
 .reg-table tr:hover td { background:#f1f6f8; }
 .reg-scope-tag { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; background:var(--slate-100); color:var(--navy-900); }
+.reg-category-tag { display:inline-block; font-size:10.5px; font-weight:600; padding:2px 6px; border-radius:6px; background:#eef4fb; color:#1f4a70; white-space:nowrap; }
 
 .monthly-report { font-family:'Noto Sans KR', sans-serif; color:#132846; }
 .monthly-report h2 { font-family:'Noto Sans KR', sans-serif !important; font-size:21px !important; line-height:1.4; margin:0 0 10px; }
@@ -308,7 +315,7 @@ render_html(f"""
       <p>Global Regulatory &amp; Standards Watch — Gap Analysis Console</p>
     </div>
   </div>
-  <div class="rw-topbar-meta">수집 항목 {len(data)}건 · 수집 대상 {len(AUTO_AGENCIES) + 1}개 (기관·프로그램, ANVISA 별도 수집 포함)</div>
+  <div class="rw-topbar-meta">수집 항목 {len(data)}건 (태웅메디칼 {tab_counts(data)[VIEW_TAEWOONG]}건 · 종합 {tab_counts(data)[VIEW_GENERAL]}건) · 수집 대상 {len(AUTO_AGENCIES) + 1}개 (기관·프로그램, ANVISA 별도 수집 포함)</div>
 </div>
 """)
 
@@ -350,6 +357,8 @@ with ctrl3:
                 "제목 Title": item.get("title") or "",
                 "내용요약 Summary": item.get("summary") or "",
                 "적용 범위 Scope": item.get("scope") or "",
+                "문서 분류": doc_category_of(item),
+                "탭 구분": "태웅메디칼" if view_tab_of(item) == VIEW_TAEWOONG else "종합",
                 "Manufacturer obligation": (obligation + "\n[핵심 내용]\n" + core_content).strip()
                     if core_content else obligation,
             })
@@ -396,10 +405,12 @@ with ctrl3:
             worksheet.set_column("G:G", 48, centered)
             worksheet.set_column("H:H", 38, base)
             worksheet.set_column("I:I", 20, centered)
-            worksheet.set_column("J:J", 58, centered)
+            worksheet.set_column("J:J", 14, centered)
+            worksheet.set_column("K:K", 10, centered)
+            worksheet.set_column("L:L", 58, centered)
             worksheet.autofilter(0, 0, len(df_export), len(df_export.columns) - 1)
             worksheet.freeze_panes(1, 0)
-            widths = [6, 14, 14, 14, 18, 28, 48, 38, 20, 58]
+            widths = [6, 14, 14, 14, 18, 28, 48, 38, 20, 14, 10, 58]
             for excel_row, row_values in enumerate(df_export.itertuples(index=False, name=None), start=1):
                 worksheet.set_row(
                     excel_row,
@@ -410,7 +421,8 @@ with ctrl3:
                 # Keep the readable layout even when a single long title tries
                 # to turn the sheet into a horizontal scroll simulator.
                 worksheet.set_column("F:F", 48, centered)
-                worksheet.set_column("I:I", 58, centered)
+                worksheet.set_column("I:I", 20, centered)
+                worksheet.set_column("L:L", 58, centered)
         st.download_button(
             "엑셀 다운로드",
             data=output.getvalue(),
@@ -448,64 +460,57 @@ with st.expander("데이터 출처 및 수집 안내"):
 if data_source == "local-fallback":
     st.warning("GitHub 데이터 접근 실패: 로컬 fallback 데이터를 표시합니다.")
 
-report_tab, ledger_tab, details_tab = st.tabs([
-    "01. 월별 업데이트 요약 보고서",
-    "02. 국내외 규격 및 가이던스 검토대장",
-    "03. 업데이트 내용 요약 및 개정이력",
-])
-
-if not filtered_data:
-    st.info("해당 조건의 데이터가 없습니다. 갱신을 통해 GitHub Actions에서 업데이트를 실행할 수 있습니다.")
-    st.stop()
-
-with report_tab:
+def render_report_panel(tab_items):
     with st.container(border=True):
-        render_html(monthly_report_html(filtered_data, selected_month, selected_publisher).replace("<h2>월별 업데이트 요약 보고서</h2>", "", 1))
+        render_html(monthly_report_html(tab_items, selected_month, selected_publisher)
+                    .replace("<h2>월별 업데이트 요약 보고서</h2>", "", 1))
 
 
-with ledger_tab:
+def render_ledger_panel(tab_items):
     # ==================== 1. 검토대장 ====================
     with st.container(border=True):
         rows_html = ""
-        for item in filtered_data:
+        for item in tab_items:
             doc_no_clean = display_doc_no(item)
             manufacturer_obligation = item.get("manufacturer_obligation", item.get("sop_required")) or ""
             rows_html += (
                 f'<tr>'
                 f'<td>{item["no"]}</td>'
-                f'<td class="date-cell">{item.get("publish_date") or "-"}</td>'
-                f'<td class="date-cell">{item.get("change_date") or item.get("revision_date") or "-"}</td>'
+                f'<td class="date-cell">{item.get("publish_date") or ("상시" if item.get("search_month") == "상시" else "-")}</td>'
+                f'<td class="date-cell">{item.get("change_date") or item.get("revision_date") or ("상시" if item.get("search_month") == "상시" else "-")}</td>'
                 f'<td class="date-cell">{item.get("effective_date") or "-"}</td>'
                 f'<td>{escape(str(display_publisher(item)))}</td>'
                 f'<td>{doc_no_clean}</td>'
                 f'<td class="title-cell"><a href="{item.get("url") or "#"}" target="_blank">{item["title"]}</a></td>'
                 f'<td><span class="reg-scope-tag">{item.get("scope") or "-"}</span></td>'
+                f'<td><span class="reg-category-tag">{escape(doc_category_of(item))}</span></td>'
                 f'<td style="color:var(--amber);font-weight:bold;">{manufacturer_obligation}</td>'
                 f'</tr>'
             )
 
         table_html = (
             '<div class="reg-table-container"><table class="reg-table"><thead><tr>'
-            '<th style="width:4%;">No.</th><th style="width:10%;">고시일</th>'
-            '<th style="width:10%;">개정·업데이트일</th><th style="width:10%;">시행일</th><th style="width:8%;">발행처</th>'
-            '<th style="width:11%;">규격/가이던스 번호</th><th style="width:29%;">제목 (클릭 시 이동)</th>'
-            '<th style="width:7%;">적용범위</th><th style="width:11%;">Manufacturer<br>obligation</th>'
+            '<th style="width:4%;">No.</th><th style="width:9%;">고시일</th>'
+            '<th style="width:9%;">개정·업데이트일</th><th style="width:9%;">시행일</th><th style="width:8%;">발행처</th>'
+            '<th style="width:12%;">규격/가이던스 번호</th><th style="width:27%;">제목 (클릭 시 이동)</th>'
+            '<th style="width:7%;">적용범위</th><th style="width:8%;">문서 분류</th><th style="width:7%;">Manufacturer<br>obligation</th>'
             f'</tr></thead><tbody>{rows_html}</tbody></table></div>'
         )
         render_html(table_html)
-        st.caption(f"조회 월: {selected_month} · 발행처: {publisher_label(selected_publisher)} · 총 {len(filtered_data)}건")
+        st.caption(f"조회 월: {selected_month} · 발행처: {publisher_label(selected_publisher)} · 총 {len(tab_items)}건")
 
     st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 
 
-with details_tab:
+def render_details_panel(tab_items, key_suffix):
     # ==================== 2. 요약 ====================
     with st.container(border=True):
-        items_by_no = {item["no"]: item for item in reversed(filtered_data)}
+        items_by_no = {item["no"]: item for item in reversed(tab_items)}
         selected_no = st.selectbox(
             "GAP 분석 및 세부 요약을 확인할 규격 [No.]를 선택하세요:",
-            options=[item["no"] for item in filtered_data],
+            options=[item["no"] for item in tab_items],
             format_func=lambda x: f"No. {x} - {items_by_no[x]['title']}",
+            key=f"details_no_{key_suffix}",
         )
         selected_item = items_by_no[selected_no]
 
@@ -515,12 +520,15 @@ with details_tab:
             f'<p><b>• 규격 번호:</b> {escape(str(display_doc_no(selected_item)))} '
             f'| <b>발행처:</b> {escape(str(display_publisher(selected_item)))}</p>'
             f'<p><b>• 적용 범위:</b> {escape(str(selected_item.get("scope") or "-"))} '
+            f'| <b>문서 분류:</b> {escape(doc_category_of(selected_item))} '
             f'| <b>Manufacturer obligation:</b> <span style="color:var(--amber);font-weight:bold;">{escape(str(selected_item.get("manufacturer_obligation", selected_item.get("sop_required")) or "-"))}</span></p>'
             '<hr><p><b>[요약 내용]</b></p>'
             f'<p class="summary-text">{escape(str(selected_item.get("summary") or "")).replace(chr(10), "<br>")}</p>'
             '</div>'
         )
         render_html(summary_html)
+        if selected_item.get("date_note"):
+            st.caption("날짜 기준: " + str(selected_item["date_note"]))
         if selected_item.get("document_status") in ("draft", "final"):
             st.caption("문서 상태: " + ("초안" if selected_item["document_status"] == "draft" else "최종 규칙·최종 안내"))
         source_type = (selected_item.get("summary_source") or {}).get("type")
@@ -567,6 +575,54 @@ with details_tab:
         else:
             render_revision_evidence(st, selected_item)
         render_mfds_pdf_evidence(st, selected_item)
+
+
+def render_tab_panels(prefix, tab_items):
+    """Render the three existing panels inside one top-level tab."""
+    report_tab, ledger_tab, details_tab = st.tabs([
+        "01. 월별 업데이트 요약 보고서",
+        "02. 국내외 규격 및 가이던스 검토대장",
+        "03. 업데이트 내용 요약 및 개정이력",
+    ])
+    if not tab_items:
+        st.info("해당 조건의 데이터가 없습니다. 갱신을 통해 GitHub Actions에서 업데이트를 실행할 수 있습니다.")
+        return
+    with report_tab:
+        render_report_panel(tab_items)
+    with ledger_tab:
+        render_ledger_panel(tab_items)
+    with details_tab:
+        render_details_panel(tab_items, prefix)
+
+
+if not filtered_data:
+    st.info("해당 조건의 데이터가 없습니다. 갱신을 통해 GitHub Actions에서 업데이트를 실행할 수 있습니다.")
+    st.stop()
+
+tab_totals = tab_counts(filtered_data)
+taewoong_tab, general_tab = st.tabs([
+    f"태웅메디칼 ({tab_totals[VIEW_TAEWOONG]}건)",
+    f"종합 (체외진단의료기기 포함) ({tab_totals[VIEW_GENERAL]}건)",
+])
+
+with taewoong_tab:
+    counts = category_counts(filter_by_tab(filtered_data, VIEW_TAEWOONG))
+    render_html(
+        '<div class="rw-panel-head"><h2>태웅메디칼 <span class="rw-subtle">— QMS·SOP·심사 대응 핵심 자료</span></h2></div>'
+    )
+    st.caption("이식형 스텐트·내시경 고주파 치료기·내시경 부속기기 관련 제품 규제와, MDSAP·EU MDR·한국 MFDS(약전 포함)·UK MHRA의 수평 규격/QMS·시험·표준 자료를 모읍니다.")
+    st.caption("문서 분류: " + " · ".join(f"{name} {count}건" for name, count in sorted(counts.items(), key=lambda x: -x[1])))
+    render_tab_panels("taewoong", filter_by_tab(filtered_data, VIEW_TAEWOONG))
+
+with general_tab:
+    counts = category_counts(filter_by_tab(filtered_data, VIEW_GENERAL))
+    render_html(
+        '<div class="rw-panel-head"><h2>종합 <span class="rw-subtle">— 체외진단의료기기(IVDR) 포함 전체 보관</span></h2></div>'
+    )
+    st.caption("체외진단(IVDR) 전용 자료, 태웅 제품 키워드와 무관한 FDA 개별 품목 분류·면제, 예외사용 승인 대장 등 참고 목록을 계속 보관합니다. 향후 제품 확장 시 자료가 사라지지 않도록 전체를 유지합니다.")
+    st.caption("문서 분류: " + " · ".join(f"{name} {count}건" for name, count in sorted(counts.items(), key=lambda x: -x[1])))
+    render_tab_panels("general", filter_by_tab(filtered_data, VIEW_GENERAL))
+
 
 
 st.markdown(

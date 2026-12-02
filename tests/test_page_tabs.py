@@ -1,8 +1,7 @@
-"""The dashboard's three pages share filters but contain separate panels."""
+"""The employee dashboard keeps its three pages with shared filters."""
 import json
 from pathlib import Path
 
-import pytest
 import requests
 import streamlit as st
 from streamlit.testing.v1 import AppTest
@@ -14,8 +13,8 @@ ITEMS = [
 ]
 LABELS = ['01. 월별 업데이트 요약 보고서', '02. 국내외 규격 및 가이던스 검토대장', '03. 업데이트 내용 요약 및 개정이력']
 
-@pytest.mark.parametrize('filename', ['app.py', 'employee_app.py'])
-def test_tabs_contain_separate_filtered_panels_and_selection(monkeypatch, filename):
+
+def test_tabs_contain_separate_filtered_panels_and_selection(monkeypatch):
     st.cache_data.clear()
     def request(self, method, url, **kwargs):
         response = requests.Response()
@@ -23,7 +22,7 @@ def test_tabs_contain_separate_filtered_panels_and_selection(monkeypatch, filena
         response._content = json.dumps(ITEMS if url.endswith('regulations.json') else {'status': 'ok'}).encode()
         return response
     monkeypatch.setattr(requests.sessions.Session, 'request', request)
-    app = AppTest.from_file(str(ROOT / filename), default_timeout=30).run()
+    app = AppTest.from_file(str(ROOT / 'employee_app.py'), default_timeout=30).run()
     assert not app.exception
     assert [tab.label for tab in app.tabs] == LABELS
     report, ledger, details = app.tabs

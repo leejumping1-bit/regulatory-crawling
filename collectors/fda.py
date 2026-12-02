@@ -12,10 +12,10 @@ from urllib.parse import urlencode, urlparse
 
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 from collectors.http_utils import fetch  # noqa: E402
-from collectors.device_scope import has_explicit_device_term  # noqa: E402
+from collectors.device_scope import has_explicit_device_term, has_substantive_device_scope  # noqa: E402
 from collectors.summarizer import summarize, guess_manufacturer_obligation  # noqa: E402
 from collectors.diff_engine import generate_gap  # noqa: E402
-from collectors.store import load_previous_snapshot, save_snapshot  # noqa: E402
+from collectors.store import load_previous_snapshot, save_snapshot, load_regulations  # noqa: E402
 
 VERSIONS_API = "https://www.ecfr.gov/api/versioner/v1/versions/title-21.json?part=820"
 FULL_API_TMPL = "https://www.ecfr.gov/api/versioner/v1/full/{date}/title-21.xml?part=820"
@@ -32,6 +32,25 @@ FR_FIELDS = ("document_number", "title", "type", "publication_date", "effective_
 # Bound both request count and bytes; an exhausted budget is incomplete, not no-match.
 FR_TEXT_LIMIT = 40
 FR_TEXT_BYTES = 2_000_000
+
+# 의료기기와 무관한 문서 계열. 제목이 이 계열이면 본문에 "medical device"가
+# 우연히 한두 번 나와도 수집하지 않는다(색소첨가물·의약품 시설등록 등).
+OFF_TARGET_TITLE_PATTERNS = (
+    r"color additive",
+    r"food additive",
+    r"dietary supplement",
+    r"drug establishment registration",
+    r"drug listing requirements",
+    r"animal drug",
+    r"\bcosmetic\b",
+    r"\btobacco\b",
+)
+_OFF_TARGET_RE = re.compile("|".join(OFF_TARGET_TITLE_PATTERNS), re.IGNORECASE)
+
+
+def is_off_target_document(title):
+    """Return True for FDA document families that are not medical devices."""
+    return bool(_OFF_TARGET_RE.search(str(title or "")))
 
 
 class IncompleteFederalRegister(RuntimeError):
@@ -145,6 +164,7 @@ def discover_federal_register(since_year=2026, since_month=1, today_only=False):
         if (not valid_date or url.scheme != "https" or url.hostname != "www.federalregister.gov" or
             not url.path.startswith("/documents/") or
             not title or not row.get("document_number") or
+            is_off_target_document(title) or
             not any(a.get("slug") == "food-and-drug-administration" for a in row.get("agencies", [])) or
             not (row.get("type") in ("Rule", "Proposed Rule") or
                  row.get("type") == "Notice" and re.search(r"\bguidance\b", title, re.I))):
@@ -169,7 +189,10 @@ def discover_federal_register(since_year=2026, since_month=1, today_only=False):
             except Exception as exc:
                 failures.append(f'{number}: {exc}')
                 continue
-            if not has_explicit_device_term(fetched_text):
+            # 제목/초록에 기기 신호가 없는 문서는 본문에서 "medical device"가
+            # 한 번 스쳐 지나가는 것만으로는 인정하지 않는다. 여러 번(실질적 언급)
+            # 확인되어야 수집 대상으로 본다.
+            if not (has_explicit_device_term(fetched_text) and has_substantive_device_scope(fetched_text)):
                 continue
         # 이미 저장된 같은 문서번호의 스냅샷이 있으면 ★ 판정에 재사용한다.
         # (제목만으로 기기 문서인 항목도 재수집 때 ★가 사라지지 않게 한다.)
@@ -235,17 +258,29 @@ def _part_text(xml_text):
     return re.sub(r"\s+", " ", " ".join(root.itertext())).strip() or None
 
 
+def _stored_part_820():
+    """Return True when the ledger actually contains the Part 820 row."""
+    try:
+        return any(item.get("publisher") == "FDA (US)" and item.get("doc_no") == DOC_NO
+                   for item in load_regulations() if isinstance(item, dict))
+    except Exception:
+        return False
+
+
 def _run_part_820(since_year=2026, since_month=1, today_only=False):
     latest_date, err = _get_latest_issue_date()
     if latest_date is None:
         raise RuntimeError(f"FDA 버전 확인 실패: {getattr(err, 'error', err)}")
 
+    # 버전 API의 최신 개정일만 보고 건너뛰면, 대장에 Part 820이 없는 상태(유실·복구)를
+    # 영원히 되살리지 못한다. 실제 저장 여부를 먼저 확인한다.
+    stored = _stored_part_820()
     prev_seen = load_previous_snapshot("FDA", LAST_SEEN_KEY)
-    if prev_seen and prev_seen.strip() >= latest_date:
+    if stored and prev_seen and prev_seen.strip() >= latest_date:
         return [], None
-    if today_only and latest_date != date.today().isoformat():
+    if stored and today_only and latest_date != date.today().isoformat():
         return [], None
-    if not today_only and (int(latest_date[:4]), int(latest_date[5:7])) < (since_year, since_month):
+    if stored and not today_only and (int(latest_date[:4]), int(latest_date[5:7])) < (since_year, since_month):
         return [], None
 
     # Compare the actual official text immediately before the amendment, never a
@@ -261,19 +296,25 @@ def _run_part_820(since_year=2026, since_month=1, today_only=False):
     if not plain_text or not prev_text:
         raise RuntimeError("공식 개정 전/후 원문 형식 확인 실패")
     if plain_text == prev_text:
-        return [], None
+        if stored:
+            return [], None
+        gap = None
+    else:
+        gap = generate_gap(prev_text, plain_text)
 
-    gap = generate_gap(prev_text, plain_text)
     summary = summarize(f"{DOC_NO} — {latest_date} 개정 반영", plain_text)
     title = f"21 CFR Part 820 (Quality Management System Regulation) — {latest_date} 개정 반영"
     item = {
         "search_month": latest_date[:7],
         "publish_date": "",  # amendment date is not a verified publication date
         "effective_date": "",
+        "document_status": "final",
         "publisher": "FDA (US)",
         "doc_no": DOC_NO,
         "title": title,
         "summary": summary,
+        "summary_source": {"type": "official_document_excerpt",
+                           "url": HUMAN_URL_TMPL, "date": latest_date},
         "scope": "종합",
         "manufacturer_obligation": "★" if guess_manufacturer_obligation(title, plain_text) else "",
         "url": HUMAN_URL_TMPL,

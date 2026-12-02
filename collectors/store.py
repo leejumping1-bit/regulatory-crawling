@@ -15,6 +15,8 @@ from datetime import datetime, timezone, timedelta
 
 import requests
 
+from collectors.applicability import apply_classification
+
 KST = timezone(timedelta(hours=9))
 BASE_DIR = os.path.join(os.path.dirname(__file__), "..")
 DATA_PATH = os.path.join(BASE_DIR, "data", "regulations.json")
@@ -53,6 +55,11 @@ def load_remote_regulations(url, timeout=15):
 
 def save_regulations(items):
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
+    # 탭 구분(태웅메디칼/종합)과 문서 분류는 저장 시점에 항상 다시 계산한다.
+    # 수집기별로 분류 코드를 중복 구현하지 않고, 이 한 지점에서 이후 수집분까지
+    # 자동으로 태깅되도록 한다.
+    for item in items:
+        apply_classification(item)
     # 정렬은 변경 이벤트일·개정일을 우선하되 원래 고시일 필드는 덮어쓰지 않는다.
     items = sorted(items, key=lambda x: (x.get("change_date") or x.get("revision_date") or x.get("publish_date") or ""), reverse=True)
     for idx, it in enumerate(items, start=1):

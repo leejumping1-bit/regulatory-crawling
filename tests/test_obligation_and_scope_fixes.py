@@ -101,7 +101,8 @@ def test_fda_sets_star_and_saves_snapshot_from_fetched_full_text(monkeypatch):
     )
     monkeypatch.setattr(
         fda, "fetch_fr_text",
-        lambda url: "Manufacturers shall maintain a quality management system for the medical device.",
+        lambda url: "Manufacturers shall maintain a quality management system for the medical device. "
+            "The medical device must be safe.",
     )
     monkeypatch.setattr(fda, "save_snapshot", lambda agency, doc_no, text: saved.update(
         agency=agency, doc_no=doc_no, text=text))
@@ -123,7 +124,8 @@ def test_fda_without_manufacturer_duty_is_not_starred(monkeypatch):
     )
     monkeypatch.setattr(
         fda, "fetch_fr_text",
-        lambda url: "This notice announces a public meeting about medical devices.",
+        lambda url: "This notice announces a public meeting about medical devices. "
+            "Comments on medical devices are welcome.",
     )
     monkeypatch.setattr(fda, "save_snapshot", lambda *a: None)
 

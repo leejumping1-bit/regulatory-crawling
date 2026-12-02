@@ -20,8 +20,9 @@ def test_anvisa_candidate_in_details_tab_marks_failed_revalidation(monkeypatch, 
     monkeypatch.setattr(requests.sessions.Session, 'request', request)
     app = AppTest.from_file(str(ROOT / filename), default_timeout=30).run()
     assert not app.exception
-    assert len(app.tabs) == 3
-    details = app.tabs[2]
+    details_tabs = [tab for tab in app.tabs if tab.label.startswith('03.')]
+    assert len(details_tabs) >= 1
+    details = details_tabs[0]
     assert any('old wording' in x.value for x in details.text)
     assert any('new wording' in x.value for x in details.text)
     assert any('최신 여부 미확인' in x.value for x in details.caption)

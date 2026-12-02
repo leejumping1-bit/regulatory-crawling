@@ -1,7 +1,7 @@
 from collectors import mhra
 
 
-def test_events_keep_official_dates_history_and_distinct_identity():
+def test_events_keep_official_dates_history_and_page_identity():
     content = {
         'base_path': '/guidance/example', 'title': 'Medical devices guidance',
         'first_published_at': '2020-01-01T00:00:00Z',
@@ -14,7 +14,9 @@ def test_events_keep_official_dates_history_and_distinct_identity():
     }
     events = mhra.events_from_content(content, '2026-01-01')
     assert len(events) == 2
-    assert len({e['doc_no'] for e in events}) == 2
+    # 한 문서의 변경 이벤트는 모두 같은 페이지 식별자를 쓴다(대장 1행 = 문서 1건).
+    assert len({e['doc_no'] for e in events}) == 1
+    assert events[0]['doc_no'].startswith('MHRA-')
     assert all(e['publish_date'] == '2020-01-01' for e in events)
     assert [e['change_date'] for e in events] == ['2026-02-03', '2026-01-02']
     assert events[0]['effective_date'] is None

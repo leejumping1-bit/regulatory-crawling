@@ -4,14 +4,25 @@ import pytest
 from collectors import fda
 
 
+@pytest.fixture(autouse=True)
+def _no_repository_snapshot_writes(monkeypatch):
+    monkeypatch.setattr(fda, 'save_snapshot', lambda *args, **kwargs: None)
+
+
 def row(n='2026-12345'):
     return {'document_number': n, 'title': 'A classification', 'abstract': 'A device.', 'type': 'Rule', 'publication_date': '2026-01-01', 'html_url': f'https://www.federalregister.gov/documents/2026/01/01/{n}/example', 'raw_text_url': f'https://www.federalregister.gov/documents/full_text/text/2026/01/01/{n}.txt', 'agencies': [{'slug': 'food-and-drug-administration'}]}
 
 
 def test_body_term_included(monkeypatch):
     monkeypatch.setattr(fda, 'federal_register_fetch', lambda url: SimpleNamespace(ok=True, text=json.dumps({'count': 1, 'total_pages': 1, 'results': [row()]})))
-    monkeypatch.setattr(fda, 'fetch_fr_text', lambda url: 'Background: The medical device is regulated.')
+    monkeypatch.setattr(fda, 'fetch_fr_text', lambda url: 'Background: The medical device is regulated. Another medical device is exempt.')
     assert [x['doc_no'] for x in fda.discover_federal_register()] == ['2026-12345']
+
+
+def test_single_incidental_body_mention_does_not_pull_in_a_non_device_rule(monkeypatch):
+    monkeypatch.setattr(fda, 'federal_register_fetch', lambda url: SimpleNamespace(ok=True, text=json.dumps({'count': 1, 'total_pages': 1, 'results': [row()]})))
+    monkeypatch.setattr(fda, 'fetch_fr_text', lambda url: 'This rule does not apply to a medical device.')
+    assert fda.discover_federal_register() == []
 
 
 def test_failed_body_preserves_partial_results_and_reports_incomplete(monkeypatch):

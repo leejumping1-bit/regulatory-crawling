@@ -2,6 +2,52 @@
 
 import re
 
+from collectors.applicability import (
+    TAB_LABELS,
+    VIEW_GENERAL,
+    VIEW_TAEWOONG,
+    classify as classify_item,
+)
+
+
+def view_tab_of(item):
+    """Return the stored tab, classifying old rows that predate the field."""
+    value = item.get("view_tab")
+    if value in (VIEW_TAEWOONG, VIEW_GENERAL):
+        return value
+    return classify_item(item)["view_tab"]
+
+
+def doc_category_of(item):
+    value = item.get("doc_category")
+    if isinstance(value, str) and value.strip():
+        return value
+    return classify_item(item)["doc_category"]
+
+
+def filter_by_tab(data, tab):
+    """Return only the items that belong to the given top-level tab."""
+    return [item for item in data if view_tab_of(item) == tab]
+
+
+def tab_label(tab):
+    return TAB_LABELS.get(tab, tab)
+
+
+def tab_counts(data):
+    counts = {VIEW_TAEWOONG: 0, VIEW_GENERAL: 0}
+    for item in data:
+        counts[view_tab_of(item)] += 1
+    return counts
+
+
+def category_counts(items):
+    counts = {}
+    for item in items:
+        key = doc_category_of(item)
+        counts[key] = counts.get(key, 0) + 1
+    return counts
+
 
 def mdsap_status_is_stale(timestamp, now=None):
     from datetime import datetime, timezone, timedelta

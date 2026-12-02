@@ -59,6 +59,142 @@ BOARD_QUERY_PARAMS = {
 # 제목에 이 키워드가 포함된 경우만 수집 대상으로 삼는다 (서버 검색 + 클라이언트 재확인 이중 체크)
 TITLE_KEYWORDS = ["의료기기", "약전"]
 
+# 의료기기 규제와 무관한 R&D 사업·훈령·행정 운영규정은 수집하지 않는다.
+# (예: 「범부처첨단의료기기연구개발사업운영관리규정」 훈령 — 의료기기 제조·품질·심사와 무관)
+NON_DEVICE_TITLE_PATTERNS = (
+    r"연구개발사업",
+    r"운영관리규정",
+    r"성과평가",
+    r"사업단",
+    r"\bR&D\b",
+)
+_NON_DEVICE_TITLE_RE = re.compile("|".join(NON_DEVICE_TITLE_PATTERNS), re.IGNORECASE)
+
+# MFDS 페이지 어디에나 딸려 오는 전역 내비게이션(푸터) 문구. 본문 추출 시 버린다.
+SITE_NAV_LINES = {
+    "법률 제·개정 현황", "해외 규정 개정 소식", "임상시험 규제정보",
+    "법, 시행령, 시행규칙", "고시훈령예규", "제개정고시등", "입법/행정예고",
+    "공무원지침서/민원인안내서", "식의약법령정보 모바일서비스", "자료실",
+    "법률 제·개정 현황 해외 규정 개정 소식 임상시험 규제정보",
+}
+
+
+def is_non_device_title(title):
+    """의료기기 제조·품질·허가와 무관한 R&D·행정 운영 문서인지 판정한다."""
+    return bool(_NON_DEVICE_TITLE_RE.search(str(title or "")))
+
+
+def _is_site_nav_line(line):
+    text = re.sub(r"\s+", " ", str(line or "")).strip()
+    if not text:
+        return False
+    if text in SITE_NAV_LINES:
+        return True
+    # 푸터 메뉴가 한 줄로 붙어 나오는 경우(공백 포함 80자 이내, 메뉴 문구 2개 이상)
+    hits = sum(1 for label in ("법률 제·개정 현황", "해외 규정 개정 소식", "임상시험 규제정보")
+               if label in text)
+    return hits >= 2 and len(text) <= 80
+
+
+def _clean_notice_text(text):
+    """사이트 내비게이션 줄을 걷어낸 공고 본문 텍스트."""
+    lines = []
+    for raw in str(text or "").splitlines():
+        line = re.sub(r"\s+", " ", raw).strip()
+        if not line or _is_site_nav_line(line):
+            continue
+        lines.append(line)
+    return "\n".join(lines)
+
+
+NOTICE_HEADING_RE = re.compile(
+    r"(?:^|\n)\s*(?:[1-3１-３]\s*[.．\u3001]\s*)?(개정\s*이유|제정\s*이유|주요\s*내용|주요\s*사항|의견\s*제출)",
+    re.IGNORECASE,
+)
+EFFECTIVE_DATE_RE = re.compile(
+    r"(20\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*부터\s*시행"
+)
+OPINION_DEADLINE_RE = re.compile(
+    r"(20\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*까지"
+)
+
+
+def _notice_sections(text):
+    """행정예고·입법예고 본문을 1. 개정이유 / 2. 주요내용 / 3. 의견제출로 나눈다."""
+    source = _clean_notice_text(text)
+    if not source:
+        return {}
+    matches = list(NOTICE_HEADING_RE.finditer(source))
+    if not matches:
+        return {}
+    sections = {}
+    for index, match in enumerate(matches):
+        label = re.sub(r"\s+", "", match.group(1))
+        key = ("개정이유" if label in {"개정이유", "제정이유"} else
+               "주요내용" if label in {"주요내용", "주요사항"} else "의견제출")
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(source)
+        body = source[match.end():end].strip(" :-.\n")
+        if body and key not in sections:
+            sections[key] = body
+    return sections
+
+
+def _summarize_notice(title, text, publish_date=None):
+    """공고 본문의 1~3항을 그대로 구조화한 요약(없으면 빈 문자열)."""
+    sections = _notice_sections(text)
+    if "개정이유" not in sections and "주요내용" not in sections:
+        return ""
+    parts = []
+    reason = sections.get("개정이유", "")
+    content = sections.get("주요내용", "")
+    opinion = sections.get("의견제출", "")
+    parts.append("[문서 목적]")
+    parts.append(reason or "원문에서 확인되지 않음")
+    parts.append("")
+    parts.append("[핵심 내용]")
+    if content:
+        items = re.split(r"(?=\s*[가-힣]\s*[.．]\s*)", content)
+        for item in [i.strip() for i in items if i.strip()]:
+            parts.append("- " + item)
+    else:
+        parts.append("원문에서 확인되지 않음")
+    parts.append("")
+    parts.append("[의견제출]")
+    if opinion:
+        deadline = OPINION_DEADLINE_RE.search(opinion)
+        if deadline:
+            parts.append(f"의견제출 기한: {deadline.group(1)}-{int(deadline.group(2)):02d}-{int(deadline.group(3)):02d}")
+        parts.append(opinion[:600])
+    else:
+        parts.append("원문에서 확인되지 않음")
+    parts.append("")
+    parts.append("[적용 범위]")
+    parts.append("행정예고 단계 문서입니다. 확정 고시의 시행일·경과조치를 별도로 확인해야 합니다."
+                 if ("예고" in str(title or "")) else "원문에서 확인되지 않음")
+    parts.append("")
+    parts.append("[Manufacturer obligation]")
+    parts.append("원문에서 확인되지 않음")
+    if publish_date:
+        parts.append("")
+        parts.append(f"[공고일] {publish_date}")
+    return "\n".join(parts).strip()
+
+
+def _extract_effective_date(text):
+    """본문에 명시된 시행일만 추출한다(추정하지 않음)."""
+    match = EFFECTIVE_DATE_RE.search(_clean_notice_text(text))
+    if not match:
+        return None
+    return f"{match.group(1)}-{int(match.group(2)):02d}-{int(match.group(3)):02d}"
+
+
+def _document_status(title):
+    """초안(입법·행정예고)과 확정 고시를 구분한다."""
+    text = str(title or "")
+    if "예고" in text or "(안)" in text or "제정고시(안)" in text:
+        return "draft"
+    return "final"
+
 # 이 문서들은 "법 원문 자체"가 통째로 교체되는 문서라 Gap 분석 중요도가 특히 높다 → SOP 강제 ★
 FULL_LAW_PATTERNS = ["의료기기법 시행규칙", "의료기기법 시행령", "「의료기기법」"]
 AMENDMENT_PATTERNS = (
@@ -119,7 +255,7 @@ def _visible_detail_text(html):
     for tag in soup(["script", "style", "noscript", "svg", "nav", "header", "footer"]):
         tag.decompose()
     content = soup.select_one(".bv_cont") or soup.select_one("main") or soup.body or soup
-    return content.get_text("\n", strip=True)
+    return _clean_notice_text(content.get_text("\n", strip=True))
 
 
 def _has_major_content(text):
@@ -293,6 +429,9 @@ def _extract_rows_from_html(html, board_name, board_url, keyword, since_year, si
             continue
         if not any(kw in title for kw in BOARD_KEYWORDS.get(board_name, [keyword])):
             continue
+        if is_non_device_title(title):
+            # R&D 사업·행정 운영 훈령은 의료기기 규제 자료가 아니다.
+            continue
 
         view_url = _safe_url(board_url, href)
         if not view_url:
@@ -393,7 +532,8 @@ def _fetch_detail_and_attachment(view_url):
 
     dsoup = BeautifulSoup(res.text, "html.parser")
     page_text = _visible_detail_text(res.text)
-    m_no = DOC_NO_RE.search(page_text)
+    # 문서번호는 본문 첫머리의 공고·고시 번호를 우선한다(본문이 인용하는 과거 번호와 구분).
+    m_no = DOC_NO_RE.search(re.sub(r"\s+", " ", page_text)[:600])
 
     # 제개정고시등(m_207)은 본문에 식약처가 정리한 <주요내용>이 있으므로
     # 전문 PDF보다 사람이 읽기 쉬운 공식 요약 본문을 우선 사용한다.
@@ -401,6 +541,13 @@ def _fetch_detail_and_attachment(view_url):
         major_content = _extract_major_content(page_text)
         if major_content:
             return major_content, (m_no.group(1) if m_no else None), "OK (본문 주요내용 항목)"
+
+    # 행정예고·입법예고 공고문은 사이트 푸터가 아니라 "1. 개정이유 ~ 3. 의견제출" 본문을
+    # 요약 근거로 쓴다.
+    sections = _notice_sections(page_text)
+    if "개정이유" in sections or "주요내용" in sections:
+        return (_clean_notice_text(page_text), (m_no.group(1) if m_no else None),
+                "OK (본문 공고문 1~3항)")
 
     for att in dsoup.find_all("a", href=True):
         href = att.get("href")
@@ -459,7 +606,7 @@ def run(since_year=2026, since_month=1, today_only=False):
             if c["board"] == "제개정고시등":
                 body_text, doc_no_from_detail, status = _fetch_detail_and_attachment(c["view_url"])
                 doc_no = c["doc_no"] or doc_no_from_detail
-            elif c["attachments"]:
+            elif c["attachments"] and "예고" not in c["title"]:
                 body_text, status = _fetch_attachment_text(c["attachments"])
                 doc_no = c["doc_no"]
             else:
@@ -474,17 +621,32 @@ def run(since_year=2026, since_month=1, today_only=False):
 
             summary_source = body_text
             full_law = _is_full_law(c["title"])
-            if body_text:
+            notice_summary = _summarize_notice(c["title"], body_text, c["pub_date"]) if body_text else ""
+            if body_text and notice_summary:
+                summary = notice_summary
+                summary_status = "source_extracted"
+                import hashlib
+                excerpt = _clean_notice_text(body_text)[:4000]
+                summary_source_record = {
+                    "type": "official_document_excerpt",
+                    "text": excerpt,
+                    "url": c["view_url"],
+                    "sha256": hashlib.sha256(excerpt.encode("utf-8")).hexdigest(),
+                }
+            elif body_text:
                 summary = summarize(c["title"], summary_source)
                 summary_status = "source_extracted"
+                summary_source_record = None
             else:
                 summary = f"[요약 오류] 공식 원문을 확보·추출하지 못해 요약을 생성하지 않았습니다. ({status})"
                 summary_status = "source_unavailable"
+                summary_source_record = None
 
-            results.append({
+            item = {
                 "search_month": (c["pub_date"] or "")[:7],
                 "publish_date": c["pub_date"],
-                "effective_date": None,
+                "effective_date": _extract_effective_date(body_text) if body_text else None,
+                "document_status": _document_status(c["title"]),
                 "publisher": "MFDS (Korea)",
                 "doc_no": doc_no,
                 "title": c["title"],
@@ -498,7 +660,10 @@ def run(since_year=2026, since_month=1, today_only=False):
                 "url": c["view_url"],
                 "revision_evidence": collect_revision_evidence({"url": c["view_url"], "title": c["title"]}),
                 "gap_analysis": gap,
-            })
+            }
+            if summary_source_record:
+                item["summary_source"] = summary_source_record
+            results.append(item)
         except Exception as e:
             print(f"[mfds] 후보 처리 중 오류(건너뜀): {c.get('title')} — {e}")
             continue
