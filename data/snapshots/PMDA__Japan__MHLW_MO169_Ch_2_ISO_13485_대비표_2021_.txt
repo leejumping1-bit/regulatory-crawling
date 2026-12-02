@@ -11,20 +11,20 @@ Note for understanding the requirements of MHLW MO 169 Chapter 2,
 as amended in 2021 
 Section 1 General Rules 1 Scope  
 4 1, paragraph 4 and 5 Scope of the requirements of this chapter is explained in this Article. 
-Article 4.1 specifies that Class 1 medical devices are exempted  from 
-the requirements of design and development, Article 30 to Artic le 36-
+Article 4.1 specifies that Class 1 medical devices are exempted from 
+the requirements of design and development, Article 30 to Article 36-
 2. 
-Article 4.2 and 4.3 specifies t he rule of exclusion and non-app lication 
-of the requirements. These articl es are identical to the descri ption of 
+Article 4.2 and 4.3 specifies the rule of exclusion and non-application 
+of the requirements. These articles are identical to the description of 
 ISO13485:2016 clause 1, paragraph 4 and 5. 
 Section 2 Quality Management System 4. Quality management system  
-5-1 4.1.1 Roles undertaken by the  organization are Marketing Au thorization 
-Holder provided by Article 23- 2.1 of PMD Act, Registered 
-Manufacturing Site provided by A rticle 23-2-3.1 and 23-2-4.1 of  PMD 
+5-1 4.1.1 Roles undertaken by the organization are Marketing Authorization 
+Holder provided by Article 23-2.1 of PMD Act, Registered 
+Manufacturing Site provided by Article 23-2-3.1 and 23-2-4.1 of PMD 
 Act, Seller of pharmaceutical products provided by Article 24.1 of PMD 
 Act, Seller and Leaser of specially-controlled medical devices provided 
-by Article 39.1 of PMD Act, R epairer of medical devices provide d by 
-Article 40-2.1 of PMD Act, or Seller and Leaser of controlled m edical 
+by Article 39.1 of PMD Act, Repairer of medical devices provided by 
+Article 40-2.1 of PMD Act, or Seller and Leaser of controlled medical 
 devices provided by Article 39-3.1 of PMD Act. 
 5-2 4.1.2  
 5-3 4.1.3  
@@ -34,9 +34,9 @@ devices provided by Article 39-3.1 of PMD Act.
 6 4.2.1  
 7-1 4.2.2  
 7-2 4.2.3  
-8 4.2.4  The retention period of  obsolete documents required by the ordinance 
+8 4.2.4  The retention period of obsolete documents required by the ordinance 
 is specified by Article 67. 
-9 4.2.5 The record retention per iod required by the ordinance i s specified by 
+9 4.2.5 The record retention period required by the ordinance is specified by 
 Article 68. 
 Section 3 Management responsibility 5. Management responsibility  
 10 5.1   
@@ -73,9 +73,9 @@ Section 5 Product realization 7. Product realization
 32 7.3.4   
 33 7.3.5   
 34 7.3.6   
-35-1 7.3.7  Clinical evaluations  and/or evaluation of performan ce of the medical 
-devices are required to be impl emented as part of design and 
-development validation, in the ca se that the medical device is 
+35-1 7.3.7  Clinical evaluations and/or evaluation of performance of the medical 
+devices are required to be implemented as part of design and 
+development validation, in the case that the medical device is 
 designated by 23-2-5.3 or 23-2-9.4 of PMD Act. 
 35-2 7.3.8  
 36-1 7.3.9   
@@ -95,7 +95,7 @@ Correspondence between ISO13485:2016 and MHLW MO 169 Chapter 2, as revised in 20
 48 7.5.9.1  
 49 7.5.9.2  The requirements of Article 49.2 and Article 49.3, which are identical 
 to the requirements of ISO13485:2016 7.5.9.2 paragraph 2 and 3, are 
-not applied, when the organizati on is the person operating the 
+not applied, when the organization is the person operating the 
 registered manufacturing site.   
 51 7.5.10   
 52 7.5.11   
@@ -107,16 +107,16 @@ improvement
  
 54 8.1  
 55-1 8.2.1  
-55-2 8.2.2 This article is ident ical to the requirement of ISO1 3485:2016 8.2.2. 
-However, it should be noted that  the organization is required t o 
+55-2 8.2.2 This article is identical to the requirement of ISO13485:2016 8.2.2. 
+However, it should be noted that the organization is required to 
 determine the need to report the information to the Marketing 
-Authorization Holder instead of  the regulatory authorities, whe n the 
+Authorization Holder instead of the regulatory authorities, when the 
 organization is the person operating the registered manufacturing site. 
-55-3 8.2.3 This article is ident ical to the requirement of ISO1 3485:2016 8.2.3. 
-However, it should be noted that  the organization is required t o notify 
-the information to the Marketing Authorization Holder instead o f the 
-regulatory authorities, when the organization is the person ope rating 
-the registered manufacturing site . Record of the notification s hall also 
+55-3 8.2.3 This article is identical to the requirement of ISO13485:2016 8.2.3. 
+However, it should be noted that the organization is required to notify 
+the information to the Marketing Authorization Holder instead of the 
+regulatory authorities, when the organization is the person operating 
+the registered manufacturing site. Record of the notification shall also 
 be maintained. 
 56 8.2.4  
 57 8.2.5   
