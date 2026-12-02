@@ -543,6 +543,14 @@ def render_details_panel(tab_items, key_suffix):
                 st.link_button("요약 출처 열기", source_url)
         if selected_item.get("summary_status") == "summary_unavailable":
             st.warning("한글 요약을 생성하지 못했습니다. 아래 내용은 공식 영문 원문입니다.")
+        if selected_item.get("summary_pinned"):
+            note = selected_item.get("summary_pinned_note")
+            st.caption("수동 반영 요약: 자동 재수집에서 보호되는 항목입니다." + (f" ({note})" if note else ""))
+            review = selected_item.get("summary_pinned_review_needed")
+            if isinstance(review, dict):
+                st.warning("고정한 요약 이후 새 공식 일자가 확인되었습니다"
+                           f" (고정 기준 {review.get('pinned_source_date', '-')} → 수집 {review.get('crawl_event_date', '-')})."
+                           " 요약을 다시 검토한 뒤 다시 고정하세요.")
         if selected_item.get("summary_retained_stale"):
             reason = selected_item.get("summary_retained_stale_reason")
             if reason == "generation_failed_or_deferred":

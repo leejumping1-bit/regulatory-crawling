@@ -22,6 +22,25 @@ BASE_DIR = os.path.join(os.path.dirname(__file__), "..")
 DATA_PATH = os.path.join(BASE_DIR, "data", "regulations.json")
 SNAPSHOT_DIR = os.path.join(BASE_DIR, "data", "snapshots")
 
+# --- 수동 반영 요약 고정(summary pin) -----------------------------------------
+# 매일 도는 scheduled_crawl.yml 은 2026-01부터 전체를 다시 훑어 같은 문서를 upsert한다.
+# 그때 자동 수집 결과가 사람이 확인해 넣은 요약·근거·판정을 덮어쓰면 수동 작업이 사라진다.
+# summary_pinned: true 인 항목은 아래 필드를 기존 값으로 되돌린 뒤 저장한다.
+# (항목 단위로 summary_pinned_fields: [...] 를 주면 그 목록만 고정한다.)
+PINNED_FIELDS = (
+    "summary", "summary_status", "summary_source", "summary_provenance",
+    "summary_retained_stale", "summary_retained_stale_reason",
+    "effective_date", "document_status", "manufacturer_obligation",
+    "revision_evidence", "gap_analysis", "url",
+)
+# 고정 항목이 스스로 들고 다니는 메타데이터(고정 시각·사유·고정 기준일 등).
+PIN_META_FIELDS = (
+    "summary_pinned", "summary_pinned_at", "summary_pinned_note",
+    "summary_pinned_fields", "summary_pinned_source_date",
+)
+# 문서의 공식 일자 후보. 고정 요약보다 새 일자가 확인되면 재검토 표시를 남긴다.
+DOCUMENT_DATE_FIELDS = ("change_date", "revision_date", "publish_date")
+
 
 def load_regulations():
     if not os.path.exists(DATA_PATH):
@@ -88,6 +107,70 @@ def save_regulations(items):
     return items
 
 
+def latest_document_date(item):
+    """Return the latest official date the item carries (ISO strings compare directly)."""
+    dates = [item.get(field) for field in DOCUMENT_DATE_FIELDS
+             if isinstance(item.get(field), str) and item[field].strip()]
+    return max(dates) if dates else ""
+
+
+def pin_summary(item, note=None, fields=None):
+    """Drop an item's curated summary into the pinned state so re-crawls keep it.
+
+    Called by the curation script (scripts/pin_manual_summaries.py) and usable from
+    any manual repair path. The item is modified in place and returned.
+    """
+    item["summary_pinned"] = True
+    item["summary_pinned_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if note:
+        item["summary_pinned_note"] = note
+    if fields:
+        item["summary_pinned_fields"] = list(fields)
+    source_date = latest_document_date(item)
+    if source_date:
+        item["summary_pinned_source_date"] = source_date
+    item.pop("summary_pinned_review_needed", None)
+    return item
+
+
+def _apply_summary_pin(old, new):
+    """Keep curated fields of a pinned item while still accepting fresh crawl metadata."""
+    if not isinstance(old, dict) or old.get("summary_pinned") is not True or not isinstance(new, dict):
+        return new
+
+    fields = old.get("summary_pinned_fields")
+    if not isinstance(fields, (list, tuple)) or not fields:
+        fields = PINNED_FIELDS
+
+    result = dict(new)
+    for field in fields:
+        if field in old:
+            result[field] = old[field]
+        else:
+            result.pop(field, None)
+    for field in PIN_META_FIELDS:
+        result.pop(field, None)
+        if field in old:
+            result[field] = old[field]
+    result["summary_pinned"] = True
+
+    # 고정한 요약이 설명하는 공식 일자보다 새로운 개정이 보이면, 요약은 그대로 두되
+    # "다시 검토해야 한다"는 사실만 남긴다. 사람이 다시 고정하면 이 표시는 지워진다.
+    pinned_date = old.get("summary_pinned_source_date")
+    crawl_date = latest_document_date(new)
+    if pinned_date and crawl_date and crawl_date > pinned_date:
+        previous = old.get("summary_pinned_review_needed")
+        first_seen = previous.get("first_seen_at") if isinstance(previous, dict) else None
+        result["summary_pinned_review_needed"] = {
+            "first_seen_at": first_seen or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "pinned_source_date": pinned_date,
+            "crawl_event_date": crawl_date,
+        }
+    else:
+        result.pop("summary_pinned_review_needed", None)
+    return result
+
+
 def _retain_failed_collection(old, new):
     """Retain prior material only for an exact, fully identified record."""
     if not isinstance(old, dict) or new.get("publisher") not in {"MDCG (EU)", "MFDS (Korea)", "MDSAP"}:
@@ -124,7 +207,9 @@ def upsert_regulations(new_items):
     by_key = {f"{it.get('publisher')}::{it.get('doc_no')}": it for it in existing}
     for it in new_items:
         key = f"{it.get('publisher')}::{it.get('doc_no')}"
-        by_key[key] = _retain_failed_collection(by_key.get(key), it)
+        previous = by_key.get(key)
+        retained = _retain_failed_collection(previous, it)
+        by_key[key] = _apply_summary_pin(previous, retained)
     items = list(by_key.values())
     # MDCG는 같은 게시물이 전용 피드와 일반 피드에서 동시에 발견될 수 있다.
     # 같은 제목·URL이면 MDCG 번호가 있는 항목을 남기고 번호 없는 중복은 제거한다.

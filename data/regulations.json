@@ -1632,7 +1632,11 @@
       "url": "https://www.law.go.kr/법령/체외진단의료기기법시행규칙",
       "text": "[개정이유 및 주요내용]\n의료기기통합정보시스템을 통해 품질책임자 자격이 확인된 경우에는 체외진단의료기기 제조업ㆍ수입업 허가 또는 변경허가 신청 시 그 자격을 확인할 수 있는 서류의 제출을 면제하고, 개인용혈당검사지의 용기나 외장에 사용기한 및 개봉 후 사용기간을 적도록 하며, 체외진단의료기기 제조ㆍ수입 허가 등의 수수료를 명확히 규정하고, 수수료 납부대상자가 소상공인ㆍ중소기업자인 경우에는 수수료를 감경할 수 있는 근거를 신설하는 등 현행 제도의 운영상 나타난 일부 미비점을 개선ㆍ보완하려는 것임.",
       "sha256": "e66426194531ba32c0116d168cb65b24d1f41c46f4907c9f48e7419ddb91436a"
-    }
+    },
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-02T10:44:09+00:00",
+    "summary_pinned_note": "총리령 제2155호 수동 반영: 개정이유·주요내용 발췌 요약(원문 재추출 불가)",
+    "summary_pinned_source_date": "2026-09-18"
   },
   {
     "search_month": "2026-09",
@@ -3163,7 +3167,11 @@
       "url": "https://www.law.go.kr/법령/의료기기법시행규칙/(02127,20260701)",
       "text": "[일부개정] ◇ 개정이유 및 주요 내용 의료기기 제조 및 품질관리체계의 관리 기반을 확립하기 위하여 기술문서심사기관 지정 및 품질관리심사기관 지정의 유효기간을 4년으로 하고, 그 유효기간이 끝난 후에도 계속하여 업무를 수행하려면 유효기간 만료 전에 갱신을 받도록 하며, 의료기기 제조업자ㆍ수입업자 등은 식품의약품안전처장에게 의료기기 제조 및 품질관리체계에 관한 심사를 받고 적합성인정을 받도록 하는 등의 내용으로 「의료기기법」이 개정(법률 제21263호, 2025. 12. 30. 공포, 2026. 7. 1. 시행)됨에 따라, 기술문서심사기관ㆍ품질관리심사기관의 지정갱신 절차 및 의료기기 제조 및 품질관리체계에 대한 적합성인정 절차를 정하는 등 법률에서 위임된 사항과 그 시행에 필요한 사항을 정하려는 것임.",
       "sha256": "f545111626aecfb60e7b43c70017342bf033bc84850809843dd8e5083ef2dfba"
-    }
+    },
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-02T10:44:09+00:00",
+    "summary_pinned_note": "총리령 제2127호 수동 반영: 국가법령정보센터 개정문 기반 요약·시행일(2026-07-01)",
+    "summary_pinned_source_date": "2026-07-01"
   },
   {
     "search_month": "2026-07",
@@ -3693,7 +3701,11 @@
       "url": "https://www.law.go.kr/법령/의료기기법시행령/(36445,20260623)",
       "text": "[개정이유 및 주요내용]\n의료기기 제조 및 품질관리체계의 관리 기반을 확립하기 위하여 의료기기 제조업자ㆍ수입업자 등이 인허가 전에 식품의약품안전처장에게 받아야 하는 제조 및 품질관리체계에 대한 적합성 심사 등에 관한 사항을 규정하여 적합성인정 제도의 법적 근거를 명확히 하고, 거짓이나 그 밖의 부정한 방법으로 적합성인정을 받은 경우 그 인정을 취소하도록 하는 등의 내용으로 「의료기기법」이 개정(법률 제21263호, 2025. 12. 30. 공포, 2026. 7. 1. 시행)됨에 따라, 적합성인정의 취소 및 시정명령 등 필요한 조치를 명할 수 있는 식품의약품안전처장의 권한을 지방식품의약품안전청장에게 위임하는 등 법률에서 위임된 사항과 그 시행에 필요한 사항을 정하려는 것임.",
       "sha256": "7263d940aa0afeb7831a0f81d4ea988115649a95c193963789128b89ff4b94f5"
-    }
+    },
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-02T10:44:09+00:00",
+    "summary_pinned_note": "대통령령 제36445호 수동 반영: 개정이유·주요내용 발췌 요약(원문 재추출 불가)",
+    "summary_pinned_source_date": "2026-06-23"
   },
   {
     "search_month": "2026-06",
@@ -3896,7 +3908,11 @@
     "document_status": "draft",
     "taewoong_relevant": true,
     "view_tab": "taewoong",
-    "doc_category": "수평규격/QMS"
+    "doc_category": "수평규격/QMS",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-02T10:44:09+00:00",
+    "summary_pinned_note": "행정예고 요약 수동 재추출(푸터 안내문 → 개정이유·의견제출)",
+    "summary_pinned_source_date": "2026-06-12"
   },
   {
     "search_month": "2026-06",
@@ -3939,7 +3955,11 @@
     "document_status": "draft",
     "taewoong_relevant": true,
     "view_tab": "taewoong",
-    "doc_category": "수평규격/QMS"
+    "doc_category": "수평규격/QMS",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-02T10:44:09+00:00",
+    "summary_pinned_note": "행정예고 요약 수동 재추출(푸터 안내문 → 개정이유·의견제출)",
+    "summary_pinned_source_date": "2026-06-12"
   },
   {
     "search_month": "2026-06",
@@ -4651,7 +4671,11 @@
     "document_status": "draft",
     "taewoong_relevant": false,
     "view_tab": "general",
-    "doc_category": "수평규격/QMS"
+    "doc_category": "수평규격/QMS",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-02T10:44:09+00:00",
+    "summary_pinned_note": "행정예고 요약 수동 재추출(푸터 안내문 → 개정이유·의견제출)",
+    "summary_pinned_source_date": "2026-05-15"
   },
   {
     "search_month": "2026-05",
@@ -5508,7 +5532,11 @@
     "document_status": "draft",
     "taewoong_relevant": true,
     "view_tab": "taewoong",
-    "doc_category": "수평규격/QMS"
+    "doc_category": "수평규격/QMS",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-02T10:44:09+00:00",
+    "summary_pinned_note": "입법예고 요약 수동 재추출(푸터 안내문 → 개정이유·의견제출)",
+    "summary_pinned_source_date": "2026-04-03"
   },
   {
     "search_month": "2026-04",
@@ -5944,7 +5972,11 @@
     "document_status": "draft",
     "taewoong_relevant": true,
     "view_tab": "taewoong",
-    "doc_category": "수평규격/QMS"
+    "doc_category": "수평규격/QMS",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-02T10:44:09+00:00",
+    "summary_pinned_note": "행정예고 요약 수동 재추출(푸터 안내문 → 개정이유·의견제출)",
+    "summary_pinned_source_date": "2026-03-30"
   },
   {
     "search_month": "2026-03",
@@ -6018,7 +6050,11 @@
     "document_status": "draft",
     "taewoong_relevant": false,
     "view_tab": "general",
-    "doc_category": "수평규격/QMS"
+    "doc_category": "수평규격/QMS",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-02T10:44:09+00:00",
+    "summary_pinned_note": "행정예고 요약 수동 재추출(푸터 안내문 → 개정이유·의견제출)",
+    "summary_pinned_source_date": "2026-03-25"
   },
   {
     "search_month": "2026-03",
@@ -6462,7 +6498,11 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 191
+    "no": 191,
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-02T10:44:09+00:00",
+    "summary_pinned_note": "MHRA 'Regulating medical devices in the UK' 요약 수동 정비(구 #262 자리표시자 교체)",
+    "summary_pinned_source_date": "2026-02-20"
   },
   {
     "search_month": "2026-02",
