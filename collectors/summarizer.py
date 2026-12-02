@@ -16,13 +16,73 @@ from pathlib import Path
 
 # 제조업체 의무 판정은 내부 SOP 개정 여부가 아니라, 원문에 제조업체의
 # 의무·책임·문서화 요구가 명시되어 있는지를 확인한다.
-MANUFACTURER_OBLIGATION_PATTERNS = [
-    r"\bmanufacturer(?:s)?\b.{0,120}\b(?:shall|must|should|required|responsib(?:le|ility)|obligation|duty)\b",
-    r"\b(?:shall|must|should|required|responsib(?:le|ility)|obligation|duty)\b.{0,120}\bmanufacturer(?:s)?\b",
-    r"\bmanufacturer(?:s)?\b.{0,120}\b(?:document|documentation|record|records|maintain|assign|ensure|provide|notify|comply)\b",
-    r"(?:제조업체|제조자|제조자는|제조자의).{0,100}(?:해야|하여야|책임|의무|문서화|기록|필수|준수)",
-    r"(?:해야|하여야|책임|의무|문서화|기록|필수|준수).{0,100}(?:제조업체|제조자)",
-]
+#
+# 판정 규칙(심사 대응용, 오탐 최소화):
+#   한 문장 안에 ① 의무 주체(manufacturer(s), 제조업체, 제조자, 제조업자, 제조사)와
+#   ② 실제 요구 표현(shall, must, should, required to, obligation, duty, 책임,
+#      "해야 한다", "할 의무" 등)이 함께 있어야 한다.
+#   문서 머리말·메타데이터(예: "manufacturer: La Science; \nCECP dossier No: ..."나
+#   "EU technical documentation")처럼 주체와 명사만 나열된 줄은 요구 문장이 아니므로
+#   별표(★) 대상이 아니다. 문장 종결부호(. ; ! ?)와 메타데이터 줄을 넘어 매칭하지 않는다.
+#   (PDF 추출본처럼 줄바꿈만으로 끊긴 문장은 예외적으로 이어 붙인다.)
+MANUFACTURER_SUBJECT_PATTERN = (
+    r"\bmanufacturers?\b|제조업체|제조업자|제조자|제조사"
+)
+
+MANUFACTURER_OBLIGATION_EXPRESSION_PATTERN = r"""
+    \bshall\b | \bmust\b | \bshould\b | \bought\s+to\b |
+    \brequired\s+to\b | \b(?:is|are|was|were)\s+required\b |
+    \b(?:have|has|had)\s+to\b | \b(?:need|needs)\s+to\b |
+    \bobliged\s+to\b | \bobligated\s+to\b |
+    \bobligations?\b | \bduties\b | \bduty\b |
+    \b(?:is|are)\s+responsible\s+for\b | \bresponsibility\b |
+    해야\s*(?:한다|함|합니다|한다\.) | 하여야\s*(?:한다|함|합니다) |
+    할\s*의무 | 의무가\s*있 | 의무를\s*진 | 의무를\s*부담 | 의무이다 |
+    책임이\s*있 | 책임이다 | 책임을\s*진 |
+    (?:준수|유지|작성|제출|보관|기록|통보|보고|이행|수행|관리|구축|지정|등록)해야 |
+    (?:준수|유지|작성|제출|보관|기록|통보|보고|이행|수행|관리|구축|지정|등록)하여야 |
+    필수적이다 | 필수로
+"""
+
+# 같은 문장에서 의무가 명시적으로 부정된 경우는 ★ 대상이 아니다.
+MANUFACTURER_OBLIGATION_NEGATION_PATTERN = r"""
+    \bnot\s+required\b | \bno\s+obligations?\b | \bnot\s+obliged\b |
+    \bnot\s+obligated\b | \b(?:does|do|did)\s+not\s+impose\b |
+    \bno\s+duty\b | \bno\s+responsibility\b |
+    의무가\s*없 | 의무는\s*없 | 의무를\s*지지\s*않 | 의무를\s*부담하지\s*않 |
+    의무를\s*(?:규정|부과)하지\s*않 |
+    의무는\s*(?:확인|명시|규정)되지\s*않 | 해당하지\s*않
+"""
+
+_SENTENCE_BOUNDARY_RE = re.compile(r"[.!?;\n]+")
+_SENTENCE_END_RE = re.compile(r"[.!?;。！？]$|(?:다|함|음|됨)\.$")
+# "manufacturer: La Science" 처럼 라벨:값 형태의 메타데이터 줄은 문장이 아니므로
+# 앞뒤 줄과 합치지 않고 독립된 단위로 본다.
+_LABEL_LINE_RE = re.compile(r"^[^:：]{1,40}[:：]\s*\S")
+_SUBJECT_RE = re.compile(MANUFACTURER_SUBJECT_PATTERN, re.IGNORECASE)
+_OBLIGATION_RE = re.compile(
+    MANUFACTURER_OBLIGATION_EXPRESSION_PATTERN, re.IGNORECASE | re.VERBOSE
+)
+_NEGATION_RE = re.compile(
+    MANUFACTURER_OBLIGATION_NEGATION_PATTERN, re.IGNORECASE | re.VERBOSE
+)
+# 서법조동사(shall/must/...)는 뒤 문장의 주어를 따라가므로,
+# 제조업체 언급과 모달 사이에 관계·지시사(that/which/who/whose)가 있으면
+# 그 의무의 주체가 제조업체가 아닐 수 있다(예: "... supplied by the manufacturer
+# that description shall be made publicly available").
+_MODAL_OBLIGATION_RE = re.compile(
+    r"\bshall\b|\bmust\b|\bshould\b|\bought\s+to\b|\brequired\s+to\b|"
+    r"\b(?:is|are|was|were)\s+required\b|\b(?:have|has|had)\s+to\b|"
+    r"\b(?:need|needs)\s+to\b",
+    re.IGNORECASE,
+)
+_RELATIVE_MARKER_RE = re.compile(r"\b(?:that|which|who|whose)\b\s+\w", re.IGNORECASE)
+# 제조업체 언급과 요구 표현이 같은 문장 안에서 이 정도 안에 있어야
+# 서로 같은 요구 문장으로 본다(한국어는 서술어가 문장 끝에 오므로 여유를 둔다).
+_OBLIGATION_PROXIMITY = 400
+# 영문/국문 PDF 추출본은 "줄바꿈으로만" 문장이 끊기기도 하므로,
+# 다음 줄이 소문자·비ASCII(한글 등)·연속 기호로 시작하면 같은 문장의 줄바꿈으로 본다.
+_LINE_CONTINUATION_RE = re.compile(r"^[a-z(\[.,;:)\]%·/]|^[^\x00-\x7f]")
 
 SCOPE_KEYWORDS = {
     "체외진단 의료기기": [r"체외진단", r"\bIVD\b", r"in vitro diagnostic"],
@@ -178,10 +238,94 @@ def guess_scope(text: str, *, title: str | None = None, publisher: str | None = 
     return "종합"
 
 
+def _obligation_sentences(text: str):
+    """Split text into sentence units that never bridge a terminator or metadata line.
+
+    PDF/HTML 추출본은 한 문장을 여러 줄로 나눠 놓기도 하고(줄바꿈 = 줄바꿈만),
+    반대로 "manufacturer: La Science;" 같은 메타데이터를 한 줄씩 나열하기도 한다.
+    따라서 줄바꿈만으로 문장을 끊으면 후자의 오탐(메타데이터)은 막지만,
+    전자(제조업체가 ... 하여야 한다)의 진짜 요구 문장을 놓치게 된다.
+    여기서는 줄바꿈을 빈칸으로 보고 이어 붙이되,
+    ". ! ? ;" 같은 문장 종결부호와 "라벨: 값" 메타데이터 줄에서는 반드시 끊는다.
+    """
+    buffer = ""
+
+    def flush():
+        nonlocal buffer
+        pending, buffer = buffer, ""
+        for chunk in _SENTENCE_BOUNDARY_RE.split(pending):
+            sentence = re.sub(r"\s+", " ", chunk).strip()
+            if sentence:
+                yield sentence
+
+    lines = (text or "").splitlines()
+    for index, raw_line in enumerate(lines):
+        line = re.sub(r"\s+", " ", raw_line).strip()
+        if not line:
+            yield from flush()
+            continue
+        if _LABEL_LINE_RE.match(line) and not _OBLIGATION_RE.search(line):
+            yield from flush()
+            yield line
+            continue
+        buffer = f"{buffer} {line}".strip() if buffer else line
+        if _SENTENCE_END_RE.search(line):
+            yield from flush()
+            continue
+        # 다음 줄이 새 항목/머리말로 보이면(대문자·번호·불릿 시작) 문장을 끊고,
+        # 문장 중간에서 줄바꿈된 것으로 보이면(소문자·한글 시작) 이어 붙인다.
+        following = next((l.strip() for l in lines[index + 1:] if l.strip()), "")
+        if not following or not _LINE_CONTINUATION_RE.match(following):
+            yield from flush()
+    yield from flush()
+
+
+def _sentence_states_manufacturer_obligation(sentence: str) -> bool:
+    """True only when one sentence names the manufacturer and states a duty.
+
+    A bare manufacturer mention next to a noun (documentation, record, provide,
+    notify, comply) is not a requirement statement, so it is not enough.
+    Negated obligations ("no obligation on manufacturers") are excluded.
+    """
+    if not _SUBJECT_RE.search(sentence):
+        return False
+    obligation = _OBLIGATION_RE.search(sentence)
+    if not obligation:
+        return False
+    if _NEGATION_RE.search(sentence):
+        return False
+    subject_positions = [m.start() for m in _SUBJECT_RE.finditer(sentence)]
+    if not any(
+        abs(position - obligation.start()) <= _OBLIGATION_PROXIMITY
+        for position in subject_positions
+    ):
+        return False
+    if _MODAL_OBLIGATION_RE.search(obligation.group(0)):
+        for subject in _SUBJECT_RE.finditer(sentence):
+            if subject.start() < obligation.start() and _RELATIVE_MARKER_RE.search(
+                sentence[subject.end():obligation.start()]
+            ):
+                return False
+    return True
+
+
 def guess_manufacturer_obligation(title: str, body: str | None = None) -> bool:
-    """Detect explicit manufacturer obligations, responsibilities, or documentation duties."""
-    text = f"{title or ''}\n{body or ''}"
-    return _contains_any_pattern(text, MANUFACTURER_OBLIGATION_PATTERNS)
+    """Detect explicit manufacturer obligations, responsibilities, or documentation duties.
+
+    ★ is set only when the source text contains a sentence that names the
+    manufacturer as the obliged party and states an actual requirement. Metadata
+    lines, headings that only list a manufacturer name, and mentions of
+    documentation/records without a requirement expression do not qualify.
+
+    ``title`` is document metadata (it names the document, not the requirement),
+    so detection uses only the source body: a title alone never sets ★.
+    """
+    del title  # 문서 제목은 요구 문장의 근거가 아니다.
+    text = body or ""
+    return any(
+        _sentence_states_manufacturer_obligation(sentence)
+        for sentence in _obligation_sentences(text)
+    )
 
 
 # Backward-compatible alias for older callers/data refresh scripts.
