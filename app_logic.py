@@ -25,9 +25,36 @@ def doc_category_of(item):
     return classify_item(item)["doc_category"]
 
 
+def display_no(item):
+    """Return the ledger number (the stored ``no``) as an integer when possible."""
+    try:
+        return int(item.get("no"))
+    except (TypeError, ValueError):
+        return None
+
+
+def sort_for_ledger(data):
+    """Order the ledger by the canonical ``no`` so numbering reads 1, 2, 3, ...
+
+    Rows without a numeric ``no`` keep their relative order at the end instead
+    of breaking the sort.
+    """
+    items = list(data)
+    return sorted(items, key=lambda item: (display_no(item) is None,
+                                           display_no(item) or 0))
+
+
 def filter_by_tab(data, tab):
-    """Return only the items that belong to the given top-level tab."""
-    return [item for item in data if view_tab_of(item) == tab]
+    """Return the items shown in the given top-level tab, ledger-ordered.
+
+    ``태웅메디칼`` keeps only the items classified for Taewoong Medical.
+    ``종합 (체외진단의료기기 포함)`` is the master ledger: it contains **all**
+    collected items (Taewoong included) so the tab reads 1..N continuously, in
+    the canonical ``no`` order that the detail selector and Excel export use.
+    """
+    if tab == VIEW_GENERAL:
+        return sort_for_ledger(data)
+    return sort_for_ledger(item for item in data if view_tab_of(item) == tab)
 
 
 def tab_label(tab):
@@ -35,9 +62,14 @@ def tab_label(tab):
 
 
 def tab_counts(data):
-    counts = {VIEW_TAEWOONG: 0, VIEW_GENERAL: 0}
+    """Count each tab: Taewoong-only items, and the master ledger total.
+
+    The 종합 tab is the whole ledger, so its count equals ``len(data)``.
+    """
+    counts = {VIEW_TAEWOONG: 0, VIEW_GENERAL: len(data)}
     for item in data:
-        counts[view_tab_of(item)] += 1
+        if view_tab_of(item) == VIEW_TAEWOONG:
+            counts[VIEW_TAEWOONG] += 1
     return counts
 
 

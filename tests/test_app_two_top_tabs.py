@@ -44,17 +44,19 @@ def test_app_has_two_top_level_tabs_each_with_the_three_panels(monkeypatch):
     assert labels[4].startswith('종합 (체외진단의료기기 포함)')
     assert labels[5:] == PANELS
     assert '태웅메디칼 (1건)' == labels[0]
-    assert labels[4].endswith('(1건)')
+    assert labels[4] == '종합 (체외진단의료기기 포함) (2건)'
 
 
-def test_each_tab_shows_only_its_own_items(monkeypatch):
+def test_general_tab_includes_taewoong_items_too(monkeypatch):
     app = _run(monkeypatch)
     taewoong_ledger = '\n'.join(m.value for m in app.tabs[2].markdown)
     general_ledger = '\n'.join(m.value for m in app.tabs[6].markdown)
     assert 'Endoscopic Traction Device' in taewoong_ledger
     assert 'Orphan in vitro' not in taewoong_ledger
+    # 종합 is the master ledger: Taewoong items stay in it, numbered 1..N.
     assert 'Orphan in vitro' in general_ledger
-    assert 'Endoscopic Traction Device' not in general_ledger
+    assert 'Endoscopic Traction Device' in general_ledger
+    assert '<td>1</td>' in general_ledger and '<td>2</td>' in general_ledger
 
 
 def test_month_and_publisher_filters_apply_inside_each_tab(monkeypatch):
@@ -73,18 +75,19 @@ def test_employee_app_has_the_same_two_top_level_tabs(monkeypatch):
     labels = [tab.label for tab in app.tabs]
     assert labels[0] == '태웅메디칼 (1건)'
     assert labels[1:4] == PANELS
-    assert labels[4] == '종합 (체외진단의료기기 포함) (1건)'
+    assert labels[4] == '종합 (체외진단의료기기 포함) (2건)'
     assert labels[5:] == PANELS
 
 
-def test_employee_app_each_tab_shows_only_its_own_items(monkeypatch):
+def test_employee_app_general_tab_includes_taewoong_items_too(monkeypatch):
     app = _run(monkeypatch, 'employee_app.py')
     taewoong_ledger = '\n'.join(m.value for m in app.tabs[2].markdown)
     general_ledger = '\n'.join(m.value for m in app.tabs[6].markdown)
     assert 'Endoscopic Traction Device' in taewoong_ledger
     assert 'Orphan in vitro' not in taewoong_ledger
     assert 'Orphan in vitro' in general_ledger
-    assert 'Endoscopic Traction Device' not in general_ledger
+    assert 'Endoscopic Traction Device' in general_ledger
+    assert '<td>1</td>' in general_ledger and '<td>2</td>' in general_ledger
 
 
 def test_employee_app_ledger_shows_doc_category(monkeypatch):

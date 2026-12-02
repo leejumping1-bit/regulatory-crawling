@@ -7,7 +7,7 @@
 | 탭 | 보관 대상 |
 | --- | --- |
 | **태웅메디칼** | 이식형 스텐트(소화기·비뇨기 금속 스텐트), 내시경 고주파 치료기, 내시경 부속기기 관련 제품 규제와 MDSAP(FDA·Health Canada·TGA·PMDA·ANVISA), EU MDR, 한국 MFDS(약전·규격집 포함), UK MHRA의 수평 규격·QMS·시험·표준 자료 |
-| **종합 (체외진단의료기기 포함)** | 체외진단(IVDR) 전용 자료, 태웅 제품 키워드와 무관한 FDA 개별 품목 분류·면제, 예외사용 승인 대장·승인기관 목록 같은 참고 목록. 향후 제품 확장 시 자료가 사라지지 않도록 전체를 계속 수집·보관 |
+| **종합 (체외진단의료기기 포함)** | **전체 대장** — 태웅메디칼 항목까지 포함한 모든 수집 자료(213건). 체외진단(IVDR) 전용 자료, 태웅 제품 키워드와 무관한 FDA 개별 품목 분류·면제, 예외사용 승인 대장·승인기관 목록 같은 참고 목록도 함께 보관 |
 
 ## 판정 규칙
 
@@ -49,3 +49,13 @@
 
 `scripts/collect_qms_sources.py`는 누락된 핵심 소스(FDA QMSR 21 CFR Part 820, PMDA 영문 QMS 문서,
 TGA ARGMD)를 다시 수집해 대장에 넣는다.
+
+## 번호 표시
+
+* `종합` 탭은 전체 대장이므로 `data/regulations.json`의 정본 `no` 순서대로 `No. 1~213`이 연속으로 표시된다. 상세 선택·엑셀 내보내기도 같은 `no`를 쓴다.
+* `태웅메디칼` 탭은 그중 적용 항목만 보여 주므로 `No.`에 빈 구간이 생긴다(정본 번호를 그대로 유지). 화면 캡션으로 이 사실을 안내한다.
+* `app_logic.filter_by_tab(data, "general")`은 전체를, `"taewoong"`은 태웅 항목만 반환하며 둘 다 `no` 오름차순으로 정렬한다. `tab_counts()`의 `general` 값은 전체 건수다.
+
+## 화면 테마
+
+`.streamlit/config.toml`의 밝은 테마(흰 배경 `#FFFFFF`, 보조 배경 `#F4F8FB`, 본문 `#111827`, 기본색 `#183686`)와 `app.py`·`employee_app.py`의 공통 `<style>` 블록을 쓴다. 색은 태웅메디칼 공식 사이트·로고에서 확인한 네이비 `#183686`, 스카이블루 `#299AD7`, 라임그린 `#C7D701`을 바탕으로 했고, 본문 글꼴은 Pretendard(jsdelivr CDN) → Noto Sans KR → Apple SD Gothic Neo → Malgun Gothic 순이다. 두 앱의 `<style>` 블록은 동일하게 유지한다(`tests/test_taewoong_theme.py`가 검사).

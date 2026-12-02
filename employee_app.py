@@ -24,6 +24,7 @@ from app_logic import (
     publisher_label,
     filter_by_publisher,
     filter_by_tab,
+    sort_for_ledger,
     tab_counts,
     category_counts,
     doc_category_of,
@@ -137,94 +138,114 @@ def render_revision_evidence(ui, item):
 
 st.markdown(textwrap.dedent("""
 <style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
 :root {
-  --navy-950:#0b1220; --navy-900:#101a30; --navy-800:#16223d;
-  --slate-100:#f4f6fb; --slate-200:#e7eaf3; --slate-300:#d3d8e6; --slate-500:#697390;
-  --teal:#168dcc; --teal-dark:#126a9c; --amber:#c8811a;
+  /* 태웅메디칼 브랜드 컬러 — 공식 사이트/로고에서 확인: 네이비 #183686, 스카이블루 #299AD7, 라임그린 #C7D701 */
+  --navy-950:#0B1A3A; --navy-900:#10214A; --navy-800:#183686;
+  --slate-100:#F4F8FB; --slate-200:#EAF2F9; --slate-300:#DCE6F1; --slate-500:#5B6B7E;
+  --teal:#183686; --teal-dark:#122A6B; --amber:#556800;
+  --tw-navy:#183686; --tw-navy-deep:#122A6B; --tw-blue:#299AD7;
+  --tw-blue-soft:#EAF4FC; --tw-blue-line:#C9DDF2;
+  --tw-green:#C7D701; --tw-green-ink:#556800; --tw-green-soft:#F5F9DF; --tw-green-line:#DDE8A8;
+  --ink:#111827; --ink-soft:#44546A; --line:#DCE6F1;
 }
 
-html, body, [class*="css"], .stApp, .stApp p, .stApp button, .stApp input,
-.stApp label, .stApp [data-baseweb="select"], .rw-topbar, .rw-panel-head,
-.reg-table, .summary-card { font-family:'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
-.stApp { background: var(--slate-100); }
+html, body, [class*="css"], .stApp, .stApp p, .stApp li, .stApp button, .stApp input,
+.stApp textarea, .stApp label, .stApp [data-baseweb="select"], .stApp [data-baseweb="input"],
+.rw-topbar, .rw-panel-head, .reg-table, .monthly-table, .summary-card, .stTabs [role="tab"] {
+  font-family:'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+.stApp { background:#FFFFFF; color:var(--ink); }
 #MainMenu, footer, header[data-testid="stHeader"] { visibility: visible; }
 .block-container { padding-top: 1.4rem; max-width: 1180px; }
+.stApp h1, .stApp h2, .stApp h3, .stApp h4 { letter-spacing:-0.02em; color:var(--navy-900); }
 
-/* Tab navigation */
+/* Tab navigation — 흰 바탕 + 태웅 블루/그린 */
 .stTabs [role="tablist"] { gap:8px; overflow-x:auto; padding:4px 2px; }
 .stTabs [role="tab"] {
-  background:#fff; color:#173958; border:1px solid #a8bfd5;
-  border-radius:9px; padding:10px 16px; height:auto; min-height:44px;
-  font-weight:600; white-space:nowrap;
+  background:#fff; color:#1E3A5F; border:1px solid var(--slate-300);
+  border-radius:10px; padding:10px 16px; height:auto; min-height:44px;
+  font-weight:600; white-space:nowrap; box-shadow:0 1px 2px rgba(16,33,74,.05);
 }
-.stTabs [role="tab"]:hover { background:#eaf4ff; color:#123d75; border-color:#6595ca; }
-.stTabs [role="tab"][aria-selected="true"] { background:#1d4ed8; color:#fff; border-color:#1d4ed8; font-weight:700; }
-.stTabs [role="tab"][aria-selected="true"]:hover { background:#1e40af; color:#fff; border-color:#1e40af; }
-.stTabs [role="tab"]:focus-visible { outline:3px solid #60a5fa; outline-offset:2px; }
+.stTabs [role="tab"]:hover { background:var(--tw-blue-soft); color:var(--tw-navy); border-color:#9CC3E4; }
+.stTabs [role="tab"][aria-selected="true"] { background:#183686; color:#fff; border-color:#183686; font-weight:700; box-shadow:inset 0 -3px 0 #C7D701, 0 2px 6px rgba(24,54,134,.18); }
+.stTabs [role="tab"][aria-selected="true"]:hover { background:#122A6B; color:#fff; border-color:#122A6B; }
+.stTabs [role="tab"]:focus-visible { outline:3px solid #299AD7; outline-offset:2px; }
 .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display:none; }
 
 /* 상단 배너 */
 .rw-topbar {
-  background: #fff;
-  border:1px solid #e0eaf2; border-bottom: 3px solid var(--teal); border-radius: 10px;
-  padding: 18px 22px; margin-bottom: 18px; color: var(--navy-900);
+  position:relative; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:12px;
+  padding:20px 24px 18px; margin-bottom:18px; color:var(--navy-900);
   display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  box-shadow:0 1px 3px rgba(16,33,74,.05);
 }
+.rw-topbar::before { content:""; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,#183686 0%,#299AD7 55%,#C7D701 100%); }
 .rw-brand { display:flex; align-items:center; gap:14px; }
-.rw-brand h1 { font-family:'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif !important; font-size:22px; margin:0 0 2px; font-weight:700; line-height:1.45; }
-.rw-brand p { margin:0; font-size:12.5px; color:#5e7896; font-family:'IBM Plex Mono',monospace; }
-.rw-topbar-meta { font-size:14px; color:#506c88; text-align:right; }
+.rw-brand h1 { font-family:'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important; font-size:22px; margin:0 0 3px; font-weight:800; line-height:1.4; color:var(--navy-900); }
+.rw-brand p { margin:0; font-size:12.5px; color:var(--slate-500); font-family:'IBM Plex Mono',monospace; letter-spacing:.01em; }
+.rw-topbar-meta { font-size:14px; color:var(--ink-soft); text-align:right; line-height:1.5; }
 
 /* 컨트롤바(월선택/다운로드/수동업데이트) */
-.rw-controlbar-label { font-size:14px; font-weight:600; color:#45516a; margin-bottom:4px; }
+.rw-controlbar-label { font-size:14px; font-weight:600; color:var(--ink-soft); margin-bottom:4px; }
 
 /* 패널 헤더 */
 .rw-panel-head { display:flex; align-items:center; gap:10px; margin: 4px 0 10px; }
-.rw-panel-head h2 { font-family:'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif !important; font-size:19px; margin:0; font-weight:700; color:var(--navy-900); }
-.rw-panel-head .rw-subtle { font-size:14px; font-weight:400; color:#45516a; }
+.rw-panel-head h2 { font-family:'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important; font-size:19px; margin:0; font-weight:700; color:var(--navy-900); }
+.rw-panel-head h2::before { content:""; display:inline-block; width:5px; height:17px; border-radius:3px; background:linear-gradient(180deg,#C7D701 0%,#299AD7 100%); margin-right:9px; vertical-align:-2px; }
+.rw-panel-head .rw-subtle { font-size:14px; font-weight:400; color:var(--ink-soft); }
 .rw-step {
-  font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:#fff;
-  background:var(--navy-800); border-radius:5px; padding:3px 7px;
+  font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--tw-navy);
+  background:var(--tw-blue-soft); border:1px solid var(--tw-blue-line); border-radius:6px; padding:3px 7px;
 }
 
 /* 카드(container border) 스타일 */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-  background:#fff; border:1px solid var(--slate-300) !important; border-radius:10px !important;
-  box-shadow:0 1px 2px rgba(16,26,48,.04); padding: 4px;
+  background:#fff; border:1px solid var(--line) !important; border-radius:12px !important;
+  box-shadow:0 1px 3px rgba(16,33,74,.05); padding: 4px;
 }
 
-/* 버튼 - 틸 색상 */
-.stButton>button, .stDownloadButton>button {
-  background: var(--teal); color:#fff; border:none; border-radius:7px; font-weight:600;
+/* 버튼 - 태웅 네이비 */
+.stButton>button, .stDownloadButton>button, .stLinkButton a {
+  background:var(--tw-navy); color:#fff; border:1px solid var(--tw-navy); border-radius:8px; font-weight:600;
 }
-.stButton>button:hover, .stDownloadButton>button:hover { filter: brightness(1.08); color:#fff; }
+.stButton>button:hover, .stDownloadButton>button:hover, .stLinkButton a:hover {
+  background:var(--tw-navy-deep); border-color:var(--tw-navy-deep); color:#fff;
+}
+.stButton>button:focus-visible, .stDownloadButton>button:focus-visible, .stLinkButton a:focus-visible {
+  outline:3px solid var(--tw-blue); outline-offset:2px;
+}
 
 .reg-table-container { width: 100%; overflow-x: auto; margin-bottom: 6px; }
 .reg-table { width: 100%; min-width:760px; table-layout: fixed; border-collapse: collapse; font-size: 12.8px; background:#fff; }
 .reg-table th {
-  background:#eaf4fa; color:#173958; font-weight:700; text-align:center;
-  vertical-align:middle; padding:9px 4px; border:1px solid #d8e1e8; white-space:normal; overflow-wrap:anywhere; font-size:11.5px;
+  background:#EDF5FB; color:#132A57; font-weight:700; text-align:center;
+  vertical-align:middle; padding:10px 4px; border:1px solid #D8E4F0; border-bottom:2px solid var(--tw-blue);
+  white-space:normal; overflow-wrap:anywhere; font-size:11.5px;
 }
 .reg-table td {
-  text-align:center; vertical-align:middle; padding:9px 4px; border:1px solid #dee2e6;
-  word-break:keep-all; overflow-wrap:anywhere; white-space:normal; line-height:1.5;
+  text-align:center; vertical-align:middle; padding:9px 4px; border:1px solid #E1EAF4;
+  word-break:keep-all; overflow-wrap:anywhere; white-space:normal; line-height:1.55;
 }
 .reg-table td.date-cell { white-space:nowrap; }
 .reg-table td.title-cell { text-align:left; }
-.reg-table td.title-cell a { color:var(--teal-dark); text-decoration:underline; font-weight:600; }
-.reg-table tr:hover td { background:#f1f6f8; }
-.reg-scope-tag { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; background:var(--slate-100); color:var(--navy-900); }
-.reg-category-tag { display:inline-block; font-size:10.5px; font-weight:600; padding:2px 6px; border-radius:6px; background:#eef4fb; color:#1f4a70; white-space:nowrap; }
+.reg-table td.title-cell a { color:#133C8F; text-decoration:underline; text-underline-offset:2px; font-weight:600; }
+.reg-table td.title-cell a:hover { color:var(--tw-navy-deep); }
+.reg-table tr:hover td { background:#F3F9FD; }
+.reg-table td:first-child { font-weight:700; color:var(--tw-navy); }
+.reg-scope-tag { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; background:var(--tw-green-soft); color:#4E5F00; border:1px solid var(--tw-green-line); }
+.reg-category-tag { display:inline-block; font-size:10.5px; font-weight:600; padding:2px 6px; border-radius:6px; background:var(--tw-blue-soft); color:#123A6B; border:1px solid var(--tw-blue-line); white-space:nowrap; }
 
-.monthly-report { font-family:'Noto Sans KR', sans-serif; color:#132846; }
-.monthly-report h2 { font-family:'Noto Sans KR', sans-serif !important; font-size:21px !important; line-height:1.4; margin:0 0 10px; }
-.monthly-footnote { color:#627991; font-size:11px; margin:4px 0 8px; }
+.monthly-report { font-family:'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; color:#132846; }
+.monthly-report h2 { font-family:'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif !important; font-size:21px !important; line-height:1.4; margin:0 0 10px; }
+.monthly-footnote { color:#5B6B7E; font-size:11px; margin:4px 0 8px; }
 .monthly-table-container { max-height:680px; overflow:auto; width:100%; }
 .monthly-table { width:100%; min-width:700px; table-layout:fixed; border-collapse:collapse; background:#fff; font-size:12px; line-height:1.45; }
 .monthly-table td:nth-child(2) { font-size:10px; }
-.monthly-table th, .monthly-table td { border:1px solid #d8e1e8; padding:5px 6px; vertical-align:middle; text-align:center; overflow-wrap:anywhere; }
+.monthly-table th, .monthly-table td { border:1px solid #D8E1E8; padding:5px 6px; vertical-align:middle; text-align:center; overflow-wrap:anywhere; }
 .monthly-table td:nth-child(4), .monthly-table td:nth-child(5) { text-align:left; }
 .monthly-table tbody tr { background:#fff; }
 .monthly-table th { position:sticky; top:0; background:#eaf4fa; color:#173958; font-size:11px; z-index:1; }
@@ -232,12 +253,15 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 .monthly-table th:nth-child(1) { width:4%; } .monthly-table th:nth-child(2) { width:11%; }
 .monthly-table th:nth-child(3) { width:10%; } .monthly-table th:nth-child(4) { width:22%; }
 .monthly-table th:nth-child(5) { width:41%; } .monthly-table th:nth-child(6) { width:12%; }
-.monthly-note { color:#2884aa; font-size:11px; margin-top:3px; }
-.monthly-warning { color:#8a4b00; font-weight:600; font-size:11px; margin-top:3px; }
-.summary-card { background:var(--slate-100); border-left:4px solid var(--teal); padding:16px; border-radius:0 8px 8px 0; margin-bottom:6px; }
-.summary-card h4 { font-size:19px; line-height:1.5; margin:0 0 12px; }
-.summary-card p { font-size:16px; line-height:1.8; overflow-wrap:anywhere; word-break:keep-all; }
-.summary-card .summary-text { font-size:16px; line-height:1.8; color:#17243a; }
+.monthly-note { color:#1F6FA8; font-size:11px; margin-top:3px; }
+.monthly-warning { color:#8A4B00; font-weight:600; font-size:11px; margin-top:3px; }
+.summary-card { background:linear-gradient(180deg,#F8FBFE 0%,#F4F8FB 100%); border-left:4px solid var(--tw-navy); padding:16px; border-radius:0 10px 10px 0; margin-bottom:6px; }
+.summary-card h4 { font-size:19px; line-height:1.5; margin:0 0 12px; color:#10214A; }
+.summary-card p { font-size:16px; line-height:1.8; overflow-wrap:anywhere; word-break:keep-all; color:#1F2C42; }
+.summary-card .summary-text { font-size:16px; line-height:1.8; color:#17243A; }
+
+.stApp [data-testid="stCaptionContainer"] { color:var(--slate-500); }
+.stApp [data-testid="stExpander"] details { border:1px solid var(--line); border-radius:10px; background:#fff; }
 </style>
 """), unsafe_allow_html=True)
 
@@ -314,7 +338,7 @@ render_html(f"""
       <p>Global Regulatory &amp; Standards Watch — Gap Analysis Console</p>
     </div>
   </div>
-  <div class="rw-topbar-meta">수집 항목 {len(data)}건 (태웅메디칼 {tab_counts(data)[VIEW_TAEWOONG]}건 · 종합 {tab_counts(data)[VIEW_GENERAL]}건) · 수집 대상 {len(AUTO_AGENCIES) + 1}개 (기관·프로그램, ANVISA 별도 수집 포함)</div>
+  <div class="rw-topbar-meta">수집 항목 {len(data)}건 · 태웅메디칼 {tab_counts(data)[VIEW_TAEWOONG]}건 · 종합 탭은 태웅 포함 전체 {tab_counts(data)[VIEW_GENERAL]}건 · 수집 대상 {len(AUTO_AGENCIES) + 1}개 (기관·프로그램, ANVISA 별도 수집 포함)</div>
 </div>
 """)
 
@@ -337,7 +361,9 @@ with ctrl2:
     st.markdown('<div class="rw-controlbar-label">🏢 발행처 선택 (기본: 전체)</div>', unsafe_allow_html=True)
     selected_publisher = st.selectbox("발행처", publisher_options, index=0, format_func=publisher_label, label_visibility="collapsed")
 
-filtered_data = filter_by_publisher(filter_by_month(data, selected_month), selected_publisher)
+filtered_data = sort_for_ledger(
+    filter_by_publisher(filter_by_month(data, selected_month), selected_publisher)
+)
 
 with ctrl3:
     st.markdown('<div class="rw-controlbar-label">📥 검토대장 다운로드</div>', unsafe_allow_html=True)
@@ -373,7 +399,7 @@ with ctrl3:
                 "valign": "vcenter",
                 "text_wrap": True,
                 "border": 1,
-                "border_color": "#D9E1F2",
+                "border_color": "#D8E4F0",
             })
             centered = workbook.add_format({
                 "font_name": "맑은 고딕",
@@ -382,19 +408,19 @@ with ctrl3:
                 "valign": "vcenter",
                 "text_wrap": True,
                 "border": 1,
-                "border_color": "#D9E1F2",
+                "border_color": "#D8E4F0",
             })
             header = workbook.add_format({
                 "font_name": "맑은 고딕",
                 "font_size": 9,
                 "bold": True,
                 "font_color": "#FFFFFF",
-                "bg_color": "#16223D",
+                "bg_color": "#183686",
                 "align": "center",
                 "valign": "vcenter",
                 "text_wrap": True,
                 "border": 1,
-                "border_color": "#223154",
+                "border_color": "#122A6B",
             })
             worksheet.set_row(0, 30, header)
             worksheet.set_column("A:A", 6, centered)
@@ -457,7 +483,7 @@ def render_report_panel(tab_items):
                     .replace("<h2>월별 업데이트 요약 보고서</h2>", "", 1))
 
 
-def render_ledger_panel(tab_items):
+def render_ledger_panel(tab_items, number_note=None):
     # ==================== 1. 검토대장 ====================
     with st.container(border=True):
         rows_html = ""
@@ -489,6 +515,8 @@ def render_ledger_panel(tab_items):
         )
         render_html(table_html)
         st.caption(f"조회 월: {selected_month} · 발행처: {publisher_label(selected_publisher)} · 총 {len(tab_items)}건")
+        if number_note:
+            st.caption(number_note)
 
     st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
 
@@ -576,7 +604,7 @@ def render_details_panel(tab_items, key_suffix):
         render_mfds_pdf_evidence(st, selected_item)
 
 
-def render_tab_panels(prefix, tab_items):
+def render_tab_panels(prefix, tab_items, number_note=None):
     """Render the three read-only panels inside one top-level tab."""
     report_tab, ledger_tab, details_tab = st.tabs(PANEL_LABELS)
     if not tab_items:
@@ -585,7 +613,7 @@ def render_tab_panels(prefix, tab_items):
     with report_tab:
         render_report_panel(tab_items)
     with ledger_tab:
-        render_ledger_panel(tab_items)
+        render_ledger_panel(tab_items, number_note)
     with details_tab:
         render_details_panel(tab_items, prefix)
 
@@ -608,17 +636,23 @@ with taewoong_tab:
     )
     st.caption("이식형 스텐트·내시경 고주파 치료기·내시경 부속기기 관련 제품 규제와, MDSAP·EU MDR·한국 MFDS(약전 포함)·UK MHRA의 수평 규격/QMS·시험·표준 자료를 모읍니다.")
     st.caption("문서 분류: " + " · ".join(f"{name} {count}건" for name, count in sorted(counts.items(), key=lambda x: -x[1])))
-    render_tab_panels("taewoong", taewoong_items)
+    render_tab_panels(
+        "taewoong", taewoong_items,
+        number_note="No.는 종합 탭 전체 대장 기준 번호입니다. 태웅메디칼 항목만 표시하므로 번호 사이에 빈 구간이 있습니다.",
+    )
 
 with general_tab:
     general_items = filter_by_tab(filtered_data, VIEW_GENERAL)
     counts = category_counts(general_items)
     render_html(
-        '<div class="rw-panel-head"><h2>종합 <span class="rw-subtle">— 체외진단의료기기(IVDR) 포함 전체 보관</span></h2></div>'
+        '<div class="rw-panel-head"><h2>종합 <span class="rw-subtle">— 태웅메디칼 포함 전체 보관</span></h2></div>'
     )
-    st.caption("체외진단(IVDR) 전용 자료, 태웅 제품 키워드와 무관한 FDA 개별 품목 분류·면제, 예외사용 승인 대장 등 참고 목록을 계속 보관합니다. 향후 제품 확장 시 자료가 사라지지 않도록 전체를 유지합니다.")
+    st.caption("태웅메디칼 적용 항목을 포함해 수집한 전체 자료를 No. 순서대로 보관합니다. 체외진단(IVDR) 전용 자료, 태웅 제품 키워드와 무관한 FDA 개별 품목 분류·면제, 예외사용 승인 대장 등 참고 목록도 여기에 함께 표시합니다.")
     st.caption("문서 분류: " + " · ".join(f"{name} {count}건" for name, count in sorted(counts.items(), key=lambda x: -x[1])))
-    render_tab_panels("general", general_items)
+    render_tab_panels(
+        "general", general_items,
+        number_note="태웅메디칼 항목까지 포함한 전체 대장을 No. 순서대로 표시합니다. 조회 월·발행처 필터를 적용하면 조건에 맞는 번호만 남고, No.는 전체 대장 기준 번호입니다.",
+    )
 
 
 st.markdown(

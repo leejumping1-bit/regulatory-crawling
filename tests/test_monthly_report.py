@@ -51,7 +51,8 @@ def test_report_matches_filtered_ledger_and_saved_summary(monkeypatch, filename)
     assert not app.exception
     report = next(m.value for m in app.markdown if 'class="monthly-report"' in m.value)
     assert report.count('<tr class="monthly-row">') == 2
-    assert report.index('<td>7</td>') < report.index('<td>2</td>')
+    # The report follows the ledger's No. order rather than crawl order.
+    assert report.index('<td>2</td>') < report.index('<td>7</td>')
     for value in ['2026-01-01', 'FDA', 'A &lt;guide&gt;', '★', '첫 줄<br>둘째 &lt;원문&gt;', '요약 없음', '이전 요약', '한글 요약을 생성하지 못했습니다']:
         assert value in report
     assert '2026-01-02' not in report and '2026-03-01' not in report
@@ -61,7 +62,10 @@ def test_report_matches_filtered_ledger_and_saved_summary(monkeypatch, filename)
     assert '다른 월' not in report
     assert 'search_month' in report and '2026-01' in report
     ledger = next(m.value for m in app.markdown if '<table class="reg-table">' in m.value)
-    assert ledger.index('<td>7</td>') < ledger.index('<td>2</td>')
+    assert ledger.index('<td>2</td>') < ledger.index('<td>7</td>')
+    # The detail selector defaults to the lowest No. (2); pick No.7 explicitly.
+    app.selectbox[2].select(7).run()
+    assert not app.exception
     summary = next(m.value for m in app.markdown if 'class="summary-card"' in m.value)
     assert '첫 줄<br>둘째 &lt;원문&gt;' in summary
     app.selectbox[0].select('전체').run()
