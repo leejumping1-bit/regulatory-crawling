@@ -14,7 +14,7 @@ def test_table_fits_panel_without_forced_1100px_width():
 
 def test_table_uses_original_font_sizes_without_changing_summary():
     source = APP.read_text(encoding='utf-8')
-    assert 'font-size: 12.8px; background:#fff' in source
+    assert 'font-size: 12.8px; background:#FDFCF8' in source
     assert 'font-size:11.5px' in source
     assert '.reg-scope-tag { display:inline-block; font-size:11px' in source
     assert '.summary-card .summary-text { font-size:16px' in source

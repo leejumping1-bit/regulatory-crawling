@@ -155,6 +155,8 @@ st.markdown(textwrap.dedent("""
   --tw-blue-soft:#EAF4FC; --tw-blue-line:#C9DDF2;
   --tw-green:#C7D701; --tw-green-ink:#556800; --tw-green-soft:#F5F9DF; --tw-green-line:#DDE8A8;
   --ink:#111827; --ink-soft:#44546A; --line:#DCE6F1;
+  /* 아이보리 배경 — 순백 대신 눈이 편한 따뜻한 톤 */
+  --ivory:#FAF8F3; --ivory-surface:#FDFCF8; --ivory-tint:#F3F2EC; --ivory-line:#E6E1D3;
 }
 
 html, body, [class*="css"], .stApp, .stApp p, .stApp li, .stApp button, .stApp input,
@@ -163,15 +165,16 @@ html, body, [class*="css"], .stApp, .stApp p, .stApp li, .stApp button, .stApp i
   font-family:'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
   -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
 }
-.stApp { background:#FFFFFF; color:var(--ink); }
+.stApp { background:#FAF8F3; color:var(--ink); }
 #MainMenu, footer, header[data-testid="stHeader"] { visibility: visible; }
-.block-container { padding-top: 1.4rem; max-width: 1180px; }
+.block-container { padding-top: 1.4rem; max-width: 1600px; padding-left: 2rem; padding-right: 2rem; }
+@media (max-width: 1000px) { .block-container { padding-left: 1rem; padding-right: 1rem; } }
 .stApp h1, .stApp h2, .stApp h3, .stApp h4 { letter-spacing:-0.02em; color:var(--navy-900); }
 
-/* Tab navigation — 흰 바탕 + 태웅 블루/그린 */
+/* Tab navigation — 아이보리 바탕 + 태웅 블루/그린 */
 .stTabs [role="tablist"] { gap:8px; overflow-x:auto; padding:4px 2px; }
 .stTabs [role="tab"] {
-  background:#fff; color:#1E3A5F; border:1px solid var(--slate-300);
+  background:var(--ivory-surface); color:#1E3A5F; border:1px solid var(--ivory-line);
   border-radius:10px; padding:10px 16px; height:auto; min-height:44px;
   font-weight:600; white-space:nowrap; box-shadow:0 1px 2px rgba(16,33,74,.05);
 }
@@ -183,7 +186,7 @@ html, body, [class*="css"], .stApp, .stApp p, .stApp li, .stApp button, .stApp i
 
 /* 상단 배너 */
 .rw-topbar {
-  position:relative; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:12px;
+  position:relative; overflow:hidden; background:var(--ivory-surface); border:1px solid var(--ivory-line); border-radius:12px;
   padding:20px 24px 18px; margin-bottom:18px; color:var(--navy-900);
   display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
   box-shadow:0 1px 3px rgba(16,33,74,.05);
@@ -209,7 +212,7 @@ html, body, [class*="css"], .stApp, .stApp p, .stApp li, .stApp button, .stApp i
 
 /* 카드(container border) 스타일 */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-  background:#fff; border:1px solid var(--line) !important; border-radius:12px !important;
+  background:var(--ivory-surface); border:1px solid var(--ivory-line) !important; border-radius:12px !important;
   box-shadow:0 1px 3px rgba(16,33,74,.05); padding: 4px;
 }
 
@@ -225,22 +228,32 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 }
 
 .reg-table-container { width: 100%; overflow-x: auto; margin-bottom: 6px; }
-.reg-table { width: 100%; min-width:760px; table-layout: fixed; border-collapse: collapse; font-size: 12.8px; background:#fff; }
+.reg-table { width: 100%; min-width:1240px; table-layout: fixed; border-collapse: collapse; font-size: 12.8px; background:#FDFCF8; }
 .reg-table th {
-  background:#EDF5FB; color:#132A57; font-weight:700; text-align:center;
-  vertical-align:middle; padding:10px 4px; border:1px solid #D8E4F0; border-bottom:2px solid var(--tw-blue);
+  background:#F1F3E7; color:#132A57; font-weight:700; text-align:center;
+  vertical-align:middle; padding:10px 5px; border:1px solid #E2E4D3; border-bottom:2px solid var(--tw-blue);
   white-space:normal; overflow-wrap:anywhere; font-size:11.5px;
 }
 .reg-table td {
-  text-align:center; vertical-align:middle; padding:9px 4px; border:1px solid #E1EAF4;
+  text-align:center; vertical-align:middle; padding:9px 5px; border:1px solid #E7E8DA;
   word-break:keep-all; overflow-wrap:anywhere; white-space:normal; line-height:1.55;
 }
 .reg-table td.date-cell { white-space:nowrap; }
 .reg-table td.title-cell { text-align:left; }
 .reg-table td.title-cell a { color:#133C8F; text-decoration:underline; text-underline-offset:2px; font-weight:600; }
 .reg-table td.title-cell a:hover { color:var(--tw-navy-deep); }
-.reg-table tr:hover td { background:#F3F9FD; }
+.reg-table tr:hover td { background:#F5F5EB; }
 .reg-table td:first-child { font-weight:700; color:var(--tw-navy); }
+/* 열 폭 고정 — '문서 분류'·'Manufacturer obligation'·발행처가 줄바꿈 없이 한 줄에 들어가도록 */
+.reg-table th:nth-child(1) { width:46px; }
+.reg-table th:nth-child(2), .reg-table th:nth-child(3), .reg-table th:nth-child(4) { width:108px; }
+.reg-table th:nth-child(5) { width:116px; }
+.reg-table th:nth-child(6) { width:156px; }
+.reg-table th:nth-child(7) { width:auto; }
+.reg-table th:nth-child(8) { width:124px; }
+.reg-table th:nth-child(9) { width:100px; }
+.reg-table th:nth-child(10) { width:104px; }
+.reg-table td:nth-child(1), .reg-table td:nth-child(5), .reg-table td:nth-child(9), .reg-table td:nth-child(10) { white-space:nowrap; }
 .reg-scope-tag { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; background:var(--tw-green-soft); color:#4E5F00; border:1px solid var(--tw-green-line); }
 .reg-category-tag { display:inline-block; font-size:10.5px; font-weight:600; padding:2px 6px; border-radius:6px; background:var(--tw-blue-soft); color:#123A6B; border:1px solid var(--tw-blue-line); white-space:nowrap; }
 
@@ -248,25 +261,25 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 .monthly-report h2 { font-family:'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif !important; font-size:21px !important; line-height:1.4; margin:0 0 10px; }
 .monthly-footnote { color:#5B6B7E; font-size:11px; margin:4px 0 8px; }
 .monthly-table-container { max-height:680px; overflow:auto; width:100%; }
-.monthly-table { width:100%; min-width:700px; table-layout:fixed; border-collapse:collapse; background:#fff; font-size:12px; line-height:1.45; }
+.monthly-table { width:100%; min-width:700px; table-layout:fixed; border-collapse:collapse; background:#FDFCF8; font-size:12px; line-height:1.45; }
 .monthly-table td:nth-child(2) { font-size:10px; }
-.monthly-table th, .monthly-table td { border:1px solid #D8E1E8; padding:5px 6px; vertical-align:middle; text-align:center; overflow-wrap:anywhere; }
+.monthly-table th, .monthly-table td { border:1px solid #E7E8DA; padding:5px 6px; vertical-align:middle; text-align:center; overflow-wrap:anywhere; }
 .monthly-table td:nth-child(4), .monthly-table td:nth-child(5) { text-align:left; }
-.monthly-table tbody tr { background:#fff; }
-.monthly-table th { position:sticky; top:0; background:#eaf4fa; color:#173958; font-size:11px; z-index:1; }
+.monthly-table tbody tr { background:#FDFCF8; }
+.monthly-table th { position:sticky; top:0; background:#F1F3E7; color:#173958; font-size:11px; z-index:1; }
 .monthly-table th:not(:last-child) { font-size:13px; }
 .monthly-table th:nth-child(1) { width:4%; } .monthly-table th:nth-child(2) { width:11%; }
 .monthly-table th:nth-child(3) { width:10%; } .monthly-table th:nth-child(4) { width:22%; }
 .monthly-table th:nth-child(5) { width:41%; } .monthly-table th:nth-child(6) { width:12%; }
 .monthly-note { color:#1F6FA8; font-size:11px; margin-top:3px; }
 .monthly-warning { color:#8A4B00; font-weight:600; font-size:11px; margin-top:3px; }
-.summary-card { background:linear-gradient(180deg,#F8FBFE 0%,#F4F8FB 100%); border-left:4px solid var(--tw-navy); padding:16px; border-radius:0 10px 10px 0; margin-bottom:6px; }
+.summary-card { background:linear-gradient(180deg,#FCFAF4 0%,#F5F3EA 100%); border-left:4px solid var(--tw-navy); padding:16px; border-radius:0 10px 10px 0; margin-bottom:6px; }
 .summary-card h4 { font-size:19px; line-height:1.5; margin:0 0 12px; color:#10214A; }
 .summary-card p { font-size:16px; line-height:1.8; overflow-wrap:anywhere; word-break:keep-all; color:#1F2C42; }
 .summary-card .summary-text { font-size:16px; line-height:1.8; color:#17243A; }
 
 .stApp [data-testid="stCaptionContainer"] { color:var(--slate-500); }
-.stApp [data-testid="stExpander"] details { border:1px solid var(--line); border-radius:10px; background:#fff; }
+.stApp [data-testid="stExpander"] details { border:1px solid var(--ivory-line); border-radius:10px; background:var(--ivory-surface); }
 </style>
 """), unsafe_allow_html=True)
 
@@ -516,10 +529,10 @@ def render_ledger_panel(tab_items, number_note=None):
 
         table_html = (
             '<div class="reg-table-container"><table class="reg-table"><thead><tr>'
-            '<th style="width:4%;">No.</th><th style="width:9%;">고시일</th>'
-            '<th style="width:9%;">개정·업데이트일</th><th style="width:9%;">시행일</th><th style="width:8%;">발행처</th>'
-            '<th style="width:12%;">규격/가이던스 번호</th><th style="width:27%;">제목 (클릭 시 이동)</th>'
-            '<th style="width:7%;">적용범위</th><th style="width:8%;">문서 분류</th><th style="width:7%;">Manufacturer<br>obligation</th>'
+            '<th>No.</th><th>고시일</th>'
+            '<th>개정·업데이트일</th><th>시행일</th><th>발행처</th>'
+            '<th>규격/가이던스 번호</th><th>제목 (클릭 시 이동)</th>'
+            '<th>적용범위</th><th>문서 분류</th><th>Manufacturer<br>obligation</th>'
             f'</tr></thead><tbody>{rows_html}</tbody></table></div>'
         )
         render_html(table_html)
