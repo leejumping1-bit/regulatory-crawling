@@ -636,7 +636,14 @@ def run(since_year=2026, since_month=1, today_only=False):
             elif body_text:
                 summary = summarize(c["title"], summary_source)
                 summary_status = "source_extracted"
-                summary_source_record = None
+                import hashlib
+                excerpt = _clean_notice_text(body_text)[:4000]
+                summary_source_record = {
+                    "type": "official_document_excerpt",
+                    "text": excerpt,
+                    "url": c["view_url"],
+                    "sha256": hashlib.sha256(excerpt.encode("utf-8")).hexdigest(),
+                }
             else:
                 summary = f"[요약 오류] 공식 원문을 확보·추출하지 못해 요약을 생성하지 않았습니다. ({status})"
                 summary_status = "source_unavailable"

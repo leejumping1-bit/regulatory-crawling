@@ -146,6 +146,9 @@ def run(since_year=2026, since_month=1, today_only=False, max_items=20):
         )
         if year is not None:
             item["revision_year"] = year
+        if body_text and item.get("summary_status") == "source_extracted":
+            item["summary_source"] = {"type": "official_document_excerpt",
+                                      "url": url, "text": body_text[:4000]}
         results.append(item)
         if len(results) >= max_items:
             break

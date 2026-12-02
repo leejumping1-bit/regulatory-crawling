@@ -144,6 +144,9 @@ def _build(text, published, updated):
         item["change_date"] = updated
     item["search_month"] = (published or updated or "")[:7]
     item["collected_date"] = date.today().isoformat()
+    if body and item.get("summary_status") == "source_extracted":
+        item["summary_source"] = {"type": "official_document_excerpt",
+                                  "url": ARGMD_URL, "text": body[:4000]}
     item["date_note"] = "TGA 페이지 표기 기준(Last updated / Published Time)"
     return item
 
