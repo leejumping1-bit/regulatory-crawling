@@ -124,6 +124,55 @@ SUMMARY_USAGE_PATH = Path(__file__).resolve().parent.parent / "data" / "summary_
 _SUMMARY_CACHE = None
 _LAST_GEMINI_REQUEST = 0.0
 
+# AI 호출 상태 — 한도(429/quota)에 부딪히면 남은 항목은 다음 실행에서 이어서 처리한다.
+_AI_STATE = {"quota_exhausted": False, "last_error": ""}
+_QUOTA_ERROR_RE = re.compile(
+    r"429|quota|resource[_ ]?exhausted|rate.?limit|too many requests|exceeded|insufficient",
+    re.IGNORECASE,
+)
+AI_KEY_NAMES = ("GEMINI_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY")
+
+
+def ai_configured():
+    """True when at least one LLM API key is available (env or Streamlit secrets)."""
+    return any(_api_key(name) for name in AI_KEY_NAMES)
+
+
+def _api_key(name):
+    """Read an API key from the environment, else from Streamlit secrets when hosted."""
+    value = os.environ.get(name)
+    if value:
+        return value
+    try:  # Streamlit Cloud 배포에서는 st.secrets에 넣은 경우가 많다.
+        import streamlit as st
+        return st.secrets.get(name)
+    except Exception:
+        return None
+
+
+def ai_quota_exhausted():
+    """True when the provider answered with a quota/rate-limit error in this run."""
+    return _AI_STATE["quota_exhausted"]
+
+
+def ai_budget_available():
+    """Public wrapper: False when SUMMARY_DAILY_REQUEST_LIMIT for today is used up."""
+    return _ai_budget_available()
+
+
+def reset_ai_state():
+    """Clear the per-run AI state (used by tests and explicit re-runs)."""
+    _AI_STATE["quota_exhausted"] = False
+    _AI_STATE["last_error"] = ""
+
+
+def _note_ai_error(exc):
+    """Remember a provider failure; a quota/rate-limit answer stops further calls."""
+    message = str(exc)
+    _AI_STATE["last_error"] = message[:300]
+    if _QUOTA_ERROR_RE.search(message):
+        _AI_STATE["quota_exhausted"] = True
+
 
 def _summary_cache():
     global _SUMMARY_CACHE
@@ -391,6 +440,20 @@ def guess_manufacturer_obligation(title: str, body: str | None = None) -> bool:
 guess_sop_flag = guess_manufacturer_obligation
 
 
+def _headline_sentence(text: str, limit: int = 220) -> str:
+    """Turn the top-scored extracted sentence into a one-line 핵심 내용."""
+    clean = re.sub(r"\s+", " ", str(text or "")).strip(" \t-•*")
+    if not clean:
+        return ""
+    if len(clean) <= limit:
+        return clean
+    cut = clean[:limit]
+    ends = list(re.finditer(r"[.!?。！？](?=\s|$)", cut))
+    if ends and ends[-1].end() > 60:
+        return cut[:ends[-1].end()]
+    return cut.rstrip() + "…"
+
+
 def _rule_based_summary(title: str, body_text: str, max_sentences=5) -> str:
     """
     첨부 원문에서 핵심으로 보이는 문장을 추출하는 매우 단순한 규칙기반 요약.
@@ -426,10 +489,11 @@ def _rule_based_summary(title: str, body_text: str, max_sentences=5) -> str:
         excerpt_lines = excerpt_candidates[:8] or lines[:8]
         excerpt = "\n".join(f"  - {line[:360]}" for line in excerpt_lines)
         sections = " / ".join(structure[:8]) or "본문 조문 및 부칙"
+        headline = _headline_sentence(excerpt_lines[0] if excerpt_lines else sections)
         return (
             f"[문서 제목] {title}\n"
             "[문서 성격] 이 문서는 의료기기 관련 규정·고시의 전문으로, 조문 단위의 의무와 절차를 정하는 원문입니다.\n"
-            "[핵심 내용] 원문에서 확인되는 목적·지정·평가·품질관리 관련 조항을 기준으로 회사의 적용 여부를 검토해야 합니다.\n"
+            f"[핵심 내용] {headline}\n"
             f"[구성] {sections}\n"
             f"[원문 주요 발췌]\n{excerpt}\n"
             "[적용 범위] 의료기기 제조·품질관리 또는 관련 기관의 지정·평가·심사 업무에 직접 적용될 수 있습니다. 제품군, 기관 역할, 심사 범위는 조문별로 대조해야 합니다.\n"
@@ -468,9 +532,11 @@ def _rule_based_summary(title: str, body_text: str, max_sentences=5) -> str:
 
     excerpts = [s[:420] for s in picked]
     excerpt_text = "\n".join(f"  - {s}" for s in excerpts)
+    # "한 줄 요약" 자리에는 상투적인 안내 문구 대신 실제로 추출된 핵심 문장을 둔다.
+    headline = _headline_sentence(excerpts[0] if excerpts else (sentences[0] if sentences else title))
     return (
         f"[문서 제목] {title}\n"
-        "[핵심 내용] 아래 내용은 원문에서 규제·적용·개정과 관련된 문장을 우선 추출한 결과입니다.\n"
+        f"[핵심 내용] {headline}\n"
         f"[원문 핵심 발췌]\n{excerpt_text}\n"
         "[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n"
         "[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n"
@@ -486,6 +552,9 @@ def _llm_summary(title: str, body_text: str) -> str | None:
     """
     if not _ai_budget_available():
         print("[summarizer] daily AI request limit reached; using rule-based summary")
+        return None
+    if _AI_STATE["quota_exhausted"]:
+        print("[summarizer] AI quota exhausted in this run; using rule-based summary")
         return None
 
     prompt = (
@@ -504,9 +573,9 @@ def _llm_summary(title: str, body_text: str) -> str | None:
         f"[문서 제목]\n{title}\n\n[공식 원문]\n{body_text[:20000]}"
     )
 
-    gemini_key = os.environ.get("GEMINI_API_KEY")
-    openai_key = os.environ.get("OPENAI_API_KEY")
-    anthropic_key = os.environ.get("ANTHROPIC_API_KEY")
+    gemini_key = _api_key("GEMINI_API_KEY")
+    openai_key = _api_key("OPENAI_API_KEY")
+    anthropic_key = _api_key("ANTHROPIC_API_KEY")
 
     if gemini_key:
         try:
@@ -528,6 +597,7 @@ def _llm_summary(title: str, body_text: str) -> str | None:
                 _save_cached_summary(title, body_text, text)
                 return text
         except Exception as e:
+            _note_ai_error(e)
             print(f"[summarizer] Gemini 요약 실패, 다음 후보로 넘어감: {e}")
 
     if openai_key:
@@ -549,6 +619,7 @@ def _llm_summary(title: str, body_text: str) -> str | None:
                 _save_cached_summary(title, body_text, text)
                 return text
         except Exception as e:
+            _note_ai_error(e)
             print(f"[summarizer] OpenAI 요약 실패, 다음 후보로 넘어감: {e}")
 
     if anthropic_key:
@@ -563,6 +634,7 @@ def _llm_summary(title: str, body_text: str) -> str | None:
             )
             return resp.content[0].text.strip()
         except Exception as e:
+            _note_ai_error(e)
             print(f"[summarizer] Anthropic 요약 실패, 규칙기반으로 대체: {e}")
             return None
 

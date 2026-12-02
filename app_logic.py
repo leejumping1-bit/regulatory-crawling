@@ -262,29 +262,95 @@ def filter_by_publisher(data, selected_publisher="전체"):
         return list(data)
     return [item for item in data if effective_publisher(item) == selected_publisher]
 
+# 요약문 안에서 반복되는 상투적 안내 문구. 화면·엑셀에는 실제 핵심 내용을 보여주고,
+# 이런 메타 문장은 "한줄 요약" 자리를 차지하지 않도록 걸러낸다.
+SUMMARY_META_PATTERNS = (
+    re.compile(r"아래 내용은 원문에서 .{0,60}?우선 추출한 결과입니다"),
+    re.compile(r"원문에서 확인되는 .{0,60}?검토해야 합니다"),
+    re.compile(r"본 요약은 자동 발췌이므로"),
+    re.compile(r"규칙기반 fallback은"),
+)
+RULE_BASED_SUMMARY_MARKER = "[요약 한계] 규칙기반"
+# 요약문에서 핵심을 보여줄 섹션의 우선순위.
+# (규칙기반 발췌본은 [핵심 내용]이 안내 문구뿐이므로 다음 후보로 넘어간다.)
+SUMMARY_SECTION_PRIORITY = (
+    "핵심 내용",
+    "최근 공식 변경",
+    "원문 핵심 발췌",
+    "제조업체 의무사항",
+    "주요 요구사항 또는 변경사항",
+)
+_SUMMARY_HEADING_RE = re.compile(r"(?m)^\s*\[([^\]\r\n]+)\]")
+
+
+def is_meta_notice(text):
+    """True for a boilerplate guidance line rather than an actual finding."""
+    clean = re.sub(r"\s+", " ", str(text or "")).strip(" \t-•*")
+    if not clean:
+        return False
+    return any(pattern.search(clean) for pattern in SUMMARY_META_PATTERNS)
+
+
+def strip_meta_notices(text):
+    """Drop boilerplate notice lines, keeping the real sentences around them."""
+    lines = [line for line in str(text or "").splitlines() if not is_meta_notice(line)]
+    return "\n".join(lines).strip()
+
+
+def summary_section(summary, name):
+    """Return a ``[name]`` section body (heading not included), or None."""
+    text = str(summary or "")
+    headings = list(_SUMMARY_HEADING_RE.finditer(text))
+    for index, heading in enumerate(headings):
+        if not heading.group(1).startswith(name):
+            continue
+        end = headings[index + 1].start() if index + 1 < len(headings) else len(text)
+        return text[heading.end():end]
+    return None
+
+
+def summary_kind(summary):
+    """Classify a stored summary for display: ai / rule_based / plain / none."""
+    text = str(summary or "").strip()
+    if not text:
+        return "none"
+    if RULE_BASED_SUMMARY_MARKER in text or any(
+            pattern.search(text) for pattern in SUMMARY_META_PATTERNS):
+        return "rule_based"
+    if "[문서 목적]" in text or "[적용 범위]" in text:
+        return "ai"
+    return "plain"
+
+
 def extract_core_content(summary):
-    """Return only the ``[핵심 내용]`` section from an auto-generated summary.
+    """Return only the real ``[핵심 내용]`` of an auto-generated summary.
 
     Export files should not repeat the purpose/scope/caveat sections in the
-    Manufacturer obligation cell.  If the summary has no structured marker,
-    return an empty string. Exporting the entire unstructured summary would
-    reintroduce purpose/scope/caveat sections that the export contract
-    explicitly excludes.
+    Manufacturer obligation cell.  When ``[핵심 내용]`` holds only the
+    rule-based boilerplate notice ("아래 내용은 원문에서 ... 우선 추출한 결과입니다"),
+    the actual core passages ([최근 공식 변경] / [원문 핵심 발췌]) are returned
+    instead so the cell shows findings rather than a disclaimer.  If the
+    summary has no structured marker at all, return an empty string.
     """
     text = str(summary or "").strip()
     if not text:
         return ""
 
-    marker = "[핵심 내용]"
-    start = text.find(marker)
-    if start < 0:
+    content = summary_section(text, "핵심 내용")
+    if content is None:
         return ""
+    cleaned = strip_meta_notices(content)
+    if cleaned:
+        return cleaned.strip(" \t\r\n:-")
 
-    content = text[start + len(marker):]
-    next_section = re.search(r"(?m)^\s*\[[^\]\r\n]+\]", content)
-    if next_section:
-        content = content[:next_section.start()]
-    return content.strip(" \t\r\n:-")
+    for name in ("최근 공식 변경", "원문 핵심 발췌", "제조업체 의무사항"):
+        fallback = summary_section(text, name)
+        if fallback is None:
+            continue
+        cleaned = strip_meta_notices(fallback)
+        if cleaned:
+            return cleaned.strip(" \t\r\n:-")
+    return ""
 
 
 def estimate_export_row_height(values, column_widths):
@@ -306,43 +372,69 @@ def estimate_export_row_height(values, column_widths):
     return min(240, max(18, 6 + max_lines * 13))
 
 
+def _section_passages(content, limit=2):
+    """Split one section into at most ``limit`` complete verbatim passages."""
+    content = content.strip()
+    if not content:
+        return []
+    bullets = list(re.finditer(r"(?m)^[ \t]*[-•*][ \t]+", content))
+    if bullets and not content[:bullets[0].start()].strip():
+        passages = []
+        for index in range(min(limit, len(bullets))):
+            start = bullets[index].start()
+            end = bullets[index + 1].start() if index + 1 < len(bullets) else len(content)
+            passages.append(content[start:end].rstrip())
+        return passages
+    if len(content) > 240:
+        ends = list(re.finditer(r"[.!?。！？](?=\s|$)", content))
+        return [content[:ends[min(1, len(ends) - 1)].end()] if ends else content]
+    return [content]
+
+
 def monthly_summary_excerpts(summary):
     """Select complete verbatim passages, never synthesize or truncate words.
 
-    Prefer explicitly marked key/obligation sections; keep at most two complete
-    bullet blocks, or two sentences in long prose. Otherwise keep short text
-    intact or the first two complete sentences; if boundaries are unavailable,
-    retain the whole text.
+    Prefer the sections that actually carry findings — ``[핵심 내용]`` when it
+    has real content, then the latest official change note, then the verbatim
+    source excerpt — and skip the rule-based boilerplate notice
+    ("아래 내용은 원문에서 ... 우선 추출한 결과입니다").  Keep at most two
+    complete bullet blocks, or two sentences in long prose.  Otherwise keep
+    short text intact or the first two complete sentences; if boundaries are
+    unavailable, retain the whole text.
     """
     text = str(summary or "")
     if not text.strip():
         return [], False
     passages = []
-    section = re.compile(r"(?m)^\s*\[(핵심 내용|제조업체 의무사항)\][^\S\r\n]*")
-    heading = re.compile(r"(?m)^\s*\[[^\]\r\n]+\]")
-    for match in section.finditer(text):
-        end = heading.search(text, match.end())
-        content = text[match.end():end.start() if end else len(text)]
-        content = content.strip()
-        if not content:
+    for name in SUMMARY_SECTION_PRIORITY:
+        content = summary_section(text, name)
+        if content is None:
             continue
-        bullets = list(re.finditer(r"(?m)^[ \t]*[-•*][ \t]+", content))
-        if bullets and not content[:bullets[0].start()].strip():
-            end_index = bullets[2].start() if len(bullets) > 2 else len(content)
-            passages.append(content[:end_index].rstrip())
-        elif len(content) > 240:
-            ends = list(re.finditer(r"[.!?。！？](?=\s|$)", content))
-            passages.append(content[:ends[min(1, len(ends)-1)].end()] if ends else content)
-        else:
-            passages.append(content)
+        remaining = 2 - len(passages)
+        if remaining <= 0:
+            break
+        cleaned = strip_meta_notices(content)
+        if not cleaned:
+            continue
+        passages.extend(_section_passages(cleaned, limit=remaining))
     if not passages:
-        clean = text.strip()
+        clean = strip_meta_notices(text) or text.strip()
         if len(clean) <= 240:
             passages = [clean]
         else:
             ends = list(re.finditer(r"[.!?。！？](?=\s|$)", clean))
-            passages = [clean[:ends[min(1, len(ends)-1)].end()]] if ends else [clean]
+            passages = [clean[:ends[min(1, len(ends) - 1)].end()]] if ends else [clean]
     return passages, len(passages) != 1 or passages[0] != text.strip()
+
+
+def summary_headline(summary):
+    """Return one clean line for the ``한줄 요약`` cell, or an empty string."""
+    passages, _ = monthly_summary_excerpts(summary)
+    if not passages:
+        return ""
+    line = re.sub(r"\s+", " ", passages[0]).strip()
+    # 발췌 불릿의 "- " 같은 기호는 한줄 요약에 필요 없다.
+    return re.sub(r"^[-•*]+\s*", "", line).strip()
 
 
 def monthly_report_date(item):

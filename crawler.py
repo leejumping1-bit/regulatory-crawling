@@ -29,6 +29,10 @@ from datetime import date, datetime, timezone
 sys.path.append(os.path.dirname(__file__))
 from collectors.store import upsert_regulations, load_regulations  # noqa: E402
 from collectors.excerpt_summary import ExcerptSummarizer  # noqa: E402
+from collectors.summary_upgrade import (  # noqa: E402
+    upgrade_rule_based_summaries,
+    upgrade_summary_message,
+)
 
 # MFDS(가장 느림 — 3개 게시판 × 상세페이지 × 첨부다운로드)를 마지막 순서로 배치.
 # 앞선 기관들이 먼저 저장을 마치면, MFDS 단계에서 시간이 오래 걸리거나
@@ -203,6 +207,17 @@ def run_crawler(since_year=2026, since_month=1, only=None, progress_cb=None, tod
             progress_cb(key, msg)
 
     saved = load_regulations()
+
+    # GEMINI_API_KEY 등이 있는 실행에서는, 키 없이 규칙기반 발췌로 저장된 항목을
+    # 가장 최신 문서부터 AI 요약으로 업그레이드한다. 할당량이 모자라면 최신 항목까지
+    # 반영된 상태로 멈추고 나머지는 다음 실행에서 이어서 처리한다.
+    if not today_only:
+        report = upgrade_rule_based_summaries(saved)
+        if report.get("candidates"):
+            message = upgrade_summary_message(report)
+            print(f"[summary-upgrade] {message}")
+            summary["ai_summary"] = message
+
     print("\n=== 수집 요약 ===")
     for k, v in summary.items():
         print(f"  {k:16s}: {v}")

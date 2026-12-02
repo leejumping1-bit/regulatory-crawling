@@ -34,6 +34,9 @@ from app_logic import (
     view_tab_of,
     estimate_export_row_height,
     extract_core_content,
+    summary_headline,
+    summary_kind,
+    strip_meta_notices,
     display_doc_no,
     mdsap_source_messages,
     anvisa_status_messages,
@@ -275,6 +278,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 .summary-card h4 { font-size:19px; line-height:1.5; margin:0 0 12px; color:#10214A; }
 .summary-card p { font-size:16px; line-height:1.8; overflow-wrap:anywhere; word-break:keep-all; color:#1F2C42; }
 .summary-card .summary-text { font-size:16px; line-height:1.8; color:#17243A; }
+.summary-card .summary-headline { font-size:16px; font-weight:600; line-height:1.7; color:#17243A; background:#EEF3FB; border-radius:8px; padding:10px 12px; }
 
 .stApp [data-testid="stCaptionContainer"] { color:var(--slate-500); }
 .stApp [data-testid="stExpander"] details { border:1px solid var(--ivory-line); border-radius:10px; background:var(--ivory-surface); }
@@ -553,6 +557,15 @@ def render_details_panel(tab_items, key_suffix):
         )
         selected_item = items_by_no[selected_no]
 
+        # "한줄 요약 : 핵심사항" — 상투적 안내 문구가 아니라 실제 핵심 문장을 먼저 보여준다.
+        headline = summary_headline(selected_item.get("summary"))
+        headline_html = (
+            '<p><b>한줄 요약 : 핵심사항</b></p>'
+            f'<p class="summary-headline">{escape(headline).replace(chr(10), "<br>")}</p>'
+        ) if headline else ''
+        # 저장된 요약의 상투적 안내 문구는 화면에 노출하지 않는다(원문 발췌·변경 사항만).
+        raw_summary = str(selected_item.get("summary") or "")
+        display_summary = strip_meta_notices(raw_summary) or raw_summary
         summary_html = (
             '<div class="summary-card">'
             f'<h4>📌 {escape(str(selected_item["title"]))}</h4>'
@@ -561,11 +574,21 @@ def render_details_panel(tab_items, key_suffix):
             f'<p><b>• 적용 범위:</b> {escape(str(selected_item.get("scope") or "-"))} '
             f'| <b>문서 분류:</b> {escape(doc_category_of(selected_item))} '
             f'| <b>Manufacturer obligation:</b> <span style="color:var(--amber);font-weight:bold;">{escape(str(selected_item.get("manufacturer_obligation", selected_item.get("sop_required")) or "-"))}</span></p>'
-            '<hr><p><b>[요약 내용]</b></p>'
-            f'<p class="summary-text">{escape(str(selected_item.get("summary") or "")).replace(chr(10), "<br>")}</p>'
+            '<hr>'
+            + headline_html
+            + '<p><b>[요약 내용]</b></p>'
+            f'<p class="summary-text">{escape(display_summary).replace(chr(10), "<br>")}</p>'
             '</div>'
         )
         render_html(summary_html)
+        kind = summary_kind(selected_item.get("summary"))
+        if kind == "ai":
+            st.caption("AI 기반 요약: 원문 근거로 생성한 한국어 요약입니다.")
+        elif kind == "rule_based":
+            st.caption(
+                "규칙기반 발췌 요약입니다. GEMINI_API_KEY(또는 OPENAI_API_KEY·ANTHROPIC_API_KEY)가 "
+                "설정된 다음 수집 실행에서 최신 문서부터 AI 요약으로 자동 업그레이드됩니다."
+            )
         if selected_item.get("date_note"):
             st.caption("날짜 기준: " + str(selected_item["date_note"]))
         if selected_item.get("document_status") in ("draft", "final"):
