@@ -6,6 +6,12 @@ import pytest
 from collectors import fda
 
 
+@pytest.fixture(autouse=True)
+def _no_repository_snapshot_writes(monkeypatch):
+    """Discovery tests must not write real snapshot files into data/snapshots."""
+    monkeypatch.setattr(fda, 'save_snapshot', lambda *args, **kwargs: None)
+
+
 def response(results, pages=1):
     return SimpleNamespace(ok=True, text=json.dumps({'count': len(results), 'total_pages': pages, 'results': results}))
 

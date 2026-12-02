@@ -26,7 +26,7 @@ from pathlib import Path
 #   별표(★) 대상이 아니다. 문장 종결부호(. ; ! ?)와 메타데이터 줄을 넘어 매칭하지 않는다.
 #   (PDF 추출본처럼 줄바꿈만으로 끊긴 문장은 예외적으로 이어 붙인다.)
 MANUFACTURER_SUBJECT_PATTERN = (
-    r"\bmanufacturers?\b|제조업체|제조업자|제조자|제조사"
+    r"\bmanufacturers?\b(?!-)|제조업체|제조업자|제조자|제조사"
 )
 
 MANUFACTURER_OBLIGATION_EXPRESSION_PATTERN = r"""
@@ -41,6 +41,8 @@ MANUFACTURER_OBLIGATION_EXPRESSION_PATTERN = r"""
     책임이\s*있 | 책임이다 | 책임을\s*진 |
     (?:준수|유지|작성|제출|보관|기록|통보|보고|이행|수행|관리|구축|지정|등록)해야 |
     (?:준수|유지|작성|제출|보관|기록|통보|보고|이행|수행|관리|구축|지정|등록)하여야 |
+    의무가\s*발생 |
+    [가-힣]+야\s*하는 |
     필수적이다 | 필수로
 """
 
@@ -49,6 +51,11 @@ MANUFACTURER_OBLIGATION_NEGATION_PATTERN = r"""
     \bnot\s+required\b | \bno\s+obligations?\b | \bnot\s+obliged\b |
     \bnot\s+obligated\b | \b(?:does|do|did)\s+not\s+impose\b |
     \bno\s+duty\b | \bno\s+responsibility\b |
+    \bno\s+(?:manufacturer|manufacturers|제조업체|제조업자)\b |
+    \b(?:does|do|did)\s+not\s+need\b |
+    \bno\s+longer\s+(?:have|has|had|need)\s+to\b |
+    \bno\s+longer\s+be\s+required\b | \bno\s+longer\s+required\b |
+    \bdecrease\s+(?:the\s+)?regulatory\s+burden\b |
     의무가\s*없 | 의무는\s*없 | 의무를\s*지지\s*않 | 의무를\s*부담하지\s*않 |
     의무를\s*(?:규정|부과)하지\s*않 |
     의무는\s*(?:확인|명시|규정)되지\s*않 | 해당하지\s*않
@@ -77,6 +84,28 @@ _MODAL_OBLIGATION_RE = re.compile(
     re.IGNORECASE,
 )
 _RELATIVE_MARKER_RE = re.compile(r"\b(?:that|which|who|whose)\b\s+\w", re.IGNORECASE)
+# "the owner or operator of the API manufacturer would be required to ..."처럼
+# 전치사구 뒤에 나온 제조업체는 문장의 주어가 아니라 수식 대상이다.
+_OBJECT_MARKER_RE = re.compile(
+    r"\b(?:to|for|of|by|from|with)\s+(?:[\w-]+\s+){0,3}$", re.IGNORECASE
+)
+# 2인칭 지침 문장 — 제목이 제조업체/산업계 지침일 때만 제조업체 의무로 본다.
+_SECOND_PERSON_OBLIGATION_RE = re.compile(
+    r"\byou\s+(?:must|should|need\s+to|have\s+to|are\s+required\s+to|ought\s+to)\b",
+    re.IGNORECASE,
+)
+# "You should submit two copies"처럼 의견 제출·서식 안내에 나오는 2인칭 문장은
+# 제조업체 의무가 아니다. 문장에 기기·규제 대상이 함께 나올 때만 인정한다.
+_SECOND_PERSON_CONTEXT_RE = re.compile(
+    r"\bdevices?\b|\bmedical\b|\blabel(?:ing|s)?\b|\brecall|\breport|\brecord|\bdocumentation|"
+    r"\bregistration\b|\blisting\b|\bpremarket\b|510\(k\)|\bsurveillance\b|\bcomplaint|"
+    r"\bclinical\b|\bperformance\b|\bquality\s+system\b|instructions?\s+for\s+use|\bIFU\b",
+    re.IGNORECASE,
+)
+_MANUFACTURER_GUIDANCE_TITLE_RE = re.compile(
+    r"for\s+manufacturers?|guidance\s+for\s+industry|manufacturer\s+guidance",
+    re.IGNORECASE,
+)
 # 제조업체 언급과 요구 표현이 같은 문장 안에서 이 정도 안에 있어야
 # 서로 같은 요구 문장으로 본다(한국어는 서술어가 문장 끝에 오므로 여유를 둔다).
 _OBLIGATION_PROXIMITY = 400
@@ -189,6 +218,17 @@ def guess_scope(text: str, *, title: str | None = None, publisher: str | None = 
         return "종합"
 
     if publisher and re.search(r"\bMDCG\b", publisher, re.IGNORECASE):
+        # 제목에 단일 규제 신호(2017/746·IVDR·in vitro / 2017/745·MDR)가 있으면
+        # 본문의 인용 문구보다 제목을 우선한다. MDCG 2020-16 rev.5처럼 제목은
+        # IVD 문서인데 본문에 "MDR"이 인용되어 종합으로 넘어가던 문제를 막는다.
+        title_signals = set()
+        if re.search(r"2017/746|\bIVDR\b|in[\s-]*vitro|\bIVDs?\b", title_value, re.IGNORECASE):
+            title_signals.add("체외진단 의료기기")
+        if re.search(r"2017/745|\bMDR\b", title_value, re.IGNORECASE):
+            title_signals.add("MDR")
+        if len(title_signals) == 1:
+            return next(iter(title_signals))
+
         mdcg_value = f"{title_value}\n{value}"
         mdcg_scopes = set()
         if re.search(r"\bMDR\b", mdcg_value, re.IGNORECASE):
@@ -285,28 +325,39 @@ def _sentence_states_manufacturer_obligation(sentence: str) -> bool:
 
     A bare manufacturer mention next to a noun (documentation, record, provide,
     notify, comply) is not a requirement statement, so it is not enough.
-    Negated obligations ("no obligation on manufacturers") are excluded.
+    Negated obligations ("no obligation on manufacturers") are excluded, and a
+    manufacturer that appears as the object of a modal ("to/for/of the
+    manufacturer") is not the obliged party.
     """
-    if not _SUBJECT_RE.search(sentence):
+    subjects = list(_SUBJECT_RE.finditer(sentence))
+    if not subjects:
         return False
     obligation = _OBLIGATION_RE.search(sentence)
     if not obligation:
         return False
     if _NEGATION_RE.search(sentence):
         return False
-    subject_positions = [m.start() for m in _SUBJECT_RE.finditer(sentence)]
-    if not any(
-        abs(position - obligation.start()) <= _OBLIGATION_PROXIMITY
-        for position in subject_positions
-    ):
-        return False
-    if _MODAL_OBLIGATION_RE.search(obligation.group(0)):
-        for subject in _SUBJECT_RE.finditer(sentence):
-            if subject.start() < obligation.start() and _RELATIVE_MARKER_RE.search(
-                sentence[subject.end():obligation.start()]
-            ):
-                return False
-    return True
+    modal = _MODAL_OBLIGATION_RE.search(obligation.group(0))
+    for subject in subjects:
+        if abs(subject.start() - obligation.start()) > _OBLIGATION_PROXIMITY:
+            continue
+        if modal and subject.start() < obligation.start() and _RELATIVE_MARKER_RE.search(
+            sentence[subject.end():obligation.start() + len(obligation.group(0))]
+        ):
+            continue
+        if modal and subject.start() > obligation.start():
+            # 조동사 뒤에 나온 제조업체는 목적어이거나("to/for/of the manufacturer")
+            # 수동태의 행위자일 뿐 의무의 주체가 아니다.
+            # 예: "The notified body shall inform the manufacturer."
+            continue
+        if (modal and subject.start() < obligation.start()
+                and _OBJECT_MARKER_RE.search(sentence[:subject.start()])):
+            # "... of the API manufacturer would be required to" — 전치사구가 수식하는
+            # 제조업체는 의무 주체가 아니다. ("responsibility of the manufacturer"처럼
+            # 의무 표현이 명사인 경우는 여기에 해당하지 않는다.)
+            continue
+        return True
+    return False
 
 
 def guess_manufacturer_obligation(title: str, body: str | None = None) -> bool:
@@ -317,15 +368,23 @@ def guess_manufacturer_obligation(title: str, body: str | None = None) -> bool:
     lines, headings that only list a manufacturer name, and mentions of
     documentation/records without a requirement expression do not qualify.
 
-    ``title`` is document metadata (it names the document, not the requirement),
-    so detection uses only the source body: a title alone never sets ★.
+    Second-person guidance ("you must ...") counts only when the document title
+    identifies manufacturer or industry guidance, because otherwise the addressee
+    is unknown to the text.
     """
-    del title  # 문서 제목은 요구 문장의 근거가 아니다.
     text = body or ""
-    return any(
+    if any(
         _sentence_states_manufacturer_obligation(sentence)
         for sentence in _obligation_sentences(text)
-    )
+    ):
+        return True
+    if title and _MANUFACTURER_GUIDANCE_TITLE_RE.search(title):
+        for sentence in _obligation_sentences(text):
+            if (_SECOND_PERSON_OBLIGATION_RE.search(sentence)
+                    and _SECOND_PERSON_CONTEXT_RE.search(sentence)
+                    and not _NEGATION_RE.search(sentence)):
+                return True
+    return False
 
 
 # Backward-compatible alias for older callers/data refresh scripts.
@@ -380,10 +439,26 @@ def _rule_based_summary(title: str, body_text: str, max_sentences=5) -> str:
             "[요약 한계] 규칙기반 요약은 법률적 해석이나 회사별 적용판정을 대신하지 않습니다."
         )
 
-    sentences = re.split(r'(?<=[.다음함됨음됨함임\)])\s+|\n+', body_text)
+    # PDF 추출본은 문장이 여러 줄로 끊겨 있고, 표지·페이지 번호 같은 짧은 줄이 섞인다.
+    # 소문자로 이어지는 줄은 같은 문장으로 붙이고, 문장이라 부르기 어려운 짧은
+    # 표지 줄보다는 충분히 긴 문장을 우선 발췌한다.
+    joined_lines = []
+    for raw_line in body_text.splitlines():
+        line = re.sub(r"\s+", " ", raw_line).strip()
+        if not line:
+            continue
+        if (joined_lines and not re.search(r"[.!?。]$", joined_lines[-1])
+                and re.match(r"^[a-z0-9(\[]", line)):
+            joined_lines[-1] = f"{joined_lines[-1]} {line}"
+        else:
+            joined_lines.append(line)
+    sentences = re.split(r'(?<=[.다음함됨음됨함임\)])\s+|\n+', "\n".join(joined_lines))
     sentences = [s.strip() for s in sentences if len(s.strip()) > 8]
+    substantive = [s for s in sentences if len(s) >= 60]
+    sentences = substantive or sentences
 
-    priority_kw = ["시행일", "시행한다", "적용", "개정", "제정", "폐지", "신설", "삭제", "다음과 같이"]
+    priority_kw = ["시행일", "시행한다", "적용", "개정", "제정", "폐지", "신설", "삭제", "다음과 같이",
+                   "this guidance", "applies to", "is intended", "should", "must", "requirements"]
     scored = []
     for s in sentences:
         score = sum(1 for kw in priority_kw if kw in s)

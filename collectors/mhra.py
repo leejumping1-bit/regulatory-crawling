@@ -134,7 +134,24 @@ def _process_source(doc_no, url, today_only):
     return item, None
 
 
-def events_from_content(content, since):
+def _page_body_text(url, cache=None):
+    """GOV.UK 페이지 본문 텍스트를 한 실행 안에서 URL당 한 번만 가져온다."""
+    cache = {} if cache is None else cache
+    if url in cache:
+        return cache[url]
+    text = ""
+    res = fetch(url, timeout=8, retries=1, allowed_hosts={"www.gov.uk"})
+    if res.ok and BeautifulSoup is not None:
+        soup = BeautifulSoup(res.text, "html.parser")
+        for tag in soup(["script", "style", "noscript", "svg", "nav", "header", "footer"]):
+            tag.decompose()
+        main = soup.find("main") or soup.body or soup
+        text = re.sub(r"\s+", " ", main.get_text(" ", strip=True)).strip()
+    cache[url] = text
+    return text
+
+
+def events_from_content(content, since, page_cache=None):
     """Emit issuer-described publication/update events, not inferred amendments."""
     import hashlib
     from datetime import datetime
@@ -153,6 +170,10 @@ def events_from_content(content, since):
     updated_at = content.get("public_updated_at")
     if updated_at and updated_at != first_at and not has_history:
         history.append({"public_timestamp": updated_at, "note": "Official update timestamp; change description unavailable.", "unverified": True})
+    # ★ 판정은 변경 설명문이 아니라 실제 페이지 본문에서 확인한다.
+    # 같은 페이지가 여러 변경 이력으로 나뉘어도 요청은 한 번만 한다.
+    page_text = _page_body_text(url, page_cache) if url else ""
+    obligation = "★" if page_text and guess_manufacturer_obligation(title, page_text) else ""
     for entry in history:
         if not isinstance(entry, dict):
             continue
@@ -177,7 +198,7 @@ def events_from_content(content, since):
                        "collected_date": date.today().isoformat(), "effective_date": None,
                        "publisher": "MHRA (UK)", "doc_no": "MHRA-" + key,
                        "title": title, "summary": "[MHRA 공식 변경 설명 (영문)]\n" + note, "scope": "",
-                       "manufacturer_obligation": "", "url": url,
+                       "manufacturer_obligation": obligation, "url": url,
                        "revision_evidence": evidence})
     return events
 
@@ -222,6 +243,7 @@ def backfill(since, *, page_size=100, max_pages=None, today_only=False, max_docu
     import time
     started = time.monotonic()
     found, seen_paths, seen_events = [], set(), set()
+    page_cache = {}
     start = 0
     try:
         while True:
@@ -265,7 +287,7 @@ def backfill(since, *, page_size=100, max_pages=None, today_only=False, max_docu
                 content = _api_get('/api/content' + path)
                 if content.get('base_path') != path:
                     raise RuntimeError('Content API path mismatch: ' + path)
-                for item in events_from_content(content, since):
+                for item in events_from_content(content, since, page_cache):
                     if today_only and item['change_date'] != _date.today().isoformat():
                         continue
                     if item['doc_no'] not in seen_events:

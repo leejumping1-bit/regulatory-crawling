@@ -152,6 +152,8 @@ def discover_federal_register(since_year=2026, since_month=1, today_only=False):
         if row["document_number"] in seen:
             continue
         seen.add(row["document_number"])
+        body_text = None
+        fetched_text = None
         if not has_explicit_device_term(title + " " + (row.get("abstract") or "")):
             number = row['document_number']
             text_url = row.get('raw_text_url')
@@ -163,19 +165,27 @@ def discover_federal_register(since_year=2026, since_month=1, today_only=False):
                 continue
             text_requests += 1
             try:
-                text = fetch_fr_text(text_url)
+                fetched_text = fetch_fr_text(text_url)
             except Exception as exc:
                 failures.append(f'{number}: {exc}')
                 continue
-            if not has_explicit_device_term(text):
+            if not has_explicit_device_term(fetched_text):
                 continue
+        # 이미 저장된 같은 문서번호의 스냅샷이 있으면 ★ 판정에 재사용한다.
+        # (제목만으로 기기 문서인 항목도 재수집 때 ★가 사라지지 않게 한다.)
+        body_text = fetched_text or load_previous_snapshot("FDA", row["document_number"])
         status_text = title + " " + (row.get("action") or "")
         status = "draft" if re.search(r"\bdraft\b", status_text, re.I) or row.get("type") == "Proposed Rule" else (
             "final" if re.search(r"\bfinal\b", status_text, re.I) or row.get("type") == "Rule" else "unknown")
+        if fetched_text:
+            # ★ 판정의 근거를 남긴다. 본문을 확보한 항목만 ★ 판정이 가능하다.
+            save_snapshot("FDA", row["document_number"], fetched_text)
         items.append({"search_month": row["publication_date"][:7], "publish_date": row["publication_date"],
                       "effective_date": row.get("effective_on") or "", "publisher": "FDA (US)",
                       "doc_no": row["document_number"], "title": title, "summary": ("[Federal Register 공식 초록 (영문)]\n" + row["abstract"]) if row.get("abstract") else "[공식 초록 없음] 문서 원문을 확인하세요.",
-                      "scope": "종합", "manufacturer_obligation": "", "url": row["html_url"],
+                      "scope": "종합",
+                      "manufacturer_obligation": "★" if body_text and guess_manufacturer_obligation(title, body_text) else "",
+                      "url": row["html_url"],
                       "document_status": status, "gap_analysis": None})
     if failures:
         raise IncompleteFederalRegister(items, failures)

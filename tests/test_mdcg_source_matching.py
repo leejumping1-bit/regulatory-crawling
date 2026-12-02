@@ -5,7 +5,7 @@ from collectors.mdcg import _document_identity, _find_matching_attachment
 from collectors.mdcg import _extract_endorsed_items
 
 
-TARGET_TITLE = "New MDCG 2026-5 Position Paper: UDI assignment between manufacturers and distributors"
+TARGET_TITLE = "New MDCG 2026-5: UDI assignment between manufacturers and distributors"
 
 
 def test_endorsed_documents_index_provides_numbered_mdcg_candidates():
@@ -21,14 +21,18 @@ def test_endorsed_documents_index_provides_numbered_mdcg_candidates():
     items = _extract_endorsed_items(html, 2026, 1)
     assert items == [
         {
-            "title": "New MDCG 2026-5 Position Paper: UDI assignment between manufacturers and distributors",
+            "title": "New MDCG 2026-5: UDI assignment between manufacturers and distributors",
             "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en#mdcg-2026-5",
             "pub_date": "2026-07",
+            "source": "endorsed",
+            "attachment_url": "https://health.ec.europa.eu/document/download/five?filename=mdcg_2026-5_en.pdf",
         },
         {
             "title": "MDCG 2025-8 - rev.1: Guidance on Master UDI-DI",
             "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en#mdcg-2025-8-rev-1",
             "pub_date": "2026-03",
+            "source": "endorsed",
+            "attachment_url": "https://health.ec.europa.eu/document/download/rev?filename=mdcg_2025-8_en.pdf",
         },
     ]
 
@@ -61,6 +65,25 @@ def test_news_and_catalog_titles_have_same_document_identity():
     assert _document_identity(
         "New MDCG Position Paper: UDI assignment between manufacturers and distributors"
     ) == _document_identity(TARGET_TITLE)
+
+
+def test_endorsed_title_matches_its_own_table_row_attachment():
+    """endorsed 표에서 만든 제목으로 같은 행의 첨부를 찾아야 한다(회귀: #25)."""
+    html = """
+    <table><tbody>
+      <tr><td><a href="/document/download/other?filename=mdcg_2025-8_en.pdf">MDCG 2025-8 - rev.1</a></td>
+          <td>Guidance on Master UDI-DI</td><td>March 2026</td></tr>
+      <tr><td><a href="/document/download/right?filename=mdcg_2026-7_en.pdf">MDCG 2026-7</a></td>
+          <td>Guidance on Technical Documentation Assessment Report and PSUR evaluation for Eudamed</td>
+          <td>November 2026</td></tr>
+    </tbody></table>
+    """
+    items = _extract_endorsed_items(html, 2026, 1)
+    target = next(i for i in items if i["title"].startswith("New MDCG 2026-7"))
+    matched = _find_matching_attachment(html, target["title"], target["url"])
+    assert matched is not None
+    assert "mdcg_2026-7_en.pdf" in matched
+    assert "mdcg_2025-8_en.pdf" not in matched
 
 
 def test_collection_page_without_pdf_fails_closed(monkeypatch):
