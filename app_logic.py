@@ -51,10 +51,11 @@ def filter_by_tab(data, tab):
     ``종합 (체외진단의료기기 포함)`` is the master ledger: it contains **all**
     collected items (Taewoong included) so the tab reads 1..N continuously, in
     the canonical ``no`` order that the detail selector and Excel export use.
+    2026년 이전 발표·상시 문서는 그 순서 뒤, 즉 대장 하단에 모아 표시한다.
     """
     if tab == VIEW_GENERAL:
-        return sort_for_ledger(data)
-    return sort_for_ledger(item for item in data if view_tab_of(item) == tab)
+        return sort_ledger_for_display(data)
+    return sort_ledger_for_display(item for item in data if view_tab_of(item) == tab)
 
 
 def tab_label(tab):
@@ -138,11 +139,107 @@ def effective_month(item):
     return item.get("search_month") or "UNKNOWN"
 
 
+# The ledger tracks notices published from 2026 on.  A document published
+# before that (most MHRA pages were first published years ago) or one marked
+# ``상시`` carries no publication date inside the ledger window, so it is not a
+# month notice and must not answer a 조회월 search.
+LEDGER_PUBLISH_START = "2026-01"
+_PUBLISH_DATE_RE = re.compile(r"\d{4}-\d{2}(?:-\d{2})?")
+
+
+def _valid_date_text(value):
+    """Return a stored date as text only when it is a real YYYY-MM[-DD] date."""
+    from datetime import date
+
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    if not _PUBLISH_DATE_RE.fullmatch(value):
+        return None
+    try:
+        date.fromisoformat(value if len(value) == 10 else value + "-01")
+    except ValueError:
+        return None
+    return value
+
+
+def is_standing_or_pre_2026(item):
+    """True for ``상시`` documents and for notices published before 2026.
+
+    Such a row has no 고시일 to show and is left out of every specific-month
+    view; it is listed only under ``전체``, below the 2026+ notices.
+    """
+    if item.get("search_month") == "상시":
+        return True
+    published = _valid_date_text(item.get("publish_date"))
+    if published is None:
+        return True
+    return published[:7] < LEDGER_PUBLISH_START
+
+
+def ledger_publish_date(item):
+    """Return the 고시일 cell: a 2026+ publication date, otherwise ``-``.
+
+    A pre-2026 publication date is the page's first publication, not a notice
+    inside the collection window, and ``상시`` is not a date at all.
+    """
+    if is_standing_or_pre_2026(item):
+        return "-"
+    return _valid_date_text(item.get("publish_date")) or "-"
+
+
+def ledger_update_date(item):
+    """Return the 개정·업데이트일 cell: change/revision date, else ``-``."""
+    for key in ("change_date", "revision_date"):
+        value = _valid_date_text(item.get(key))
+        if value:
+            return value
+    return "-"
+
+
+def sort_ledger_for_display(data):
+    """Order a ledger view: 2026+ notices by ``no``, standing documents last.
+
+    2026년 이전 발표·상시 문서는 대장 하단에 모은다. 그 안에서는 개정·
+    업데이트일이 최신인 문서가 먼저 오고, 업데이트일이 없는 문서는 ``no``
+    순서대로 뒤에 붙는다.
+    """
+    items = list(data)
+    notices = [item for item in items if not is_standing_or_pre_2026(item)]
+    standing = sort_for_ledger(item for item in items if is_standing_or_pre_2026(item))
+    standing = sorted(standing,
+                      key=lambda item: (ledger_update_date(item) != "-",
+                                        ledger_update_date(item)),
+                      reverse=True)
+    return sort_for_ledger(notices) + standing
+
+
+def build_month_options(data):
+    """Return the 조회월 options: ``전체`` plus the 2026+ notice months.
+
+    ``상시`` and months before 2026 are never options because no row in those
+    buckets answers a month search.
+    """
+    from datetime import date
+
+    months = {effective_month(item) for item in data
+              if not is_standing_or_pre_2026(item)}
+    months = {month for month in months if isinstance(month, str)
+              and _PUBLISH_DATE_RE.fullmatch(month)
+              and month >= LEDGER_PUBLISH_START}
+    options = ["전체"] + sorted(months, reverse=True)
+    if len(options) == 1:
+        options.append(date.today().strftime("%Y-%m"))
+    return options
+
+
 def filter_by_month(data, selected_month="전체"):
-    """Return all data by default, filtering only when a month is selected."""
+    """Return all data by default; a month excludes 상시/pre-2026 documents."""
     if not selected_month or selected_month == "전체":
         return list(data)
-    return [item for item in data if effective_month(item) == selected_month]
+    return [item for item in data
+            if not is_standing_or_pre_2026(item)
+            and effective_month(item) == selected_month]
 
 
 def effective_publisher(item):
@@ -249,7 +346,10 @@ def monthly_summary_excerpts(summary):
 
 
 def monthly_report_date(item):
-    """Select an MHRA date only when its actual precision confirms the bucket."""
+    """Select an MHRA date only when its actual precision confirms the bucket.
+
+    2026년 이전 발표·상시 문서는 고시일 대신 개정·업데이트일을 쓴다.
+    """
     from datetime import date
 
     publication = item.get("publish_date") or "-"
@@ -260,6 +360,8 @@ def monthly_report_date(item):
         except (ValueError, TypeError):
             return publication, " (감지일 미확인)"
         return detected, " (감지일)"
+    if is_standing_or_pre_2026(item):
+        return ledger_update_date(item), ""
     if item.get("publisher") not in {"MHRA", "MHRA (UK)"}:
         return publication, ""
     month = item.get("search_month")
@@ -293,7 +395,7 @@ def monthly_report_html(items, selected_month, selected_publisher):
     def e(value):
         return escape(str(value or ""), quote=True)
 
-    parts = [f'<div class="monthly-report"><h2>월별 업데이트 요약 보고서</h2><p>조회 월: {e(selected_month)} · 발행처: {e(publisher_label(selected_publisher))} · 총 {len(items)}건<br>월 기준: 대장 분류 월(search_month), 기관별로 고시·변경·개정일 기준이 다를 수 있음. 전체는 모든 월을 포함합니다.</p><div class="monthly-footnote">MHRA는 해당 월의 업데이트일 우선 표시</div><div class="monthly-table-container"><table class="monthly-table"><thead><tr><th>No.</th><th>고시일</th><th>발행처</th><th>제목</th><th>요약내용</th><th>Manufacturer obligation</th></tr></thead><tbody>']
+    parts = [f'<div class="monthly-report"><h2>월별 업데이트 요약 보고서</h2><p>조회 월: {e(selected_month)} · 발행처: {e(publisher_label(selected_publisher))} · 총 {len(items)}건<br>월 기준: 대장 분류 월(search_month), 기관별로 고시·변경·개정일 기준이 다를 수 있음. 전체는 모든 월을 포함합니다.</p><div class="monthly-footnote">MHRA는 해당 월의 업데이트일 우선 표시 · 2026년 이전 발표·상시 문서는 전체 조회에서만 개정·업데이트일로 표시</div><div class="monthly-table-container"><table class="monthly-table"><thead><tr><th>No.</th><th>고시일</th><th>발행처</th><th>제목</th><th>요약내용</th><th>Manufacturer obligation</th></tr></thead><tbody>']
     for item in items:
         excerpts, shortened = monthly_summary_excerpts(item.get("summary"))
         summary = '<br>'.join('<span class="monthly-excerpt">' + e(x).replace("\n", "<br>") + '</span>' for x in excerpts) or '요약 없음'

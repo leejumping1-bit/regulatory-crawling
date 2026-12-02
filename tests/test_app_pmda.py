@@ -8,14 +8,16 @@ from collectors import pmda
 
 
 def test_app_defaults_to_all_data():
-    data = [{"search_month": "2026-01"}, {"search_month": "2026-02"}]
+    data = [{"search_month": "2026-01", "publish_date": "2026-01-05"},
+            {"search_month": "2026-02", "publish_date": "2026-02-05"}]
     assert filter_by_month(data) == data
     assert filter_by_month(data, "전체") == data
 
 
 def test_app_can_filter_when_month_is_selected():
-    data = [{"search_month": "2026-01"}, {"search_month": "2026-02"}]
-    assert filter_by_month(data, "2026-02") == [{"search_month": "2026-02"}]
+    data = [{"search_month": "2026-01", "publish_date": "2026-01-05"},
+            {"search_month": "2026-02", "publish_date": "2026-02-05"}]
+    assert filter_by_month(data, "2026-02") == [{"search_month": "2026-02", "publish_date": "2026-02-05"}]
 
 
 def test_app_defaults_to_all_publishers():

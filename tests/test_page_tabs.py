@@ -8,9 +8,9 @@ from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS = [
-    dict(no=1, title='Alpha', publisher='FDA', search_month='2026-01', summary='Alpha summary', url='https://example.org/a',
+    dict(no=1, title='Alpha', publisher='FDA', search_month='2026-01', publish_date='2026-01-10', summary='Alpha summary', url='https://example.org/a',
          revision_evidence={'status': 'discovery_incomplete'}, view_tab='taewoong', doc_category='개별품목'),
-    dict(no=2, title='Beta', publisher='MFDS', search_month='2026-02', summary='Beta summary', url='https://example.org/b',
+    dict(no=2, title='Beta', publisher='MFDS', search_month='2026-02', publish_date='2026-02-10', summary='Beta summary', url='https://example.org/b',
          revision_evidence={'status': 'discovery_incomplete'}, view_tab='taewoong', doc_category='수평규격/QMS'),
 ]
 LABELS = ['01. 월별 업데이트 요약 보고서', '02. 국내외 규격 및 가이던스 검토대장', '03. 업데이트 내용 요약 및 개정이력']

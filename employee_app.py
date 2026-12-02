@@ -17,14 +17,17 @@ import app_logic
 importlib.reload(app_logic)
 from app_logic import (
     monthly_report_html,
-    effective_month,
     filter_by_month,
     effective_publisher,
     display_publisher,
     publisher_label,
     filter_by_publisher,
     filter_by_tab,
-    sort_for_ledger,
+    sort_ledger_for_display,
+    build_month_options,
+    is_standing_or_pre_2026,
+    ledger_publish_date,
+    ledger_update_date,
     tab_counts,
     category_counts,
     doc_category_of,
@@ -358,15 +361,11 @@ render_html(f"""
 # ==================== 상단 컨트롤바 ====================
 ctrl1, ctrl2, ctrl3 = st.columns([1.35, 1.35, 1.4])
 
-month_options = ["전체"] + sorted({effective_month(item) for item in data}, reverse=True)
-if len(month_options) == 1:
-    month_options.append(date.today().strftime("%Y-%m"))
+month_options = build_month_options(data)
 
 with ctrl1:
     st.markdown('<div class="rw-controlbar-label">📅 조회 월 선택 (기본: 전체)</div>', unsafe_allow_html=True)
     selected_month = st.selectbox("조회 월", month_options, index=0, label_visibility="collapsed")
-    if selected_month == "UNKNOWN":
-        st.caption("⚠ 날짜를 파싱하지 못한 항목들입니다 (수집기 점검 필요).")
 
 publisher_options = ["전체"] + sorted({effective_publisher(item) for item in data})
 
@@ -374,7 +373,7 @@ with ctrl2:
     st.markdown('<div class="rw-controlbar-label">🏢 발행처 선택 (기본: 전체)</div>', unsafe_allow_html=True)
     selected_publisher = st.selectbox("발행처", publisher_options, index=0, format_func=publisher_label, label_visibility="collapsed")
 
-filtered_data = sort_for_ledger(
+filtered_data = sort_ledger_for_display(
     filter_by_publisher(filter_by_month(data, selected_month), selected_publisher)
 )
 
@@ -385,10 +384,12 @@ with ctrl3:
         for item in filtered_data:
             core_content = extract_core_content(item.get("summary"))
             obligation = item.get("manufacturer_obligation", item.get("sop_required")) or ""
+            publish_cell = ledger_publish_date(item)
+            update_cell = ledger_update_date(item)
             export_rows.append({
                 "No.": item["no"],
-                "고시일 Published Date": item.get("publish_date") or "",
-                "개정·업데이트일 Revision or update date": item.get("change_date") or item.get("revision_date") or "",
+                "고시일 Published Date": "" if publish_cell == "-" else publish_cell,
+                "개정·업데이트일 Revision or update date": "" if update_cell == "-" else update_cell,
                 "시행일 Effectiveness Date": item.get("effective_date") or "",
                 "발행처 Published by": display_publisher(item) if item.get("publisher") else "",
                 "규격 및 가이던스 번호 Regulation & Guidance No.": display_doc_no(item),
@@ -506,8 +507,8 @@ def render_ledger_panel(tab_items, number_note=None):
             rows_html += (
                 f'<tr>'
                 f'<td>{item["no"]}</td>'
-                f'<td class="date-cell">{item.get("publish_date") or ("상시" if item.get("search_month") == "상시" else "-")}</td>'
-                f'<td class="date-cell">{item.get("change_date") or item.get("revision_date") or ("상시" if item.get("search_month") == "상시" else "-")}</td>'
+                f'<td class="date-cell">{ledger_publish_date(item)}</td>'
+                f'<td class="date-cell">{ledger_update_date(item)}</td>'
                 f'<td class="date-cell">{item.get("effective_date") or "-"}</td>'
                 f'<td>{escape(str(display_publisher(item)))}</td>'
                 f'<td>{doc_no_clean}</td>'
@@ -527,7 +528,13 @@ def render_ledger_panel(tab_items, number_note=None):
             f'</tr></thead><tbody>{rows_html}</tbody></table></div>'
         )
         render_html(table_html)
+        standing_count = sum(1 for item in tab_items if is_standing_or_pre_2026(item))
         st.caption(f"조회 월: {selected_month} · 발행처: {publisher_label(selected_publisher)} · 총 {len(tab_items)}건")
+        if standing_count:
+            st.caption(
+                f"고시일은 2026년 이후 발표분만 표시합니다. 2026년 이전 발표·상시 문서 "
+                f"{standing_count}건은 고시일 없이 개정·업데이트일 최신순으로 하단에 모아 표시합니다."
+            )
         if number_note:
             st.caption(number_note)
 

@@ -5,7 +5,7 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 APP = Path(__file__).resolve().parents[1] / 'employee_app.py'
-ITEMS = [dict(no=1, title='Test guidance', publisher='FDA', search_month='2026-01', summary='한글 요약', url='https://example.org', revision_evidence={'status': 'discovery_incomplete'})]
+ITEMS = [dict(no=1, title='Test guidance', publisher='FDA', search_month='2026-01', publish_date='2026-01-15', summary='한글 요약', url='https://example.org', revision_evidence={'status': 'discovery_incomplete'})]
 
 
 def test_employee_dashboard_read_only(monkeypatch):

@@ -10,11 +10,11 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS = [
     dict(no=1, title='Endoscopic Traction Device', publisher='FDA (US)', search_month='2026-01',
-         summary='Alpha summary', url='https://example.org/a',
+         publish_date='2026-01-10', summary='Alpha summary', url='https://example.org/a',
          revision_evidence={'status': 'discovery_incomplete'},
          view_tab='taewoong', doc_category='개별품목'),
     dict(no=2, title='Orphan in vitro diagnostic devices', publisher='MDCG (EU)', search_month='2026-02',
-         summary='Beta summary', url='https://example.org/b',
+         publish_date='2026-02-05', summary='Beta summary', url='https://example.org/b',
          revision_evidence={'status': 'discovery_incomplete'},
          view_tab='general', doc_category='수평규격/QMS'),
 ]
