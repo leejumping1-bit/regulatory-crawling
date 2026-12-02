@@ -352,12 +352,6 @@
       }
     ],
     "change_event_count": 5,
-    "trivial_edit_history": [
-      {
-        "date": "2026-04-09",
-        "note": "AI Airlock 3단계 항목을 신설하고 뉴스레터 및 보도자료 항목에 보도자료 링크를 추가했다."
-      }
-    ],
     "taewoong_relevant": false,
     "view_tab": "general",
     "doc_category": "대장/참고",
@@ -488,12 +482,6 @@
       }
     ],
     "change_event_count": 8,
-    "trivial_edit_history": [
-      {
-        "date": "2026-07-08",
-        "note": "작동하지 않는 링크를 수정했다."
-      }
-    ],
     "summary_status": "source_extracted",
     "taewoong_relevant": true,
     "view_tab": "taewoong",
@@ -1269,12 +1257,6 @@
       }
     ],
     "change_event_count": 1,
-    "trivial_edit_history": [
-      {
-        "date": "2026-10-05",
-        "note": "MHRA 연락 이메일을 software@mhra.gov.uk에서 info@mhra.gov.uk로 변경했다."
-      }
-    ],
     "summary_status": "source_extracted",
     "taewoong_relevant": true,
     "view_tab": "taewoong",
@@ -2173,24 +2155,6 @@
       }
     ],
     "change_event_count": 10,
-    "trivial_edit_history": [
-      {
-        "date": "2026-11-06",
-        "note": "의료기기 소프트웨어 시장 출시 안내 지침에 대한 링크가 추가되었습니다."
-      },
-      {
-        "date": "2026-05-06",
-        "note": "설문이 종료되어 추가 정보 항목에서 설문 링크를 삭제했다."
-      },
-      {
-        "date": "2026-04-09",
-        "note": "통계적 고려사항 PDF의 작동하지 않는 링크를 수정했다."
-      },
-      {
-        "date": "2026-01-14",
-        "note": "최신 QSR 서식 지침을 추가했다."
-      }
-    ],
     "summary_status": "source_extracted",
     "taewoong_relevant": true,
     "view_tab": "taewoong",
@@ -3918,12 +3882,6 @@
       }
     ],
     "change_event_count": 3,
-    "trivial_edit_history": [
-      {
-        "date": "2026-03-18",
-        "note": "작동하지 않는 링크를 수정했다."
-      }
-    ],
     "summary_status": "source_extracted",
     "taewoong_relevant": true,
     "view_tab": "taewoong",
@@ -5400,12 +5358,6 @@
       }
     ],
     "change_event_count": 1,
-    "trivial_edit_history": [
-      {
-        "date": "2026-04-02",
-        "note": "이미지를 변경했다."
-      }
-    ],
     "summary_status": "source_extracted",
     "taewoong_relevant": true,
     "view_tab": "taewoong",
@@ -5736,12 +5688,6 @@
       }
     ],
     "change_event_count": 1,
-    "trivial_edit_history": [
-      {
-        "date": "2026-07-23",
-        "note": "작동하지 않는 링크를 수정하고 일부 설명을 명확히 했다."
-      }
-    ],
     "summary_status": "source_extracted",
     "taewoong_relevant": true,
     "view_tab": "taewoong",
@@ -6133,16 +6079,6 @@
       }
     ],
     "change_event_count": 2,
-    "trivial_edit_history": [
-      {
-        "date": "2026-03-12",
-        "note": "영국 의료기기 미래 규제 협의 페이지로 연결되는 작동하지 않는 링크를 수정했다."
-      },
-      {
-        "date": "2026-03-02",
-        "note": "서식 문제를 수정했다."
-      }
-    ],
     "summary_status": "source_extracted",
     "taewoong_relevant": true,
     "view_tab": "taewoong",
@@ -6245,12 +6181,6 @@
       }
     ],
     "change_event_count": 2,
-    "trivial_edit_history": [
-      {
-        "date": "2026-06-11",
-        "note": "갱신된 담당자 이메일을 추가했다."
-      }
-    ],
     "summary_status": "source_extracted",
     "taewoong_relevant": true,
     "view_tab": "taewoong",

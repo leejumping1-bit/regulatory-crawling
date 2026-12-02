@@ -114,11 +114,8 @@ def merge_mhra(items):
         representative["search_month"] = (representative.get("change_date") or "")[:7]
         representative["change_history"] = history
         representative["change_event_count"] = len(history)
-        if trivial:
-            representative["trivial_edit_history"] = [
-                {"date": r.get("change_date") or r.get("publish_date"), "note": _note_of(r)}
-                for r in trivial
-            ]
+        # 웹편집 잡음 이력은 대장에서 영구 삭제한다(보관하지 않음).
+        representative.pop("trivial_edit_history", None)
         # 한 행으로 합쳤으므로 이전 행의 개별 번호/임시 식별자는 남기지 않는다.
         representative.pop("no", None)
         merged.append(representative)

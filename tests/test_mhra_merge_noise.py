@@ -47,7 +47,8 @@ def test_trivial_web_edit_notes_are_dropped_from_the_history():
     row = merged[0]
     assert row['change_date'] == '2026-01-01'
     assert [h['note'] for h in row['change_history']] == ['Added a new registration requirement for manufacturers.']
-    assert len(row['trivial_edit_history']) == 2
+    # 웹편집 잡음은 이력에도, 메타데이터에도 남기지 않는다.
+    assert 'trivial_edit_history' not in row
 
 
 def test_page_order_and_link_edits_are_trivial():

@@ -297,11 +297,8 @@ def merge_events_by_page(events, page_cache=None):
             {"date": e.get("change_date"), "note": str(e.get("summary") or "").split("\n")[-1]}
             for e in (history or page_events)
         ]
-        if trivial:
-            item["trivial_edit_history"] = [
-                {"date": e.get("change_date"), "note": str(e.get("summary") or "").split("\n")[-1]}
-                for e in trivial
-            ]
+        # 링크·이메일·이미지·서식만 손본 웹편집 이력은 대장에서 영구 삭제한다(보관하지 않음).
+        item.pop("trivial_edit_history", None)
         item["change_event_count"] = len(history or page_events)
 
         note = (representative.get("summary") or "").split("\n")[-1].strip()
