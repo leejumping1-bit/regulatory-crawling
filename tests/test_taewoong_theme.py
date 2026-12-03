@@ -30,7 +30,8 @@ def test_apps_define_the_same_theme_block(name):
     text = (ROOT / name).read_text(encoding='utf-8')
     assert '.rw-topbar::before' in text
     assert '.stTabs [role="tab"][aria-selected="true"]' in text
-    assert 'box-shadow:inset 0 -3px 0 #60a5fa' in text
+    # 선택 탭 아래에 붙던 하늘색 하단 바(#60a5fa inset)는 제거된 상태를 유지한다
+    assert 'inset 0 -3px 0' not in text
 
 
 @pytest.mark.parametrize('name', APPS)

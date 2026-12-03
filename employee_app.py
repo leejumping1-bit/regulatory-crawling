@@ -179,7 +179,8 @@ html, body, [class*="css"], .stApp, .stApp p, .stApp li, .stApp button, .stApp i
   font-weight:700; letter-spacing:.01em; white-space:nowrap; box-shadow:0 1px 2px rgba(16,26,48,.04);
 }
 .stTabs [role="tab"]:hover { background:#eaf4ff; color:#123d75; border-color:#6595ca; }
-.stTabs [role="tab"][aria-selected="true"] { background:#1d4ed8; color:#fff; border-color:#1d4ed8; font-weight:800; letter-spacing:.01em; box-shadow:inset 0 -3px 0 #60a5fa, 0 2px 6px rgba(29,78,216,.18); }
+/* 선택 탭: 파란 바탕만 쓰고 아래쪽 하늘색 포인트 선(inset 하단 바)은 두지 않는다 */
+.stTabs [role="tab"][aria-selected="true"] { background:#1d4ed8; color:#fff; border-color:#1d4ed8; font-weight:800; letter-spacing:.01em; box-shadow:0 2px 6px rgba(29,78,216,.18); }
 .stTabs [role="tab"][aria-selected="true"]:hover { background:#1e40af; color:#fff; border-color:#1e40af; }
 .stTabs [role="tab"]:focus-visible { outline:3px solid #60a5fa; outline-offset:2px; }
 .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display:none; }
