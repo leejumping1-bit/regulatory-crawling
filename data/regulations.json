@@ -473,7 +473,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-1978f622d438b140f683da1f",
     "title": "Register medical devices to place on the market",
-    "summary": "[문서 제목] Register medical devices to place on the market\n[핵심 내용] The mandate must meet the requirements of the EU MDR 2017/745 and/or EU IVDR 2017/746.\n[원문 핵심 발췌]\n  - The mandate must meet the requirements of the EU MDR 2017/745 and/or EU IVDR 2017/746.\n  - Manufacturers or distributors supplying coronavirus test devices must apply to MHRA as set out in this guidance.\n  - From: Medicines and Healthcare products Regulatory Agency Published: 31 December 2020 Last updated: 11 November 2026 — See all updates Get emails about this page Print this page All medical devices, including in vitro diagnostic devices (IVDs), custom-made devices and systems or procedure packs, must be registered with the MHRA before they can be placed on the market in Great Britain (England, Wales and Scotland).\n  - In Great Britain devices must conform to the Medical Devices Regulations 2002 (SI 2002 No 618, as amended)\n  - You must ensure all information registered with the MHRA is accurate and up to date.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-11-11)]\nUpdated the 2026/2027 Annual Fee information following completion of the fee recalculation. Added guidance for suspended accounts, including what to do if an Annual Fee has already been paid but the Annual Fee application has not been submitted in DORS.",
+    "summary": "[핵심 내용] GB(잉글랜드·웨일스·스코틀랜드) 시장에 출시하기 전에 모든 의료기기(IVD·맞춤형 기기·시스템·시술팩 포함)를 MHRA에 등록해야 합니다. GB에서는 UK MDR 2002(SI 2002 No 618, 개정)을 준수해야 출시·등록이 가능하며, 북아일랜드는 등록 요건이 다릅니다. 등록 정보는 항상 정확·최신으로 유지해야 하고, MHRA 등록이 인증·승인·보증을 뜻하지는 않습니다.\n[변경] 2026년 11월 11일 연간 수수료 재산정에 따른 2026/2027 수수료 정보와 계정 정지 시 안내가 반영되었습니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -530,7 +530,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 29
+    "no": 29,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-11-11"
   },
   {
     "search_month": "2026-11",
@@ -540,8 +549,8 @@
     "publisher": "MDCG (EU)",
     "doc_no": "EU-Singapore: Working arrangement signed",
     "title": "EU-Singapore: Working arrangement signed for greater collaboration on public health",
-    "summary": "[요약 오류] PDF 원문을 확보·추출하지 못해 요약을 생성하지 않았습니다. (PDF 첨부파일을 찾지 못함)",
-    "summary_status": "pdf_unavailable",
+    "summary": "[핵심 내용] EU 집행위원회 보건총국(DG SANTE)과 유럽의약품청(EMA)이 싱가포르 보건과학청(HSA)과 의약품·의료기기 분야 협력을 위한 working arrangement를 체결했습니다. 제품 안전성·유효성·품질, 임상시험 승인, 라벨링, 정책 개발에 관한 정보 교환과 상호 과학위원회·전문가 참여, 교육·지식 공유가 주요 협력 분야입니다. 협정은 즉시 적용되며 정기 검토 후 상호 합의로 연장·조정될 수 있습니다.\n[확인 필요] 협력의 구체적 이행 방식은 원문과 후속 공지에서 확인해야 합니다.",
+    "summary_status": "web_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://ec.europa.eu/newsroom/sante/newsletter-archives/81351",
@@ -553,7 +562,20 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 216
+    "no": 216,
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-11-11",
+    "summary_source": {
+      "type": "web_page_text",
+      "url": "https://ec.europa.eu/newsroom/sante/newsletter-archives/81351",
+      "text": "Print as PDF EU-Singapore: Working arrangement signed for greater collaboration on public health If you have trouble reading this e-mail read the online version . 11 November 2026 Health and Food Safety Directorate-General eNews Follow us: | Public Health EU-Singapore: Working arrangement signed for greater collaboration on public health DG SANTE and the European Medicines Agency (EMA) have signed a working arrangement with the Health Sciences Authority of Singapore (HSA), to facilitate collaboration and exchange of information on medicines and medical devices, thus supporting public health and access to safe and quality medical products. The working arrangement was signed by Sandra Gallina, Director-General of DG SANTE, Emer Cooke, Executive Director of the EMA and Adj Prof (Dr.) Raymond Chua, Chief Executive Officer of the Health Sciences Authority of Singapore. The working arrangement aims to strengthen collaboration and information exchange between the signatories in a range of areas of mutual interest. Key areas for cooperation include: Information exchange on product safety, efficacy, quality, clinical‑trial authorisation, labelling and policy development Observer and expert participation in each other’s scientific committees, multilateral procedures and cluster activities, to foster mutual learning and capacity‑building Training and knowledge‑sharing programmes to enhance regulatory science expertise and promote best practice across both jurisdictions. The new working arrangement applies immediately, will be reviewed periodically and may be extended or adapted by mutual agreement. This is the newsletter of DG Health and Food Safety . Visit Your Profile to subscribe, unsubscribe or change your options. For technical problems, please contact sante-webmaster@ec.europa.eu . The European Commission is committed to personal data protection. Any personal data is processed in line with the Regulation (EU) 2018/1725. Please read the privacy statement ."
+    }
   },
   {
     "search_month": "2026-11",
@@ -621,7 +643,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-37a3b57edb7dc1cc9d8666f3",
     "title": "Clinical investigations for medical devices",
-    "summary": "[문서 제목] Clinical investigations for medical devices\n[핵심 내용] must be submitted to the MHRA in line with the requirements of EU MDR 2017/745.\n[원문 핵심 발췌]\n  - must be submitted to the MHRA in line with the requirements of EU MDR 2017/745.\n  - You must inform the MHRA if you are planning to do this at least 60 days before starting your investigation.\n  - Special circumstances for healthcare establishments You do not need to notify us of a clinical investigation if: you have manufactured the medical device in-house for your own patients with no objective to place it on the market You may need to notify the MHRA of a clinical investigation if: you want to provide a medical device to another organisation, that up until now has been manufactured in-house for patients, fo\n  - Once you have received your invoice and made the payment, you should send evidence of payment by email to CI-applications@mhra.gov.uk and your assigned Regulatory Handler, quoting the MHRA reference (CI/XXXX/XXX).\n  - At the point of submission of the application you must provide the MHRA SME approval letter for the easement to be considered.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-11-06)]\nAdded link to \"Guidance on bringing software as a medical device to market\".",
+    "summary": "[핵심 내용] 의료기기의 임상 조사를 수행하려는 의도를 MHRA에 통지하는 방법입니다. UKCA·CE·CE UKNI 마크 획득 과정에서 임상 조사가 필요할 수 있으며, 조사 시작 최소 60일 전에 MHRA에 알려야 합니다. GB와 북아일랜드별 판단 흐름도를 제공합니다.\n[확인 필요] 2025년 8월 개정된 흐름도·안내문을 기준으로 신청 필요 여부를 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -694,7 +716,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 28
+    "no": 28,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-11-06"
   },
   {
     "search_month": "2026-11",
@@ -790,7 +821,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-7d158b06da9d6d858841f93a",
     "title": "MHRA sets out approach to strengthen patient and public involvement and engagement in medicines and medical device regulation ",
-    "summary": "[문서 제목] MHRA sets out approach to strengthen patient and public involvement and engagement in medicines and medical device regulation \n[핵심 내용] Patient experience should be central to regulatory decisions.\n[원문 핵심 발췌]\n  - Patient experience should be central to regulatory decisions.\n  - Press release MHRA sets out approach to strengthen patient and public involvement and engagement in medicines and medical device regulation New plan will broaden participation and make clearer how patient experience informs regulatory decisions, safety and innovation From: Medicines and Healthcare products Regulatory Agency Published: 5 November 2026 Patients and the public will have a greater role in shaping medicin\n  - The Patient and Public Involvement and Engagement Plan 2026–2030 (PPIE)\n  - , a key tenet of the MHRA’s Strategy 2030, sets out how the agency will involve and engage people earlier, hear from a wider range of patient groups and communities and explain openly and clearly how patients’ experiences shape its work.\n  - Patients’ lived experience will help inform decisions at the MHRA, including the assessment of medicine benefits and risks, safety reviews, regulatory policy, patient information and the development of regulatory approaches for rare diseases, medical devices, future regulatory pathways, artificial intelligence (AI)\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-11-05)]\nFirst published.",
+    "summary": "[핵심 내용] MHRA가 '환자·공공 참여 계획 2026–2030(PPIE)'을 발표했습니다. MHRA 전략 2030의 핵심으로, 환자와 대중이 의약품·의료기기 규제 결정에 더 큰 역할을 하도록 참여를 확대하고, 환자 경험이 규제 결정·안전성·혁신에 어떻게 반영되는지 투명하게 설명하려는 계획입니다.\n[주요 내용]\n  - 환자의 실제 경험을 의약품 편익·위험 평가, 안전성 검토, 규제 정책, 환자 정보, 희귀질환·의료기기·AI 규제 접근 개발에 활용합니다.\n  - Anthony Harnden MHRA 의장은 급변하는 규제 환경에서 환자·대중과 연결하고 듣는 방식의 중요한 발전이라고 밝혔습니다.\n[확인 필요] 계획의 세부 실행 일정과 참여 방법은 PPIE 문서에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -814,7 +845,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 210
+    "no": 210,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-11-05"
   },
   {
     "search_month": "2026-11",
@@ -1040,7 +1080,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-00ddcc48dcee2da70678eaa6",
     "title": "Government confirms indefinite recognition of CE marked medical devices",
-    "summary": "[문서 제목] Government confirms indefinite recognition of CE marked medical devices\n[핵심 내용] This is being modernised through the pre-market statutory instrument, which will update the requirements devices must meet to be UKCA marked.\n[원문 핵심 발췌]\n  - This is being modernised through the pre-market statutory instrument, which will update the requirements devices must meet to be UKCA marked.\n  - These arrangements sit alongside strengthened post-market surveillance and reporting requirements already in place.\n  - Press release Government confirms indefinite recognition of CE marked medical devices Patients across Great Britain will have continued access to medical devices and in vitro diagnostic devices (IVDs)\n  - From: Medicines and Healthcare products Regulatory Agency Published: 21 October 2026 Someone using a blood sugar monitor.\n  - Patients across Great Britain will continue to have access to the medical devices and in vitro diagnostic devices (IVDs)\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-10-21)]\nFirst published.",
+    "summary": "[핵심 내용] 정부가 GB에서 CE 마크 의료기기를 장기적으로 계속 수용하겠다고 확인했습니다(2026년 10월 21일). 이에 따라 GB 환자는 EU 시장에서 승인된 의료기기·IVD를 계속 사용할 수 있습니다. 2026년 2월 16일부터 4월 10일까지의 의견수렴(1,000건 이상 응답)을 거친 결정으로, EU 승인 기기에 별도 영국 승인 경로를 요구하지 않아 제조업체의 중복 부담이 줄어듭니다.\n[확인 필요] 구체적 시행 방식과 법적 근거는 후속 규정에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -1064,7 +1104,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 201
+    "no": 201,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-10-21"
   },
   {
     "search_month": "2026-10",
@@ -1076,7 +1125,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-590adb1cf1ea14d0ad8c4496",
     "title": "Medical devices regulations: targeted consultation on the indefinite recognition of CE marked devices",
-    "summary": "[문서 제목] Medical devices regulations: targeted consultation on the indefinite recognition of CE marked devices\n[핵심 내용] This approach is intended to maintain continuity of supply, support ongoing patient access to safe and effective devices and reduce administrative burdens on manufacturers.\n[원문 핵심 발췌]\n  - This approach is intended to maintain continuity of supply, support ongoing patient access to safe and effective devices and reduce administrative burdens on manufacturers.\n  - Manufacturers of CE marked devices placed on the Great Britain market will continue to be required to comply with certain domestic requirements, including appointment of a UK responsible person, MHRA registration, and post-market surveillance (PMS)\n  - The proposed approach applies to the regulatory framework for Great Britain.\n  - This consultation applies to medical devices in Great Britain.\n  - Consultation outcome Medical devices regulations: targeted consultation on the indefinite recognition of CE marked devices From: Medicines and Healthcare products Regulatory Agency Published: 16 February 2026 Last updated: 21 October 2026 — See all updates Get emails about this page This consultation has concluded Read the full outcome Government response to the targeted consultation on indefinite recognition of CE m\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-10-21)]\nPublished government response to the targeted consultation on indefinite recognition of CE marked medical devices.",
+    "summary": "[핵심 내용] CE 마크 의료기기 무기한 인정에 대한 표적 의견수렴 결과(정부 응답)입니다. 2026년 2월 16일부터 4월 10일까지 진행되어 1,056건의 응답을 받았고, EU MDD 준수 기기의 경과 조치를 EU 일정에 맞춰 연장, EU MDR·IVDR CE 기기의 무기한 인정, 국제 의존 경로 도입 등 세 가지 제안을 다뤘습니다. 정부는 CE 마크 기기 무기한 인정과 MDD 기기 경과 조치 정합을 위한 입법을 추진할 계획입니다.\n[확인 필요] 입법 일정과 적용 시점은 후속 공지에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -1113,7 +1162,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 200
+    "no": 200,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-10-21"
   },
   {
     "search_month": "2026-10",
@@ -1350,7 +1408,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-d1ff257e6ea1259dae459787",
     "title": "Good machine learning practice for medical device development",
-    "summary": "[문서 제목] Good machine learning practice for medical device development\n[핵심 내용] Guidance Good machine learning practice for medical device development 10 guiding principles that can inform the development of good machine learning practice (GMLP).\n[원문 핵심 발췌]\n  - Guidance Good machine learning practice for medical device development 10 guiding principles that can inform the development of good machine learning practice (GMLP).\n  - From: Medicines and Healthcare products Regulatory Agency Published: 27 October 2021 Last updated: 5 October 2026 — See all updates Get emails about this page Documents Good machine learning practice for medical device development: guiding principles HTML Details Guiding principles to help promote safe, effective and high-quality medical devices that use artificial intelligence and machine learning (AI/ML), identifie\n  - Food and Drug Administration (FDA), Health Canada and the MHRA.\n  - Updates to this page Last updated: 5 October 2026 Show all updates 5 October 2026 Updated MHRA contact email from: software@mhra.gov.uk to info@mhra.gov.uk 27 October 2021 First published.\n  - Sign up for emails or print this page Get emails about this page Print this page\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-10-05)]\nUpdated MHRA contact email from: software@mhra.gov.uk to info@mhra.gov.uk",
+    "summary": "[핵심 내용] 인공지능·머신러닝(AI/ML) 의료기기 개발을 위한 GMLP(Good Machine Learning Practice) 10가지 원칙입니다. 미국 FDA, 캐나다 보건부, MHRA가 공동으로 제시한 원칙으로, 안전하고 효과적이며 품질 높은 AI/ML 의료기기 개발을 지원합니다.\n[변경] 2026년 10월 5일 MHRA 담당 이메일만 변경되었습니다(software@mhra.gov.uk → info@mhra.gov.uk).\n[확인 필요] 원칙별 세부 내용은 연결된 원칙 문서에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -1379,7 +1437,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 27
+    "no": 27,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-10-05"
   },
   {
     "search_month": "2026-10",
@@ -2202,7 +2269,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-1bead50d7b03c51a9dfc218e",
     "title": "MHRA advises quarantine of medical devices supplied without appropriate conformity markings",
-    "summary": "[문서 제목] MHRA advises quarantine of medical devices supplied without appropriate conformity markings\n[핵심 내용] Press release MHRA advises quarantine of medical devices supplied without appropriate conformity markings The MHRA has become aware of a number of medical devices being supplied on the UK market that do not comply with t…\n[원문 핵심 발췌]\n  - Press release MHRA advises quarantine of medical devices supplied without appropriate conformity markings The MHRA has become aware of a number of medical devices being supplied on the UK market that do not comply with the requirements of the UK Medical Device Regulations or with the EU Medical Devices Regulation.\n  - However, because the devices have not undergone the appropriate conformity assessment for supply in the UK, there is not enough reassurance that they meet UK regulatory requirements or the expected standards for quality, safety, and sterility.\n  - Individuals and organisations should check whether they have any of the affected devices in use or available for supply.\n  - If they do, they should immediately stop using and supplying them, quarantine any remaining stock, and use compliant alternatives.\n  - Organisations should notify the MHRA immediately via devices.compliance@mhra.gov.uk if they think they have received, supplied or distributed any affected devices, and provide details of any onward distribution where known, quoting the DSI reference number (DSI/2026/007).\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-08-10)]\nFirst published.",
+    "summary": "[핵심 내용] MHRA가 적절한 적합성 표시 없이 UK 시장에 공급된 일부 의료기기의 사용·공급 중단을 권고했습니다. 해당 기기는 UK MDR 2002와 EU MDR 2017/745의 적합성 표시·인증 요건을 충족하지 않으며, 채혈·주입, 수술·생검, 창상 관리, 피부 준비에 쓰이는 제품이 포함됩니다.\n[확인 필요] 대상 기기 목록과 후속 조치는 원문과 현장 안전 공지에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -2226,7 +2293,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 164
+    "no": 164,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-08-10"
   },
   {
     "search_month": "2026-08",
@@ -2682,7 +2758,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-b22e04e05ed5a19229affddf",
     "title": "Medical devices: legal requirements for specific medical products",
-    "summary": "[문서 제목] Medical devices: legal requirements for specific medical products\n[핵심 내용] Guidance Medical devices: legal requirements for specific medical products Information for manufacturers on the regulations that apply to prosthetic, orthotic and ophthalmic devices.\n[원문 핵심 발췌]\n  - Guidance Medical devices: legal requirements for specific medical products Information for manufacturers on the regulations that apply to prosthetic, orthotic and ophthalmic devices.\n  - From: Medicines and Healthcare products Regulatory Agency Published: 1 September 2014 Last updated: 20 July 2026 — See all updates Get emails about this page Applies to England, Scotland and Wales Publication for Northern Ireland Documents Legal requirements for specific medical devices HTML Details How to comply with the legal requirements for prosthetic, orthotic and ophthalmic devices, including: classification cu\n  - 1 July 2023 This guidance has been updated now that the Government has made regulations that enable CE marked medical devices to continue to be accepted in Great Britain for defined periods beyond 30 June 2023.\n  - 17 May 2023 Paragraph added to this page which explains that the government intends to extend acceptance of CE marked devices in Great Britain beyond 30 June 2023.\n  - 1 March 2021 Updated references to CE, CE UKNI and UKCA markings in line with the end of the Brexit transition period.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-07-20)]\nUpdated to clarify registration requirements",
+    "summary": "[핵심 내용] 보철·보조기·안과용 의료기기에 적용되는 법적 요건 안내입니다. 분류, 맞춤형 보철·보조기·안과용 기기 사례, 요건 준수 방법을 다룹니다.\n[변경] 2026년 7월 20일 등록 요건이 명확해지도록 개정되었습니다.\n[확인 필요] 제품군별 분류와 등록 요건은 원문에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -2711,7 +2787,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 25
+    "no": 25,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-07-20"
   },
   {
     "search_month": "2026-07",
@@ -2723,7 +2808,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-131a44b6d9fb645c931f0ae5",
     "title": "Custom-made medical devices in Great Britain",
-    "summary": "[문서 제목] Custom-made medical devices in Great Britain\n[핵심 내용] Guidance Custom-made medical devices in Great Britain How to comply with the regulatory requirements for manufacturing custom-made medical devices.\n[원문 핵심 발췌]\n  - Guidance Custom-made medical devices in Great Britain How to comply with the regulatory requirements for manufacturing custom-made medical devices.\n  - Details Guidance for manufacturers on how to comply with the legal requirements for custom-made active implantable medical devices and custom-made medical devices.\n  - Updates to this page Last updated: 20 July 2026 Show all updates 20 July 2026 Updated to clarify registration requirements for custom-made devices 16 June 2025 Updated to reflect the coming into force of The Medical Devices (Post-market Surveillance requirements)\n  - 15 January 2025 Updated to reflect the laying of The Medical Devices (Post-market Surveillance requirements)\n  - From: Medicines and Healthcare products Regulatory Agency Published: 16 August 2013 Last updated: 20 July 2026 — See all updates Get emails about this page Documents Custom-made devices in Great Britain HTML Examples of statements for custom-made medical devices PDF , 268 KB , 7 pages This file may not be suitable for users of assistive technology.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-07-20)]\nUpdated to clarify registration requirements for custom-made devices",
+    "summary": "[핵심 내용] GB에서 맞춤형 의료기기(능동 이식형 맞춤형 기기 포함)를 제조할 때 지켜야 하는 규제 요건 안내입니다. 맞춤형 기기의 정의와 사례, 제조업체가 사용할 수 있는 진술서 예시(참고 PDF)를 제공합니다.\n[확인 필요] 맞춤형 기기 해당 여부와 진술서 문구는 원문과 예시 PDF에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -2752,7 +2837,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 24
+    "no": 24,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-07-20"
   },
   {
     "search_month": "2026-07",
@@ -2764,7 +2858,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-e93ce43bb4d26665bd9bf13a",
     "title": "Medical devices: list of UK approved bodies",
-    "summary": "[문서 제목] Medical devices: list of UK approved bodies\n[핵심 내용] Guidance Medical devices: list of UK approved bodies Details of the organisations that are currently approved to undertake conformity assessments on medical devices.\n[원문 핵심 발췌]\n  - Guidance Medical devices: list of UK approved bodies Details of the organisations that are currently approved to undertake conformity assessments on medical devices.\n  - From: Medicines and Healthcare products Regulatory Agency Published: 1 January 2021 Last updated: 17 July 2026 — See all updates Get emails about this page Documents List of UK approved bodies for medical devices HTML BSI Assurance UK Ltd active implantable medical devices scope PDF , 116 KB , 2 pages This file may not be suitable for users of assistive technology.\n  - Request an accessible format If you use assistive technology (such as a screen reader)\n  - and need a version of this document in a more accessible format, please email webupdates@mhra.gov.uk .\n  - It will help us if you say what assistive technology you use.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-07-17)]\nUpdated document to reflect latest approved bodies services and added one new designation scope",
+    "summary": "[핵심 내용] 의료기기 적합성 평가를 수행하도록 승인된 영국 승인기관(approved bodies) 목록입니다. BSI Assurance UK Ltd의 능동 이식형 의료기기·IVD 적용 범위 문서 등 기관별 승인 범위를 제공합니다.\n[확인 필요] 제품별 승인 범위는 각 기관의 범위 문서에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -2797,7 +2891,16 @@
     "taewoong_relevant": false,
     "view_tab": "general",
     "doc_category": "대장/참고",
-    "no": 23
+    "no": 23,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-07-17"
   },
   {
     "search_month": "2026-07",
@@ -2861,7 +2964,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-abf21e74d23d2fd69a54ba50",
     "title": "In vitro diagnostic point-of-care test devices",
-    "summary": "[문서 제목] In vitro diagnostic point-of-care test devices\n[핵심 내용] Guidance In vitro diagnostic point-of-care test devices Advice and guidance on the management and use of point-of-care testing (POCT)\n[원문 핵심 발췌]\n  - Guidance In vitro diagnostic point-of-care test devices Advice and guidance on the management and use of point-of-care testing (POCT)\n  - From: Medicines and Healthcare products Regulatory Agency Published: 22 July 2005 Last updated: 14 July 2026 — See all updates Get emails about this page Documents Management and use of IVD point of care test devices HTML Details Guidance for people involved in the management and use of POCT services in primary and secondary care, including: managerial staff scientific staff technical clinical and nursing staff While\n  - Updated section on training and UKAS accreditation for POCT.\n  - Updated section on incident reporting to clarify the scope and reporting routes for medical device incidents in different parts of the UK.\n  - 3 February 2021 Published a new version of the guidance following the end of the transition period.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-07-14)]\nRemoved outdated references in several sections. Updated section on training and UKAS accreditation for POCT. Updated section on incident reporting to clarify the scope and reporting routes for medical device incidents in different parts of the UK.",
+    "summary": "[핵심 내용] 체외진단 현장검사(POCT) 기기의 관리·사용 안내입니다. 1·2차 진료의 관리자·과학·기술·임상·간호 인력을 대상으로 하며, 병원 외래·지역사회·GP 진료소 등에도 같은 원칙이 적용됩니다.\n[변경] 2026년 7월 14일 오래된 참조가 삭제되고, 교육·UKAS 인증, 의료기기 사고 보고 범위·경로가 갱신되었습니다.\n[확인 필요] 사고 보고 경로는 원문의 최신 내용을 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -2890,7 +2993,16 @@
     "taewoong_relevant": false,
     "view_tab": "general",
     "doc_category": "수평규격/QMS",
-    "no": 22
+    "no": 22,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-07-14"
   },
   {
     "search_month": "2026-07",
@@ -3260,7 +3372,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ac087979ddf593cdd6ed4891",
     "title": "Borderline products: medical devices and other products",
-    "summary": "[문서 제목] Borderline products: medical devices and other products\n[핵심 내용] Guidance Borderline products: medical devices and other products How the MHRA makes decisions on whether a borderline product is a medical device and whether medical devices regulations should apply.\n[원문 핵심 발췌]\n  - Guidance Borderline products: medical devices and other products How the MHRA makes decisions on whether a borderline product is a medical device and whether medical devices regulations should apply.\n  - From: Medicines and Healthcare products Regulatory Agency Published: 19 January 2015 Last updated: 29 June 2026 — See all updates Get emails about this page Applies to England, Scotland and Wales Publication for Northern Ireland Documents Borderlines with medical devices and other products in Great Britain HTML Details This guidance explains when a product would be considered a medical device within the terms of Part\n  - This guidance is specific to products placed on the market in Great Britain (England, Wales and Scotland).\n  - Find out how medical devices are regulated in Northern Ireland .\n  - Updates to this page Last updated: 29 June 2026 Show all updates 29 June 2026 The line: 'Alcohol-only pre-injection swabs and wipes are considered to be medical devices as are those containing anti-microbial substances such as chlorhexidine, cetrimide or iodine.' has been changed to this: Alcohol-only pre-injection swabs and wipes are considered to be medical devices.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-06-29)]\n",
+    "summary": "[핵심 내용] 경계 제품(borderline product)이 의료기기에 해당하는지, UK MDR 2002 Part II에 따라 의료기기 규정이 적용되는지 MHRA가 판단하는 기준을 설명합니다. GB 시장에 공급되는 제품에 적용됩니다.\n[변경] 2026년 6월 29일 알코올만 함유한 주사 전 소독 스왑·와이프 관련 문장이 개정되었습니다.\n[확인 필요] 제품별 판단은 원문의 사례와 기준을 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -3289,7 +3401,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 21
+    "no": 21,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-06-29"
   },
   {
     "search_month": "2026-06",
@@ -3988,7 +4109,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-65eeacce3d4bc847e7d81827",
     "title": "Medical devices: ask for a regulatory advice meeting from the MHRA",
-    "summary": "[문서 제목] Medical devices: ask for a regulatory advice meeting from the MHRA\n[핵심 내용] Note: General queries relating to medical devices, including software and AI as a medical device classification questions, should be directed to info@mhra.gov.uk .\n[원문 핵심 발췌]\n  - Note: General queries relating to medical devices, including software and AI as a medical device classification questions, should be directed to info@mhra.gov.uk .\n  - In addition, this service cannot provide the following: Insights into the development of future medical device regulations, Request for feedback or support from an approved body, Answers to media or news enquiries Long-term collaboration, Promotion or endorsement from the MHRA, A determination on whether your organisation qualifies as a health institution (though we can provide general advice on the health institutio\n  - This presentation should deliver an overview of the issues or controversies surrounding their questions.\n  - After the meeting You should send us your meeting notes within 15 working days of the meeting taking place.\n  - When asking for clarifications you should not expand the scope of the original advice sought or ask new questions based on the advice given.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-06-11)]\nAdditional information added to 'how to request a regulatory advice meeting', fees timing update, and updated point of contact.",
+    "summary": "[핵심 내용] 의료기기·IVD 규제에 대해 MHRA의 규제 자문 회의(regulatory advice meeting)를 신청하는 방법입니다. 요청서를 작성해 신청하며, 임상시험 자문과 의약품 과학 자문은 별도 서비스입니다. 소프트웨어·AI 의료기기 분류 등 일반 문의는 info@mhra.gov.uk로 보냅니다.\n[확인 필요] 자문 대상과 신청 양식은 원문에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -4025,7 +4146,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 20
+    "no": 20,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-06-11"
   },
   {
     "search_month": "2026-06",
@@ -4659,7 +4789,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ba0258b1a7cc1a9918f85437",
     "title": "Medical devices: conformity assessment and the UKCA mark",
-    "summary": "[문서 제목] Medical devices: conformity assessment and the UKCA mark\n[핵심 내용] Exemptions You should not place a UKCA mark on your medical device if it is: a custom-made device – although it must still meet the requirements in the UK MDR 2002 and the type of device should be labelled clearly underg…\n[원문 핵심 발췌]\n  - Exemptions You should not place a UKCA mark on your medical device if it is: a custom-made device – although it must still meet the requirements in the UK MDR 2002 and the type of device should be labelled clearly undergoing a clinical investigation – it must include ‘exclusively for clinical investigation’ and meet the requirements as far as possible – you must take precautions to protect the health and safety of pa\n  - Class I devices If you are satisfied that your medical device complies with the requirements in the UK MDR 2002, you must write a statement to declare this.\n  - Guidance Medical devices: conformity assessment and the UKCA mark How to conform with the legal requirements for placing medical devices on the market.\n  - UKCA mark requirements for medical devices are based on the 3 main types of medical devices and their associated Part in the Medical Devices Regulations 2002 (SI 2002 No 618, as amended)\n  - (UK MDR 2002): general medical devices: Part II of the UK MDR 2002 active implantable medical devices: Part III of the UK MDR 2002 in vitro diagnostic medical devices (IVDs): Part IV of the UK MDR 2002 You need to demonstrate that your medical device meets the requirements in the UK MDR 2002 by carrying out a conformity assessment.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-05-13)]\nAdded latest conformity assessment routes flow chart",
+    "summary": "[핵심 내용] 의료기기의 적합성 평가 절차와 UKCA·CE 마크 부착 방법 안내입니다. UKCA 마크는 GB 시장용이며 북아일랜드에서는 인정되지 않고, 북아일랜드에는 CE 또는 CE UKNI 마크가 적용됩니다.\n[확인 필요] GB와 북아일랜드의 적용 규칙이 다르므로 시장별로 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -4692,7 +4822,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 19
+    "no": 19,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-05-13"
   },
   {
     "search_month": "2026-05",
@@ -4732,7 +4871,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-bbbba75d4584a2fb432a3437",
     "title": "MHRA invites views on proposed changes to medical device regulation",
-    "summary": "[문서 제목] MHRA invites views on proposed changes to medical device regulation\n[핵심 내용] News story MHRA invites views on proposed changes to medical device regulation New pre-market regulatory requirements for medical devices and in vitro diagnostic devices entering the GB market have been published.\n[원문 핵심 발췌]\n  - News story MHRA invites views on proposed changes to medical device regulation New pre-market regulatory requirements for medical devices and in vitro diagnostic devices entering the GB market have been published.\n  - From: Medicines and Healthcare products Regulatory Agency Published: 11 May 2026 New pre-market regulatory requirements for medical devices and in vitro diagnostic devices entering the GB market have been published by the Medicines and Healthcare products Regulatory Agency (MHRA)\n  - The notification provides an opportunity for WTO members to comment on the draft pre-market regulatory requirements, titled the draft Medical Devices (Amendment)\n  - Regulations 2026 bring forward patient-centred and proportionate regulatory requirements to prioritise patient safety and access to innovative medical technologies.\n  - align the essential requirements for medical devices in Great Britain with best international practice.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-05-11)]\nFirst published.",
+    "summary": "[핵심 내용] MHRA가 GB 시장에 들어오는 의료기기·IVD의 새로운 사전 시판 규제 요건을 WTO 통보 포털에 공개하고 의견을 구합니다. 'Medical Devices (Amendment) Regulations 2026' 초안(2026년 5월 8일 통보)에 대해 WTO 회원국·업계·승인기관·의료제공자·환자가 의견을 낼 수 있으며, 설문 결과는 영향 평가와 시행에 반영됩니다.\n[확인 필요] 초안의 세부 요건은 WTO 통보 문서와 원문에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -4756,7 +4895,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 92
+    "no": 92,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-05-11"
   },
   {
     "search_month": "2026-05",
@@ -4768,7 +4916,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-5b4916fcee8c729607024e8e",
     "title": "Pre market medical devices regulation – stakeholder impact survey",
-    "summary": "[문서 제목] Pre market medical devices regulation – stakeholder impact survey\n[핵심 내용] is running a business and stakeholder impact survey on proposed changes to pre-market regulatory requirements for medical devices and in vitro diagnostic devices in Great Britain.\n[원문 핵심 발췌]\n  - is running a business and stakeholder impact survey on proposed changes to pre-market regulatory requirements for medical devices and in vitro diagnostic devices in Great Britain.\n  - Regulations 2026 bring forward patient-centred and proportionate regulatory requirements to prioritise patient safety and access to innovative medical technologies.\n  - Closed call for evidence Pre market medical devices regulation – stakeholder impact survey From: Medicines and Healthcare products Regulatory Agency Published: 11 May 2026 Get emails about this page Summary MHRA seeks stakeholder evidence on proposed GB pre-market medical device/IVD regulation changes to inform impact assessment; deadline 11:59pm Fri 19 Jun 2026.\n  - This call for evidence ran from 9am on 11 May 2026 to 11:59pm on 19 June 2026 Call for evidence description About this survey The Medicines and Healthcare products Regulatory Agency (MHRA)\n  - The proposals are set out in the draft Medical Devices (Amendment)\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-05-11)]\nFirst published.",
+    "summary": "[핵심 내용] GB 사전 시판 규제 요건 변경안에 대한 이해관계자 영향 평가 설문입니다. WTO 통보 포털에 공개된 'Medical Devices (Amendment) Regulations 2026' 초안에 대한 증거를 수집하며, 2026년 5월 11일부터 6월 19일 23:59까지 진행되었습니다.\n[확인 필요] 설문 항목과 제출 결과의 반영 방식은 원문에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -4792,7 +4940,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 91
+    "no": 91,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-05-11"
   },
   {
     "search_month": "2026-05",
@@ -5508,7 +5665,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-0c9333ec0780e9eeadea1c4e",
     "title": "Alerts, recalls and safety information: medicines and medical devices",
-    "summary": "[문서 제목] Alerts, recalls and safety information: medicines and medical devices\n[핵심 내용] The product should only be administered by subcutaneous injection.\n[원문 핵심 발췌]\n  - The product should only be administered by subcutaneous injection.\n  - Alert type: Field safety notice Issued: 3 September 2026 Filters should be used during the administration of Parenteral Nutrition for patients in all care settings DSI/2026/011 Administration of parenteral nutrition without a filter has been associated with a number of adverse incidents including an embolism which resulted in a fatal outcome.\n  - Users should quarantine all remaini… Alert type: Device safety information Medical specialism: General surgery and 3 others Issued: 24 August 2026 Field Safety Notices: 17 to 21 August 2026 List of Field Safety Notices from 17 to 21 August 2026.\n  - Alerts, recalls and safety information: medicines and medical devices From: Medicines and Healthcare products Regulatory Agency Drug Safety Update Search Alerts, recalls and safety information: medicines and medical devices Search Filter results Skip to results Filter 1,475 messages Message type Message type Field safety notice National patient safety alert Device safety information Medicines recall/notification MHRA\n  - Alert type: Field safety notice Issued: 2 December 2026 MHRA Safety Roundup: November 2026 Summary of the latest safety advice for medicines and medical device users Alert type: MHRA Safety Roundup Medical specialism: Anaesthetics and intensive care and 39 others Issued: 26 November 2026 Class 4 Medicines Defect Notification: Takeda UK Limited, PROSTAP PD DCS 1.88 mg powder and solvent for prolonged-release suspensio\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-04-09)]\nOfficial update timestamp; change description unavailable.",
+    "summary": "[핵심 내용] 의약품·의료기기 관련 안전성 정보·회수·경고를 검색하는 목록 페이지입니다(현재 1,475건). 현장 안전 공지(FSN), 국가 환자 안전 경보, 기기 안전 정보, 의약품 회수·통보 등 유형과 진료과별 필터를 제공하는 색인입니다.\n[확인 필요] 개별 경보의 대상 기기와 조치는 각 항목에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -5532,7 +5689,16 @@
     "taewoong_relevant": false,
     "view_tab": "general",
     "doc_category": "대장/참고",
-    "no": 18
+    "no": 18,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-04-09"
   },
   {
     "search_month": "2026-04",
@@ -5594,7 +5760,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-1f0e8395320734980ec369eb",
     "title": "UK and US deepen regulatory cooperation on medical devices, building on wider pharmaceutical partnership",
-    "summary": "[문서 제목] UK and US deepen regulatory cooperation on medical devices, building on wider pharmaceutical partnership\n[핵심 내용] Any future arrangements will continue to meet the UK’s stringent statutory requirements for safety, quality, and effectiveness.\n[원문 핵심 발췌]\n  - Any future arrangements will continue to meet the UK’s stringent statutory requirements for safety, quality, and effectiveness.\n  - Closer cooperation will be especially valuable for UK innovators and SMEs, helping them navigate regulatory requirements more effectively and bring breakthrough products to market faster.\n  - Press release UK and US deepen regulatory cooperation on medical devices, building on wider pharmaceutical partnership The Medicines and Healthcare products Regulatory Agency and the US Food and Drug Administration are strengthening cooperation on medical device regulation, to support faster access to safe, innovative technologies for patients in both countries.\n  - From: Medicines and Healthcare products Regulatory Agency Published: 2 April 2026 Last updated: 2 April 2026 — See all updates The UK MHRA and the US FDA are strengthening cooperation on medical device regulation, to support faster access to safe, innovative technologies for patients in both countries.\n  - The announcement builds on today’s wider US-UK pharmaceutical partnership, which removes tariffs on UK medicines exports and encourages companies to launch new treatments in the UK.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-04-02)]\nFirst published.",
+    "summary": "[핵심 내용] MHRA와 미국 FDA가 의료기기 규제 협력을 강화합니다. 양국 환자의 안전하고 혁신적인 기술 접근을 앞당기기 위한 것으로, 같은 날 발표된 미국-영국 제약 파트너십(영국 의약품 수출 관세 철폐 등)을 바탕으로 합니다.\n[확인 필요] 협력의 구체적 범위와 후속 조치는 원문에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -5618,7 +5784,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 64
+    "no": 64,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-04-02"
   },
   {
     "search_month": "2026-04",
@@ -5630,7 +5805,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-f80e8892d80474ed0865e3c4",
     "title": "Certificate of Free Sale for exporting medical devices",
-    "summary": "[문서 제목] Certificate of Free Sale for exporting medical devices\n[핵심 내용] taking a small amount of goods personally to sell abroad taking goods temporarily out of the UK Learn about exporting, including making export plans, on Business.gov.uk Step 2 : Check the rules for exporting your goods C…\n[원문 핵심 발췌]\n  - taking a small amount of goods personally to sell abroad taking goods temporarily out of the UK Learn about exporting, including making export plans, on Business.gov.uk Step 2 : Check the rules for exporting your goods Check duties, rules and restrictions for your goods in the destination country and Apply for any licences you need to export your goods There are special rules and you may need to get licences or certi\n  - If you need a CFS for other products you should contact the Department for Business and Trade (DBT)\n  - Certificates of Free Sale A CFS should not be taken as a government endorsement of any product that is referred to on the certificate.\n  - In issuing a CFS , the MHRA does not assess or verify that the product complies with relevant export requirements and restrictions.\n  - It is the applicant’s responsibility to ensure compliance with these requirements and restrictions.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-04-01)]\nUpdated Certificates of Free Sale Reference Guide.",
+    "summary": "[핵심 내용] 의료기기를 영국 밖으로 수출할 때 필요한 자유판매증명서(CFS) 신청 안내입니다. CFS는 DORS(Device Online Registration System)에 등록된 의료기기·IVD에 대해서만 발급되며, 영국 소재 제조업체·영국 책임자·북아일랜드 승인 대리인만 신청할 수 있습니다. 성능평가용 IVD는 CFS에 포함할 수 없습니다.\n[확인 필요] 수입국 요구 여부와 제출 서류는 원문에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -5659,7 +5834,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 17
+    "no": 17,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-04-01"
   },
   {
     "search_month": "2026-04",
@@ -5919,7 +6103,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ea6bb355f82ffb46e4eb5009",
     "title": "Medical devices that need a clinical investigation",
-    "summary": "[문서 제목] Medical devices that need a clinical investigation\n[핵심 내용] You should read this guidance alongside our guidance on: how to tell if your device is a medical device how to notify the MHRA about a clinical investigation for a medical device Updates to this page Last updated: 23 Jul…\n[원문 핵심 발췌]\n  - You should read this guidance alongside our guidance on: how to tell if your device is a medical device how to notify the MHRA about a clinical investigation for a medical device Updates to this page Last updated: 23 July 2026 Show all updates 23 July 2026 Broken links fixed and minor clarifications added.\n  - It applies to general medical devices and active implantable medical devices only.\n  - Guidance Medical devices that need a clinical investigation How to determine if you will need to undertake a clinical investigation of a medical device, or if it is exempt under the regulations.\n  - From: Medicines and Healthcare products Regulatory Agency Published: 30 March 2026 Last updated: 23 July 2026 — See all updates Get emails about this page Applies to England, Scotland and Wales Documents Determining if a clinical investigation notification to MHRA is required HTML Clinical investigations flow chart PNG , 200 KB This file may not be suitable for users of assistive technology.\n  - Request an accessible format If you use assistive technology (such as a screen reader)\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-03-30)]\nFirst published.",
+    "summary": "[핵심 내용] 의료기기 임상 조사가 필요한지, 규정상 면제되는지 판단하는 안내입니다. UK MDR 2002(SI 2002 No 618, 개정)에 따른 판단 흐름도와 안내문을 제공하며, 일반 의료기기와 능동 이식형 기기를 대상으로 합니다.\n[확인 필요] 제품별 판단은 흐름도와 안내문을 따라 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -5943,7 +6127,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 54
+    "no": 54,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-03-30"
   },
   {
     "search_month": "2026-03",
@@ -6236,7 +6429,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-07b7de953b5528a936c5473b",
     "title": "Implementation of medical devices future regime",
-    "summary": "[문서 제목] Implementation of medical devices future regime\n[핵심 내용] The new regulations introduce clearer and more robust requirements for post-market surveillance (PMS)\n[원문 핵심 발췌]\n  - The new regulations introduce clearer and more robust requirements for post-market surveillance (PMS)\n  - 15 January 2025 Updated to reflect the laying of The Medical Devices (Post-market Surveillance requirements)\n  - The new regulations will introduce clearer and more robust requirements for PMS that improve patient safety.\n  - Standard Implementation of medical devices future regime Information on the new regulations for the post-market surveillance of medical devices which come into effect on 16 June 2025.\n  - From: Medicines and Healthcare products Regulatory Agency Published: 25 October 2022 Last updated: 12 March 2026 — See all updates Get emails about this page Documents Implementation of the future regulations HTML Roadmap towards the future regulatory framework for medical devices PDF , 229 KB , 4 pages This file may not be suitable for users of assistive technology.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-03-12)]\nUpdated to fix broken link (https://www.gov.uk/government/consultations/consultation-on-the-future-regulation-of-medical-devices-in-the-united-kingdom)",
+    "summary": "[핵심 내용] 2025년 6월 16일 시행된 의료기기 시판 후 감시(PMS) 관련 새 규정과 향후 규제 체계 로드맵을 안내합니다. 로드맵 문서, 정책 의도 문서, WTO 의견에 대한 상세 답변(Annex A) 등을 함께 제공합니다.\n[확인 필요] 제품군별 PMS 의무와 시행 시점은 연결된 문서에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -6269,7 +6462,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 16
+    "no": 16,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-03-12"
   },
   {
     "search_month": "2026-03",
@@ -6281,7 +6483,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-45e55c8d605f5d700e3f2aa4",
     "title": "Clinical trials that include an in vitro diagnostic device",
-    "summary": "[문서 제목] Clinical trials that include an in vitro diagnostic device\n[핵심 내용] The guidance also defines IVD devices and companion diagnostics, and explains the additional information that must be submitted to MHRA when applying for approval of these clinical trials.\n[원문 핵심 발췌]\n  - The guidance also defines IVD devices and companion diagnostics, and explains the additional information that must be submitted to MHRA when applying for approval of these clinical trials.\n  - 12 January 2026 Clarified documentation requirements where the device is not UKCA or CE marked, and the health institution exemption does not apply.\n  - Guidance Clinical trials that include an in vitro diagnostic device Guidance on submitting an application for approval of a clinical trial that includes an in vitro diagnostic device.\n  - From: Medicines and Healthcare products Regulatory Agency Published: 1 October 2025 Last updated: 9 March 2026 — See all updates Get emails about this page Documents Clinical trials that include an in vitro diagnostic device HTML Figure 1.\n  - Application process for clinical trials including an in vitro diagnostic device PDF , 311 KB , 1 page Details This guidance covers the use of in vitro diagnostic ( IVD )\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-03-09)]\nUpdated wording to align with current guidance on clinical trials that include an IVD.",
+    "summary": "[핵심 내용] 체외진단기기(IVD, 동반진단 포함)가 포함된 의약품 임상시험(CTIMP)의 승인 신청 안내입니다. 임상시험 장소가 GB인 경우와, 다른 곳에서 검사한 결과를 GB에서 환자 관리에 사용하는 경우를 다룹니다.\n[확인 필요] 신청 시 추가로 제출해야 하는 정보는 원문과 그림 1의 절차를 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -6314,7 +6516,16 @@
     "taewoong_relevant": false,
     "view_tab": "general",
     "doc_category": "수평규격/QMS",
-    "no": 15
+    "no": 15,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-03-09"
   },
   {
     "search_month": "2026-03",
@@ -6423,7 +6634,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-bed781541495c0faca6b249a",
     "title": "Regulation of medical devices in Northern Ireland",
-    "summary": "[문서 제목] Regulation of medical devices in Northern Ireland\n[핵심 내용] You should make sure you are aware of the legislation that applies to your devices: medical devices: Medical Devices Regulation (2017/745 )\n[원문 핵심 발췌]\n  - You should make sure you are aware of the legislation that applies to your devices: medical devices: Medical Devices Regulation (2017/745 )\n  - Importers and distributors in Northern Ireland If you are an importer in Northern Ireland, you will need to make sure: the device has been CE marked that the EU declaration of conformity of the device has been drawn up a manufacturer is identified and, where the manufacturer is not in Northern Ireland or the EU, an authorised representative has been designated by the manufacturer the device is labelled in accordance \n  - The sponsor or its legal representative must have a written agreement with the contact person to provide for: the contact person to immediately inform the sponsor or legal representative of all communications received in its capacity as the contact person the sponsor or legal representative to share with the contact person all communications and documentation necessary to enable the contact person to fulfil its oblig\n  - Guidance Regulation of medical devices in Northern Ireland Information about how the MHRA regulates medical devices in Northern Ireland and what legislation applies to manufacturers and suppliers.\n  - This guidance provides general information about regulatory requirements for placing medical devices and IVD devices on the Northern Ireland market only.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-02-20)]\nClarification concerning registration with MHRA of custom-made devices being placed on the NI market. See the European database on medical devices (EUDAMED) section.",
+    "summary": "[핵심 내용] 북아일랜드 시장의 의료기기·체외진단기기 규제 안내입니다. MHRA가 북아일랜드의 관할기관이며, 윈저 프레임워크에 따라 EU MDR·IVDR이 적용됩니다.\n[확인 필요] 영국 본토(GB)와 적용 규칙이 다르므로 시장별 요건을 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -6456,7 +6667,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 14
+    "no": 14,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-02-20"
   },
   {
     "search_month": "2026-02",
@@ -6547,7 +6767,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-685af3320301b16864a8716d",
     "title": "MHRA launches a consultation on indefinite recognition of CE-marked medical devices  ",
-    "summary": "[문서 제목] MHRA launches a consultation on indefinite recognition of CE-marked medical devices  \n[핵심 내용] News story MHRA launches a consultation on indefinite recognition of CE-marked medical devices MHRA launches a consultation on indefinite recognition of CE-marked medical devices From: Medicines and Healthcare products R…\n[원문 핵심 발췌]\n  - News story MHRA launches a consultation on indefinite recognition of CE-marked medical devices MHRA launches a consultation on indefinite recognition of CE-marked medical devices From: Medicines and Healthcare products Regulatory Agency Published: 16 February 2026 The Medicines and Healthcare products Regulatory Agency (MHRA)\n  - has today launched a consultation on proposals for indefinite recognition of CE-marked medical devices in Great Britain (GB)\n  - , aimed at protecting patient access and ensuring the continued supply of safe and effective medical technologies.\n  - Around 90% of medical devices currently used in Great Britain are CE marked, and the proposals for indefinite recognition would ensure consistent long-term supply to support the health system.\n  - The consultation seeks feedback on the proposals to extend arrangements put in place in 2023 to recognise CE marked devices, and forms part of the MHRA’s wider programme of regulatory reform of medical devices, designed to be risk-proportionate, pro-innovation and patient-focused.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-02-16)]\nFirst published.",
+    "summary": "[핵심 내용] MHRA가 GB에서 CE 마크 의료기기의 무기한 인정 제안에 대한 의견수렴을 시작했습니다. GB에서 사용되는 의료기기의 약 90%가 CE 마크 제품이며, 장기 공급 안정성을 확보하려는 목적입니다. 2023년 도입된 CE 인정 조치 연장 등 세 가지 제안에 대한 의견을 구합니다.\n[확인 필요] 제안별 세부 내용과 일정은 의견수렴 문서에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -6571,7 +6791,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 40
+    "no": 40,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-02-16"
   },
   {
     "search_month": "2026-02",
@@ -6583,7 +6812,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-d1492682b465078d9bcff617",
     "title": "Timelines for acceptance of CE marked medical devices in Great Britain (GB)",
-    "summary": "[문서 제목] Timelines for acceptance of CE marked medical devices in Great Britain (GB)\n[핵심 내용] Guidance Timelines for acceptance of CE marked medical devices in Great Britain (GB)\n[원문 핵심 발췌]\n  - Guidance Timelines for acceptance of CE marked medical devices in Great Britain (GB)\n  - Transitional arrangements and timelines for acceptance of CE marked medical device in Great Britain.\n  - From: Medicines and Healthcare products Regulatory Agency Published: 16 February 2026 Get emails about this page Documents Timelines for acceptance of CE marked medical devices in Great Britain (GB)\n  - HTML Details A consultation on proposals for indefinite recognition of CE marked medical devices in Great Britain (GB)\n  - Whilst responses are sought and considered, the above transition arrangements remain in place.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-02-16)]\nFirst published.",
+    "summary": "[핵심 내용] GB에서 CE 마크 의료기기를 수용하는 경과 조치와 일정표입니다. CE 마크 무기한 인정 제안에 대한 의견수렴이 2026년 2월 16일부터 4월 10일까지 진행되며, 응답 검토 동안 기존 경과 조치가 유지됩니다.\n[확인 필요] 제품별 경과 기한은 연결된 일정표 문서에서 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -6607,7 +6836,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 39
+    "no": 39,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-02-16"
   },
   {
     "search_month": "2026-02",
@@ -6857,7 +7095,7 @@
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-e72f7ba96219387b46c671f0",
     "title": "Health Institution Exemption for general medical devices",
-    "summary": "[문서 제목] Health Institution Exemption for general medical devices\n[핵심 내용] and provides leading practice guidelines and scenario-based examples to illustrate how health institutions should apply the HIE.\n[원문 핵심 발췌]\n  - and provides leading practice guidelines and scenario-based examples to illustrate how health institutions should apply the HIE.\n  - Guidance Health Institution Exemption for general medical devices Guidance for health institutions that manufacture general medical devices under the Health Institution Exemption (HIE).\n  - From: Medicines and Healthcare products Regulatory Agency Published: 17 December 2025 Last updated: 20 January 2026 — See all updates Get emails about this page Documents Introduction HTML General information on the Health Institution Exemption HTML Leading practice guidelines HTML Illustrative examples HTML Details This guidance replaces the previous guidance on in-house manufacture of medical devices in Great Brita\n  - It clarifies the current position on the scope of the Health Institution Exemption (HIE)\n  - Updates to this page Last updated: 20 January 2026 Show all updates 20 January 2026 Removed the sentence: \" the MHRA will not consider this as an enforcement priority currently, provided the leading practice guidelines are followed\" from General Information on Health Institution's premises.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.\n\n[최근 공식 변경 (2026-01-20)]\nRemoved the sentence: \" the MHRA will not consider this as an enforcement priority currently, provided the leading practice guidelines are followed\" from General Information on Health Institution's premises.",
+    "summary": "[핵심 내용] 의료기관이 Health Institution Exemption(HIE)에 따라 일반 의료기기를 제조할 때 적용되는 지침입니다. 영국에서의 자체 제조(in-house manufacture)에 관한 기존 지침을 대체하며, HIE의 적용 범위와 모범 관행, 사례별 적용 방법을 제시합니다.\n[변경] 2026년 1월 20일 '현재로서는 집행 우선순위로 보지 않는다'는 문장이 삭제되었습니다.\n[확인 필요] HIE 적용 가능 여부는 기관·제품별로 원문 기준을 확인해야 합니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -6886,7 +7124,16 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 12
+    "no": 12,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-01-20"
   },
   {
     "search_month": "2025-09",
@@ -6940,7 +7187,7 @@
     "publisher": "TGA (Australia)",
     "doc_no": "ARGMD",
     "title": "Australian Regulatory Guidelines for Medical Devices (ARGMD)",
-    "summary": "[문서 제목] Australian Regulatory Guidelines for Medical Devices (ARGMD)\n[핵심 내용] Essential Principles The Essential Principles are legislative requirements.\n[원문 핵심 발췌]\n  - Essential Principles The Essential Principles are legislative requirements.\n  - need: appropriate documentation demonstrating compliance of the device with the Essential Principles class 1 IVD and class I medical device manufacturers must make a declaration of conformity higher class medical device manufacturers need an appropriately certified quality management system higher class medical device manufacturers need either a TGA-issued Conformity Assessment certificate or Conformity Assessment do\n  - Supplying or manufacturing medical devices containing poisons Clinical evidence guidelines: medical devices Understanding regulation of software-based medical devices Complying with regulatory requirements for system or procedure packs Custom-made medical devices Defining joint replacement medical devices and ancillary medical devices HIV testing in Australia Classification of IVD medical devices Delays in medical de\n  - Search products cancelled from the ARTG at the sponsor's request Varying entries in the ARTG Changing the sponsor/transferring therapeutic goods Post market As long as a medical device is in the ARTG, it has to keep meeting all requirements.\n  - All manufacturers and sponsors of medical devices have to follow mandatory requirements.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.",
+    "summary": "[핵심 내용] 호주 의료기기 규제 가이드라인(ARGMD)의 안내문 색인입니다. 의료기기를 호주에 수입·수출·공급하는 데 필요한 ARTG 등재 절차, 제조업체 증거, 분류, 수수료, GMDN, 필수원칙(Essential Principles), 적합성 평가, 시판 후 관리 자료를 모아 둡니다.\n[확인 필요] 개별 안내문의 최신 개정일과 세부 요건은 각 문서에서 확인해야 합니다.",
     "summary_status": "source_extracted",
     "scope": "종합",
     "manufacturer_obligation": "★",
@@ -6962,7 +7209,15 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 10
+    "no": 10,
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2025-04-07"
   },
   {
     "search_month": "2022-09",
@@ -7017,7 +7272,7 @@
     "publisher": "PMDA (Japan)",
     "doc_no": "MHLW MO169 Ch.2 ISO 13485 대비표(2021)",
     "title": "Comparison table between ISO13485:2016 and MHLW MO169 Chapter 2, as revised in 2021",
-    "summary": "[문서 제목] Comparison table between ISO13485:2016 and MHLW MO169 Chapter 2, as revised in 2021\n[핵심 내용] Note for understanding the requirements of MHLW MO 169 Chapter 2, as amended in 2021\n[원문 핵심 발췌]\n  - Note for understanding the requirements of MHLW MO 169 Chapter 2, as amended in 2021\n  - Section 1 General Rules 1 Scope 4 1, paragraph 4 and 5 Scope of the requirements of this chapter is explained in this Article.\n  - Article 4.1 specifies that Class 1 medical devices are exempted from the requirements of design and development, Article 30 to Article 36- 2.\n  - Article 4.2 and 4.3 specifies the rule of exclusion and non-application of the requirements.\n  - Correspondence between ISO13485:2016 and MHLW MO 169 Chapter 2, as revised in 2021 42 7.5.3 43 7.5.4 44 7.5.5 45 7.5.6 46 7.5.7 47 7.5.8 48 7.5.9.1 49 7.5.9.2 The requirements of Article 49.2 and Article 49.3, which are identical to the requirements of ISO13485:2016 7.5.9.2 paragraph 2 and 3, are not applied, when the organization is the person operating the registered manufacturing site.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.",
+    "summary": "[핵심 내용] 2021년 개정 MHLW 고시 제169호 제2장과 ISO 13485:2016의 대응표 및 해설입니다. 총칙의 적용 범위와 품질경영시스템 요구사항이 ISO 13485 조항과 어떻게 대응되는지 정리합니다.\n[주요 내용]\n  - 제4조 1항: Class 1 의료기기는 설계·개발(제30조~제36-2조) 요건이 면제됩니다.\n  - 제4조 2·3항: 요건의 적용 제외·비적용 규칙은 ISO 13485:2016 1장 4·5항과 동일합니다.\n[확인 필요] 조항별 대응의 세부 내용은 원문 대응표에서 확인해야 합니다.",
     "summary_status": "source_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
@@ -7038,7 +7293,14 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 7
+    "no": 7,
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ]
   },
   {
     "search_month": "상시",
@@ -7047,7 +7309,7 @@
     "publisher": "PMDA (Japan)",
     "doc_no": "MHLW MO169 Ch.3 영문번역(2021)",
     "title": "Tentative translation of MHLW MO169 Chapter 3, as revised in 2021",
-    "summary": "[문서 제목] Tentative translation of MHLW MO169 Chapter 3, as revised in 2021\n[핵심 내용] Meanwhile, the requirements must be paraphrased as appropriate, when they are applied to RMS.\n[원문 핵심 발췌]\n  - Meanwhile, the requirements must be paraphrased as appropriate, when they are applied to RMS.\n  - The requirements of MHLW MO 169 are applied to both the Marketing Authorization\n  - In this document the requirements are stipulated as the requirements for the Marketing\n  - Domestic Quality Assurance Manager who satisfies the following requirements as a responsible person for the duties of controlling quality of the domestic products performed pursuant to the provision of this Ministerial Ordinance (hereinafter referred to as the \"quality control duties\").\n  - Tentative translation of MHLW MO 169 Chapter 3, as revised in 2021\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.",
+    "summary": "[핵심 내용] 후생노동성 고시 제169호 제3장(2021년 개정)의 참고 번역입니다. 제66조에서 제조판매업자 등이 품질경영시스템을 수립·문서화·실행하고 그 유효성을 유지해야 한다고 규정하며, 관련 절차와 기록을 품질경영시스템 문서에 기술하도록 합니다.\n[제조업체 의무] 제조판매업자 등은 제2장과 제3장~제5-2장의 요구사항에 따라 품질경영시스템을 운영하고, 품질관리 기록의 보존 기간을 지켜야 합니다.\n[확인 필요] 기록 보존 기간 등 세부 값은 원문에서 확인해야 합니다.",
     "summary_status": "source_extracted",
     "scope": "종합",
     "manufacturer_obligation": "★",
@@ -7068,7 +7330,14 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 6
+    "no": 6,
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ]
   },
   {
     "search_month": "상시",
@@ -7077,7 +7346,7 @@
     "publisher": "PMDA (Japan)",
     "doc_no": "MHLW MO169 Ch.4 영문번역(2021)",
     "title": "Tentative translation of MHLW MO169 Chapter 4, as revised in 2021",
-    "summary": "[문서 제목] Tentative translation of MHLW MO169 Chapter 4, as revised in 2021\n[핵심 내용] Meanwhile, when they are applied to the Registered Manufacturing Site, the requirements must be paraphrased, as appropriate.\n[원문 핵심 발췌]\n  - Meanwhile, when they are applied to the Registered Manufacturing Site, the requirements must be paraphrased, as appropriate.\n  - The requirements of MHLW MO 169 are applied to both the Marketing Authorization\n  - In this document the requirements are stipulated as the requirements for the Marketing Authorization\n  - as specified biological products, designated by the Minister of Health, Labour and Welfare pursuant to the provisions of Paragraph 2, Article 43 of the Act shall satisfy the following requirements as an infrastructure for operation at manufacturing sites that manufacture the said products (excluding manufacturing sites that only perform packaging, labeling, storage, or design; the same shall apply in this chapter).\n  - Work rooms or controlled work areas should have structures and facilities that can maintain and control appropriate temperature, humidity, and cleanliness according to the manufacturing process.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.",
+    "summary": "[핵심 내용] 후생노동성 고시 제169호 제4장(2021년 개정)의 참고 번역입니다. 생물학적 유래 의료기기 등의 제조 관리·품질 관리 기준을 정하며, 제73조에서 특정 생물학적 의료기기 제조판매업자의 제조소 운영 설비 요건을 규정합니다.\n[확인 필요] 영문 번역과 일본어 원문이 다를 경우 일본어 원문이 우선합니다.",
     "summary_status": "source_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
@@ -7098,7 +7367,14 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 5
+    "no": 5,
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ]
   },
   {
     "search_month": "상시",
@@ -7107,7 +7383,7 @@
     "publisher": "PMDA (Japan)",
     "doc_no": "MHLW MO169 Ch.5 영문번역(2021)",
     "title": "Tentative translation of MHLW MO169 Chapter 5, as revised in 2021",
-    "summary": "[문서 제목] Tentative translation of MHLW MO169 Chapter 5, as revised in 2021\n[핵심 내용] Meanwhile, when they are applied to the Registered Manufacturing Site, the requirements must be paraphrased, as appropriate.\n[원문 핵심 발췌]\n  - Meanwhile, when they are applied to the Registered Manufacturing Site, the requirements must be paraphrased, as appropriate.\n  - There should be a contamination inspection room conforming to the following requirements (room for inspection and removal of contamination by radioactive substances on the surface of human body or objects worn on human body such as work clothes, shoes, and protective equipment; the same shall apply hereinafter).\n  - There should be containers for radioactive substances conforming to the following requirements.\n  - The requirements of MHLW MO 169 are applied to both the Marketing Authorization\n  - In this document the requirements are stipulated as the requirements for the Marketing Authorization\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.",
+    "summary": "[핵심 내용] 후생노동성 고시 제169호 제5장(2021년 개정)의 참고 번역입니다. 방사성 체외진단용 의약품의 제조 관리 및 품질 관리 기준을 정하며, 제80조에서 등록 제조소 운영을 위한 설비·인력 등 요건을 규정합니다.\n[확인 필요] 영문 번역과 일본어 원문이 다를 경우 일본어 원문이 우선합니다.",
     "summary_status": "source_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
@@ -7128,7 +7404,14 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 4
+    "no": 4,
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ]
   },
   {
     "search_month": "상시",
@@ -7137,7 +7420,7 @@
     "publisher": "PMDA (Japan)",
     "doc_no": "MHLW MO169 Ch.5-2 영문번역(2021)",
     "title": "Tentative translation of MHLW MO169 Chapter 5-2, as revised in 2021",
-    "summary": "[문서 제목] Tentative translation of MHLW MO169 Chapter 5-2, as revised in 2021\n[핵심 내용] Meanwhile, when they are applied to the Registered Manufacturing Site, the requirements must be paraphrased, as appropriate.\n[원문 핵심 발췌]\n  - Meanwhile, when they are applied to the Registered Manufacturing Site, the requirements must be paraphrased, as appropriate.\n  - The requirements of MHLW MO 169 are applied to both the Marketing Authorization\n  - In this document the requirements are stipulated as the requirements for the Marketing Authorization\n  - shall meet the following requirements as an infrastructure for operation at a registered manufacturing site (excluding registered manufacturing sites that only design in the manufacturing process or store finished products in Japan; the same shall apply hereinafter in this chapter)\n  - shall have a drainage facility conforming to the following requirements.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.",
+    "summary": "[핵심 내용] 후생노동성 고시 제169호 제5-2장(2021년 개정)의 참고 번역입니다. 재제조 일회용 의료기기와 재제조 부품의 정의를 규정합니다(제2조 27·28).\n[확인 필요] 영문 번역과 일본어 원문이 다를 경우 일본어 원문이 우선합니다.",
     "summary_status": "source_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
@@ -7158,7 +7441,14 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 3
+    "no": 3,
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ]
   },
   {
     "search_month": "상시",
@@ -7167,7 +7457,7 @@
     "publisher": "PMDA (Japan)",
     "doc_no": "MHLW MO1 영문번역",
     "title": "Tentative translation of MHLW MO1 (Regulations for Enforcement of the Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices)",
-    "summary": "[문서 제목] Tentative translation of MHLW MO1 (Regulations for Enforcement of the Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices)\n[핵심 내용] that may be pathogenic is caused by cargoes, the spread of the contamination should be promptly prevented, and decontamination should be performed.\n[원문 핵심 발췌]\n  - that may be pathogenic is caused by cargoes, the spread of the contamination should be promptly prevented, and decontamination should be performed.\n  - Tentative translation of MHLW MO 1 for Remanufactured Single-Use Devices\n  - Regulations for Enforcement of the Act on Securing Quality, Efficacy and Safety of\n  - Products Including Pharmaceuticals and Medical Devices (MHW Ordinance No.\n  - (Matters to be observed by marketing authorization holders of medical devices or in vitro diagnostics)\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.",
+    "summary": "[핵심 내용] 재제조 일회용 의료기기의 제조판매업자 등이 지켜야 할 사항(약기법 시행규칙 제114-54조)입니다. 생물학적 제제(의료기기에 한함) 또는 재제조 일회용 의료기기의 경우, 세균학 지식을 갖춘 자를 의료기기 총괄관리자 등의 보좌로 두어야 합니다.\n[제조업체 의무] 제조판매업자는 총괄관리자·국내품질운영책임자·안전관리책임자 중 해당 요건을 충족하는지 확인하고, 필요한 보좌 인력을 지정해야 합니다.\n[확인 필요] 각 호의 요건과 적용 대상은 원문(영문 참고번역)에서 확인해야 합니다.",
     "summary_status": "source_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
@@ -7187,7 +7477,14 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 2
+    "no": 2,
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ]
   },
   {
     "search_month": "상시",
@@ -7196,7 +7493,7 @@
     "publisher": "PMDA (Japan)",
     "doc_no": "PMDA 재제조 일회용 의료기기 기준",
     "title": "Standards for Re-manufactured Single-use Medical Devices",
-    "summary": "[문서 제목] Standards for Re-manufactured Single-use Medical Devices\n[핵심 내용] to (11), the requirements for securing the quality, performance, and safety of recycled parts and replacement parts described in an approval certificate shall be met.\n[원문 핵심 발췌]\n  - to (11), the requirements for securing the quality, performance, and safety of recycled parts and replacement parts described in an approval certificate shall be met.\n  - B Replacement parts shall satisfy the following requirements.\n  - C Re-manufactured single-use medical devices shall satisfy the following requirements.\n  -  Standards for Re-manufactured Single-use Medical Devices (July 31, 2017)\n  - Based on the provisions of Paragraph 2, Article 42 of the Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices (Act No.\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.",
+    "summary": "[핵심 내용] 재제조 일회용 의료기기 기준(후생노동성 고시 제261호, 2017년 7월 31일 시행)입니다. 재제조 부품·교체 부품·일련번호 등의 정의와 재제조 일회용 의료기기 기준을 정합니다.\n[주요 내용]\n  - 재제조 부품(recycled part): 의료기관에서 사용된 일회용 의료기기의 전체 또는 일부로, 재제조에 제공되는 부품입니다.\n  - 교체 부품(replacement part): 재제조 일회용 의료기기를 구성하는 새로 제조된 부품입니다.\n  - 일련번호 등: 개별 재제조 기기를 식별하기 위한 고유 번호·기호입니다.\n[확인 필요] 제2부 이후의 세부 기준은 원문(PMDA 영문 참고번역)에서 확인해야 합니다.",
     "summary_status": "source_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
@@ -7216,6 +7513,13 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 1
+    "no": 1,
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ]
   }
 ]
