@@ -289,6 +289,9 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   text-align:center; font-size:12px; line-height:1.6; letter-spacing:.01em;
   color:#8A96A6;
 }
+.rw-site-footer .rw-site-footer-feedback { display:inline-block; margin-top:3px; font-size:11px; }
+.rw-site-footer .rw-site-footer-feedback a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+.rw-site-footer .rw-site-footer-feedback a:hover { color:#6E7A8A; }
 .stApp [data-testid="stExpander"] details { border:1px solid var(--slate-300); border-radius:10px; background:#fff; }
 </style>
 
@@ -717,7 +720,10 @@ st.markdown(
 # 페이지 최하단 제작자·소유권 표기
 render_html(
     '<div class="rw-site-footer">'
-    'Developed & Maintained by 이용진'
-    ' · 개인 개발 (사내 업무 참고용 공유)'
+    '<span>Developed & Maintained by 이용진'
+    ' · 개인 개발 (사내 업무 참고용 공유)</span>'
+    '<br><span class="rw-site-footer-feedback">'
+    '<a href="mailto:younghun90@stent.net">feedback : younghun90@stent.net</a>'
+    '</span>'
     '</div>'
 )

@@ -37,7 +37,7 @@ def test_employee_dashboard_read_only(monkeypatch):
 
 
 def test_employee_footer_credits(monkeypatch):
-    """직원용 화면 최하단에 제작자·소유권 푸터가 표시된다."""
+    """직원용 화면 최하단에 제작자·소유권 푸터와 피드백 이메일이 표시된다."""
     st.cache_data.clear()
 
     def request(self, method, url, **kwargs):
@@ -56,5 +56,8 @@ def test_employee_footer_credits(monkeypatch):
     assert 'Developed & Maintained by 이용진' in footer[0]
     assert '개인 개발 (사내 업무 참고용 공유)' in footer[0]
     assert 'rw-site-footer' in footer[0]
+    # 피드백 이메일도 같은 푸터에 함께 표시된다.
+    assert 'feedback : younghun90@stent.net' in footer[0]
+    assert 'mailto:younghun90@stent.net' in footer[0]
     # 푸터는 화면 맨 마지막 요소여야 한다.
     assert 'Developed & Maintained by' in app.markdown[-1].value
