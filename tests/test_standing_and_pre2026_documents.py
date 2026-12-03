@@ -5,6 +5,7 @@
 """
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -41,13 +42,37 @@ def _rows(html):
 
 # ---------------------------------------------------------------- month options
 
+def _published(item):
+    """Return the item's publish date as YYYY-MM-DD, or None when it has none."""
+    value = item.get('publish_date')
+    if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}(?:-\d{2})?', value.strip()):
+        return None
+    value = value.strip()
+    try:
+        date.fromisoformat(value if len(value) == 10 else value + '-01')
+    except ValueError:
+        return None
+    return value
+
+
 def test_month_options_hold_only_2026_months():
     options = build_month_options(REAL)
+    months = options[1:]
     assert options[0] == '전체'
-    assert options[1:] == ['2026-11', '2026-10', '2026-09', '2026-08', '2026-07',
-                           '2026-06', '2026-05', '2026-04', '2026-03', '2026-02', '2026-01']
     assert '상시' not in options
-    assert not any(month < '2026-01' for month in options[1:])
+    # 모든 항목이 'YYYY-MM' 형식의 2026-01 이후 달이고, 최신 달부터 내림차순이다.
+    assert all(re.fullmatch(r'\d{4}-\d{2}', month) for month in months), months
+    assert all(month >= '2026-01' for month in months), months
+    assert months == sorted(months, reverse=True)
+    # 실제 데이터에서 2026-01 이후 공고가 있는 달과 정확히 일치한다.
+    months_in_data = {item.get('search_month') for item in REAL
+                      if not is_standing_or_pre_2026(item)}
+    assert set(months) == {month for month in months_in_data
+                           if isinstance(month, str) and re.fullmatch(r'\d{4}-\d{2}', month)
+                           and month >= '2026-01'}
+    # 달마다 최소 한 건이 있어 빈 달이 생기지 않는다.
+    for month in months:
+        assert filter_by_month(REAL, month)
 
 
 def test_month_options_drop_buckets_that_only_hold_standing_documents():
@@ -81,15 +106,38 @@ def test_whole_view_keeps_every_item():
     assert filter_by_month(REAL) == REAL
 
 
-def test_pre_2026_and_standing_count_matches_the_data():
+def test_pre_2026_and_standing_selection_follows_the_rule():
+    """The selection must follow the rule, not a list of document numbers.
+
+    매일 자동 수집으로 문서가 늘거나 번호가 다시 매겨져도 이 검증은 깨지지 않고,
+    규칙 위반만 잡아낸다.
+    """
     standing = [item for item in REAL if is_standing_or_pre_2026(item)]
-    assert {item['no'] for item in standing} == {
-        3, 6, 9, 34, 62, 68, 78, 79, 80, 83, 96, 117, 139, 164, 167, 185, 187,
-        190, 191, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213}
-    assert len(standing) == 31
-    # 상시(PMDA 7건)와 2026년 이전 발표(MHRA 페이지 등) 모두 포함한다.
-    assert sum(1 for item in standing if item['search_month'] == '상시') == 7
-    assert sum(1 for item in standing if item.get('publisher', '').startswith('MHRA')) == 20
+    notices = [item for item in REAL if not is_standing_or_pre_2026(item)]
+    assert standing
+
+    # 선택된 항목은 모두 '상시'이거나 발표일이 없거나 2026-01-01 이전이다.
+    for item in standing:
+        published = _published(item)
+        assert (item.get('search_month') == '상시'
+                or published is None
+                or published < '2026-01-01'), item['no']
+    # 반대로 선택되지 않은 항목에는 '상시'도, 2026-01-01 이전 발표일도 없다.
+    for item in notices:
+        published = _published(item)
+        assert item.get('search_month') != '상시', item['no']
+        assert published is not None and published >= '2026-01-01', item['no']
+
+    # 두 묶음은 겹치지 않고 전체 데이터를 빠짐없이 나눈다.
+    assert len(standing) + len(notices) == len(REAL)
+    assert not ({item['no'] for item in standing} & {item['no'] for item in notices})
+
+    # 상시(PMDA)와 2026년 이전 발표(MHRA 기존 페이지) 문서가 실제로 이 묶음에 남아 있다.
+    assert any(item.get('search_month') == '상시' and item.get('publisher', '').startswith('PMDA')
+               for item in standing)
+    assert any(item.get('publisher', '').startswith('MHRA')
+               and (_published(item) is None or _published(item) < '2026-01-01')
+               for item in standing)
 
 
 # ---------------------------------------------------------------- date cells
