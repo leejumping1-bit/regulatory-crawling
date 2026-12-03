@@ -1,5 +1,6 @@
 """한줄 요약(핵심사항) 표시와 규칙기반 → AI 요약 자동 업그레이드 검증."""
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -35,21 +36,45 @@ AI_SUMMARY = (
     "[적용 범위] MDR 대상 의료기기."
 )
 
+KOREAN_RULE_SUMMARY = (
+    "[문서 제목] 국내 고시\n"
+    f"[핵심 내용] {BOILERPLATE}\n"
+    "[원문 핵심 발췌]\n"
+    "  - 통지기관은 제조업체의 기술문서를 평가해야 합니다.\n"
+    "[확인 필요] 원문을 확인해야 합니다.\n"
+    "[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다."
+)
 
-def test_rule_based_summary_puts_real_sentence_in_core_line():
+
+def test_rule_based_summary_writes_korean_core_line(monkeypatch):
     body = (
         "This guidance describes the expected minimum set of elements to be documented in "
         "technical documentation assessment reports written by the notified body. "
         "The manufacturer must keep the technical documentation available to the notified body. "
         "The notified body shall assess the manufacturer's technical documentation."
     )
+    translations = {
+        "This guidance describes": "이 가이던스는 통지기관이 작성하는 기술문서 평가보고서에 문서화해야 하는 최소 항목을 설명합니다.",
+        "The manufacturer must": "제조업체는 통지기관이 기술문서를 열람할 수 있도록 유지해야 합니다.",
+        "The notified body shall": "통지기관은 제조업체의 기술문서를 평가해야 합니다.",
+    }
+
+    def fake_translate(text):
+        for key, value in translations.items():
+            if text.startswith(key):
+                return value
+        return "원문 핵심 문장을 한국어로 옮긴 내용입니다."
+
+    monkeypatch.setattr(summarizer, "translate_to_korean", fake_translate)
     summary = summarizer._rule_based_summary("MDCG test guidance", body)
     core = summary.split("[핵심 내용]", 1)[1].splitlines()[0].strip()
     assert BOILERPLATE not in summary
     assert "아래 내용은 원문에서" not in summary
     assert core and core != "…"
-    assert core in body
-    assert "[원문 핵심 발췌]" in summary
+    # 영문 원문 문장을 그대로 붙이지 않는다(01 보고서가 영문으로 보이던 원인).
+    assert core not in body
+    assert re.search("[가-힣]", core)
+    assert "[원문 핵심 번역]" in summary
 
 
 def test_monthly_excerpts_skip_boilerplate_and_show_change_note_first():
@@ -63,17 +88,20 @@ def test_monthly_excerpts_skip_boilerplate_and_show_change_note_first():
     joined = "\n".join(excerpts)
     assert BOILERPLATE not in joined
     assert "규칙기반 fallback" not in joined
+    # 영문 원문 발췌는 01 보고서에 내보내지 않는다.
+    assert "Registration requirements differ for Northern Ireland." not in joined
     # 실제 변경 사항(한국어)이 표 맨 앞에 온다.
     assert excerpts[0] == "MHRA 연락 이메일을 info@mhra.gov.uk로 변경했다."
-    assert "Registration requirements differ for Northern Ireland." in joined
     assert shortened
 
 
 def test_extract_core_content_skips_boilerplate_notice():
-    assert extract_core_content(RULE_SUMMARY).startswith(
-        "The notified body shall assess the manufacturer's technical documentation."
+    assert extract_core_content(RULE_SUMMARY) == ""
+    korean_rule = KOREAN_RULE_SUMMARY
+    assert extract_core_content(korean_rule).startswith(
+        "통지기관은 제조업체의 기술문서를 평가해야 합니다."
     )
-    assert BOILERPLATE not in extract_core_content(RULE_SUMMARY)
+    assert BOILERPLATE not in extract_core_content(korean_rule)
     # AI 요약은 기존처럼 [핵심 내용]만 남긴다.
     assert extract_core_content(AI_SUMMARY).startswith("* 통지기관은 기술문서를 평가해야 합니다.")
     # 구조 표식이 없으면 빈 문자열(엑셀 계약 유지).
@@ -85,8 +113,9 @@ def test_summary_kind_and_headline():
     assert summary_kind(RULE_SUMMARY) == "rule_based"
     assert summary_kind("첫 줄\n둘째 줄") == "plain"
     assert summary_kind("") == "none"
-    assert summary_headline(RULE_SUMMARY).startswith("The notified body shall assess")
-    assert BOILERPLATE not in summary_headline(AI_SUMMARY)
+    # 영문 발췌만 있는 요약은 한줄 요약으로 쓰지 않는다.
+    assert summary_headline(RULE_SUMMARY) == ""
+    assert summary_headline(AI_SUMMARY).startswith("통지기관은 기술문서를 평가해야 합니다.")
 
 
 def _rule_item(no, date, pinned=False, search_month=None):
@@ -215,7 +244,7 @@ def test_summary_tab_shows_headline_without_boilerplate(monkeypatch, filename):
         "no": 1, "publisher": "MHRA (UK)", "doc_no": "MHRA-x",
         "title": "Example page", "url": "https://www.gov.uk/x",
         "search_month": "2026-04", "publish_date": "2026-04-01",
-        "summary": RULE_SUMMARY,
+        "summary": KOREAN_RULE_SUMMARY,
     }
 
     class Response:
@@ -231,7 +260,7 @@ def test_summary_tab_shows_headline_without_boilerplate(monkeypatch, filename):
     assert not app.exception
     report = next(m.value for m in app.markdown if 'class="monthly-report"' in m.value)
     assert BOILERPLATE not in report
-    assert "The notified body shall assess the manufacturer" in report
+    assert "통지기관은 제조업체의 기술문서를 평가해야 합니다." in report
     card = next(m.value for m in app.markdown if 'class="summary-card"' in m.value)
     assert "한줄 요약 : 핵심사항" in card
     assert "summary-headline" in card

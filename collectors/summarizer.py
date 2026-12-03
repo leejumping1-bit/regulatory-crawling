@@ -121,6 +121,9 @@ SCOPE_KEYWORDS = {
 
 SUMMARY_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "summary_cache.json"
 SUMMARY_USAGE_PATH = Path(__file__).resolve().parent.parent / "data" / "summary_usage.json"
+# 요약 규칙이 바뀌면(예: 영문 원문을 그대로 붙이지 않고 한국어로 요약) 캐시 키도 바뀌어야
+# 예전 영문 요약이 캐시에서 다시 돌아오지 않는다.
+SUMMARY_CACHE_VERSION = "ko2"
 _SUMMARY_CACHE = None
 _LAST_GEMINI_REQUEST = 0.0
 
@@ -185,7 +188,7 @@ def _summary_cache():
 
 
 def _summary_cache_key(title, body_text):
-    raw = f"{title}\0{body_text}".encode("utf-8")
+    raw = f"{SUMMARY_CACHE_VERSION}\0{title}\0{body_text}".encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
 
 
@@ -253,6 +256,179 @@ def _ai_budget_available():
 
 def _contains_any_pattern(text: str, patterns) -> bool:
     return any(re.search(pattern, text, flags=re.IGNORECASE | re.DOTALL) for pattern in patterns)
+
+
+# ---------------------------------------------------------------------------
+# 한국어 요약 보장
+#
+# 01 월별 업데이트 요약 보고서는 다른 직원도 보는 문서다. 규칙기반 fallback이
+# 영문 원문 문장을 그대로 붙이면 요약이 영문으로 보이므로, 영문 본문은 "한국어
+# 핵심 문장 번역 + 한국어 템플릿"으로 재구성한다. 번역기를 쓸 수 없는 환경(오프라인,
+# 차단)에서는 원문에서 확인한 사실만 한국어로 정리한 요약을 만든다. 어느 경우에도
+# 영문 문장을 요약 본문에 그대로 옮기지 않는다.
+# ---------------------------------------------------------------------------
+_HANGUL_RE = re.compile(r"[가-힣]")
+_LATIN_LETTER_RE = re.compile(r"[A-Za-z]")
+TRANSLATION_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "translation_cache.json"
+TRANSLATION_ENDPOINT = "https://translate.googleapis.com/translate_a/single"
+TRANSLATION_TIMEOUT = 8
+# 한 실행에서 번역 API를 너무 여러 번 부르지 않도록 상한을 둔다(차단·지연 예방).
+# 상한을 넘으면 예외 없이 한국어 대체 요약으로 넘어간다.
+TRANSLATION_MAX_REQUESTS = int(os.environ.get("TRANSLATION_MAX_REQUESTS", "150"))
+_TRANSLATION_STATE = {"requests": 0}
+_TRANSLATION_CACHE = None
+
+
+def hangul_ratio(text):
+    """Return the Hangul share of the letters in ``text`` (0.0 ~ 1.0)."""
+    text = str(text or "")
+    hangul = len(_HANGUL_RE.findall(text))
+    latin = len(_LATIN_LETTER_RE.findall(text))
+    if hangul + latin == 0:
+        return 0.0
+    return hangul / (hangul + latin)
+
+
+def is_korean_text(text, threshold=0.3):
+    """True when a passage is written in Korean rather than copied from English.
+
+    숫자·날짜만 있는 짧은 조각(영문 글자가 없음)은 한국어 요약의 일부로 본다.
+    """
+    text = str(text or "").strip()
+    if not text:
+        return False
+    if not _LATIN_LETTER_RE.search(text):
+        return True
+    return hangul_ratio(text) >= threshold
+
+
+def looks_english_body(text, min_latin=120):
+    """True when a source text is mostly English (so it needs Korean rendering)."""
+    text = str(text or "")
+    latin = len(_LATIN_LETTER_RE.findall(text))
+    if latin < min_latin:
+        return False
+    return hangul_ratio(text) < 0.2
+
+
+def _translation_cache():
+    global _TRANSLATION_CACHE
+    if _TRANSLATION_CACHE is None:
+        try:
+            _TRANSLATION_CACHE = json.loads(TRANSLATION_CACHE_PATH.read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            _TRANSLATION_CACHE = {}
+    return _TRANSLATION_CACHE
+
+
+def _save_cached_translation(key, value):
+    cache = _translation_cache()
+    cache[key] = value
+    try:
+        TRANSLATION_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        fd, temp_path = tempfile.mkstemp(
+            prefix="translation_cache.", suffix=".tmp", dir=TRANSLATION_CACHE_PATH.parent
+        )
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump(cache, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(temp_path, TRANSLATION_CACHE_PATH)
+        finally:
+            if os.path.exists(temp_path):
+                os.unlink(temp_path)
+    except OSError:
+        pass
+
+
+def _translation_request(text):
+    """POST one block of English text to the public translation endpoint."""
+    import urllib.parse
+    import urllib.request
+
+    data = urllib.parse.urlencode(
+        {"client": "gtx", "sl": "en", "tl": "ko", "dt": "t", "q": text}
+    ).encode("utf-8")
+    request = urllib.request.Request(
+        TRANSLATION_ENDPOINT,
+        data=data,
+        headers={
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+            "User-Agent": "Mozilla/5.0 (compatible; regulatory-summary/1.0)",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=TRANSLATION_TIMEOUT) as response:
+        payload = json.loads(response.read(200000).decode("utf-8"))
+    segments = payload[0] if isinstance(payload, list) and payload else []
+    return "".join(seg[0] for seg in segments if isinstance(seg, list) and seg and isinstance(seg[0], str))
+
+
+def _polish_translation(text):
+    """Fix recurring terms that machine translation renders oddly."""
+    value = str(text or "")
+    for pattern, replacement in (
+        (r"작업 계약|작업 협정|업무 약정", "업무 협약(working arrangement)"),
+        (r"의료 기기", "의료기기"),
+        (r"체외 진단", "체외진단"),
+        (r"품질 관리", "품질관리"),
+        (r"\b장치\b", "기기"),
+        (r"검역", "격리"),
+    ):
+        value = re.sub(pattern, replacement, value)
+    return value
+
+
+def translate_to_korean(text, *, allow_network=True):
+    """Translate English text into Korean; return ``""`` when unavailable.
+
+    공개 규제 원문만 다루며, 결과는 data/translation_cache.json 에 캐시해 같은
+    문장을 다음 실행에서 다시 번역하지 않는다. 네트워크·응답 문제는 예외 대신
+    빈 문자열로 알린다(호출부가 한국어 대체 요약으로 넘어간다).
+    """
+    text = str(text or "").strip()
+    if not text or not _LATIN_LETTER_RE.search(text):
+        return text if text and is_korean_text(text) else ""
+    if os.environ.get("SUMMARY_TRANSLATION_DISABLED") in {"1", "true", "yes"}:
+        allow_network = False
+    key = hashlib.sha256((SUMMARY_CACHE_VERSION + "\0" + text).encode("utf-8")).hexdigest()
+    cached = _translation_cache().get(key)
+    if isinstance(cached, str) and cached.strip():
+        return _polish_translation(cached)
+    if not allow_network or len(text) > 4500:
+        return ""
+    if _TRANSLATION_STATE["requests"] >= TRANSLATION_MAX_REQUESTS:
+        return ""
+    _TRANSLATION_STATE["requests"] += 1
+    try:
+        translated = _translation_request(text).strip()
+    except Exception as exc:  # noqa: BLE001 - 번역 실패는 요약 실패가 아니다.
+        print(f"[summarizer] 한국어 번역 실패, 한국어 요약으로 대체: {exc}")
+        return ""
+    if translated and _HANGUL_RE.search(translated):
+        translated = _polish_translation(translated)
+        _save_cached_translation(key, translated)
+        return translated
+    return ""
+
+
+def korean_change_note(note, when=""):
+    """Render an official change note as Korean text for the summary."""
+    note = str(note or "").strip()
+    if not note:
+        return ""
+    if is_korean_text(note):
+        return note
+    translated = translate_to_korean(note)
+    if translated and is_korean_text(translated):
+        return translated
+    if note.strip().rstrip(".").lower() == "first published":
+        return "최초 게시되었습니다. 이전 버전과의 비교는 확인되지 않았습니다."
+    date_text = f"({when})" if when else ""
+    return (f"공식 변경 이력이 {date_text} 확인되었습니다. 세부 변경 내용은 영문 원문을 확인해야 합니다."
+            "").strip()
 
 
 def guess_scope(text: str, *, title: str | None = None, publisher: str | None = None) -> str:
@@ -454,6 +630,224 @@ def _headline_sentence(text: str, limit: int = 220) -> str:
     return cut.rstrip() + "…"
 
 
+# 영문 본문 요약용 어휘 — 규칙기반 요약이 영문을 그대로 붙이지 않고
+# 어떤 규제 주제를 다루는지 한국어로 정리할 때 쓴다.
+_TOPIC_GLOSSARY = (
+    (r"post[-\s]?market surveillance|\bPMS\b", "시판 후 감시(PMS)"),
+    (r"\bvigilance\b|adverse (?:incident|event)", "이상사례 감시(vigilance)"),
+    (r"\bUDI\b|unique device identification", "고유식별기호(UDI)"),
+    (r"conformity assessment", "적합성 평가"),
+    (r"\bCE[\s-]?mark", "CE 마킹"),
+    (r"notified bod(?:y|ies)", "인증기관(notified body)"),
+    (r"clinical (?:investigation|trial|evaluation)s?", "임상시험·임상평가"),
+    (r"performance (?:study|studies|evaluation)", "성능 평가"),
+    (r"technical documentation", "기술문서"),
+    (r"quality (?:management )?system|\bQMS\b", "품질경영시스템"),
+    (r"\bEudamed\b", "EUDAMED"),
+    (r"\bregistration\b", "등록"),
+    (r"\blabell?ing\b", "표시·라벨링"),
+    (r"instructions for use|\bIFU\b", "사용설명서"),
+    (r"\bconsultation\b", "공개 의견수렴"),
+    (r"\bguidance\b", "가이던스"),
+    (r"remanufactur", "재제조"),
+    (r"in[\s-]vitro diagnostic|\bIVDs?\b", "체외진단의료기기"),
+    (r"\bimplant", "이식형 기기"),
+    (r"artificial intelligence|\bmachine learning\b|\bAI\b", "소프트웨어·인공지능"),
+    (r"\brecall", "회수·시정조치"),
+    (r"\bfees?\b", "수수료"),
+    (r"\bexemptions?\b", "예외·면제"),
+    (r"transition(?:al)? (?:period|provision)", "경과규정"),
+    (r"\bpenalt(?:y|ies)\b", "제재·벌칙"),
+)
+
+_DOC_KIND_HINTS = (
+    (r"press release", "보도자료"),
+    (r"consultation", "공개 의견수렴 문서"),
+    (r"\balert\b|safety information|\brecall", "안전성 알림·회수 정보"),
+    (r"implementing regulation|delegated (?:act|regulation)", "시행·위임 규정 관련 문서"),
+    (r"\bguidance\b", "가이던스"),
+    (r"\breport\b", "보고서"),
+    (r"\bregulation\b", "규정 관련 문서"),
+)
+
+_EN_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+# GOV.UK·EU 페이지의 머리말·내비게이션 문구: 요약 근거로 쓰지 않는다.
+_EN_PAGE_NOISE_RE = re.compile(
+    r"print this page|get emails? (about|for) this page|see all updates|show all updates|"
+    r"skip to main content|cookies?|follow us|sign up|subscribe|unsubscribe|back to top|"
+    r"is there anything wrong with this page|all content is available under|"
+    r"read more|online version|print as pdf|trouble reading this e-?mail|"
+    r"privacy statement|personal data|webmaster|newsletter of|all rights reserved|"
+    r"2018/1725",
+    re.IGNORECASE,
+)
+
+
+def _clean_english_sentence(sentence):
+    """Remove page furniture glued to a sentence and collapse whitespace."""
+    value = re.sub(r"\s+", " ", str(sentence or "")).strip()
+    value = _EN_PAGE_NOISE_RE.sub(" ", value)
+    value = re.sub(r"\b(?:From|Published|Last updated):\s*", " ", value)
+    return re.sub(r"\s+", " ", value).strip(" \t-•*;,")
+
+
+def _english_sentences(body_text):
+    """Split an English source body into sentence-like passages."""
+    text = re.sub(r"\s+", " ", str(body_text or "")).strip()
+    if not text:
+        return []
+    sentences = []
+    for chunk in _EN_SENTENCE_SPLIT_RE.split(text):
+        cleaned = _clean_english_sentence(chunk)
+        if len(cleaned) >= 30 and len(re.sub(r"[^A-Za-z]", "", cleaned)) >= 25:
+            sentences.append(cleaned)
+    return sentences
+
+
+def _key_english_sentences(body_text, max_sentences=4):
+    """Pick the sentences that carry the document's regulatory substance."""
+    sentences = _english_sentences(body_text)
+    if not sentences:
+        return []
+    keywords = ("medical device", "in vitro", "ivd", "mdr", "ivdr", "manufacturer",
+                "requirement", "shall", "must", "should", "guidance", "consultation",
+                "regulation", "patient", "safety", "eudamed", "udi")
+    total = len(sentences)
+    scored = []
+    for index, sentence in enumerate(sentences):
+        low = sentence.lower()
+        score = sum(1 for keyword in keywords if keyword in low)
+        if 60 <= len(sentence) <= 420:
+            score += 2
+        if index < max(1, total // 5):
+            score += 2  # 문서 앞머리의 요지 문장을 우선한다.
+        if _EN_PAGE_NOISE_RE.search(sentence):
+            score -= 6
+        if " | " in sentence:
+            score -= 3  # 메뉴·구분자로 이어진 내비게이션 문장
+        scored.append((score, -index, sentence))
+    scored.sort(reverse=True)
+    picked = []
+    for _, negative_index, sentence in scored:
+        if sentence in picked:
+            continue
+        picked.append((-negative_index, sentence))
+        if len(picked) >= max_sentences:
+            break
+    return [sentence for _, sentence in sorted(picked)]
+
+
+def _korean_topics(text, limit=4):
+    topics = []
+    for pattern, label in _TOPIC_GLOSSARY:
+        if re.search(pattern, text or "", re.IGNORECASE) and label not in topics:
+            topics.append(label)
+    return topics[:limit]
+
+
+def _korean_document_kind(text):
+    for pattern, label in _DOC_KIND_HINTS:
+        if re.search(pattern, text or "", re.IGNORECASE):
+            return label
+    return "규제 문서"
+
+
+def _object_particle(text):
+    """Pick 을/를 for the last Hangul syllable in ``text``."""
+    cleaned = re.sub(r"[^가-힣]+$", "", str(text or ""))
+    if not cleaned:
+        return "을(를)"
+    last = ord(cleaned[-1]) - 0xAC00
+    if last < 0 or last > 11171:
+        return "을(를)"
+    return "을" if last % 28 else "를"
+
+
+def _korean_source_identity(text):
+    """Name the publishing body in Korean when the source itself names it."""
+    hints = (
+        (r"Medicines and Healthcare products Regulatory Agency|\bMHRA\b", "MHRA(영국)"),
+        (r"Food and Drug Administration|\bFDA\b", "FDA(미국)"),
+        (r"European Medicines Agency|European Commission", "유럽연합 집행위원회·EMA"),
+        (r"Pharmaceuticals and Medical Devices Agency|\bPMDA\b", "PMDA(일본)"),
+        (r"Therapeutic Goods Administration|\bTGA\b", "TGA(호주)"),
+        (r"Health Canada", "Health Canada"),
+        (r"Ministry of Food and Drug Safety|식품의약품안전처", "식품의약품안전처"),
+    )
+    for pattern, label in hints:
+        if re.search(pattern, text or "", re.IGNORECASE):
+            return label
+    return ""
+
+
+def _korean_fact_summary(title, body_text):
+    """Korean-only summary built from facts detected in an English source.
+
+    번역기를 쓸 수 없을 때 영문 문장을 복사하지 않고, 원문에서 확인되는 문서 성격·
+    주제·제조업체 의무 문장 유무만 한국어로 정리한다.
+    """
+    source = f"{title}\n{body_text}"
+    kind = _korean_document_kind(source)
+    issuer = _korean_source_identity(source)
+    topics = _korean_topics(source)
+    obligation_sentences = [
+        sentence for sentence in _obligation_sentences(body_text)
+        if _sentence_states_manufacturer_obligation(sentence)
+    ]
+    who = issuer or "공식 기관"
+    topic_text = ", ".join(topics) if topics else "의료기기 규제 관련 사항"
+    headline = f"{who}에서 공개한 {kind}로, {topic_text}{_object_particle(topic_text)} 다룹니다."
+    if obligation_sentences:
+        obligation = (f"제조업체의 의무·책임을 명시한 문장이 원문에 "
+                      f"{len(obligation_sentences)}건 확인됩니다. 세부 요구사항은 첨부·원문에서 확인해야 합니다.")
+    else:
+        obligation = "제조업체에 대한 명시적 의무 문장은 원문에서 확인되지 않았습니다. 변경·적용 대상만 확인하세요."
+    return (
+        f"[문서 제목] {title}\n"
+        f"[핵심 내용] {headline}\n"
+        f"[문서 성격] {who}의 {kind}입니다.\n"
+        f"[주요 주제] {topic_text}\n"
+        f"[규제상 제조업체 의무 검토] {obligation}\n"
+        "[변경·영향 검토] 시행일과 적용 대상, 인증·심사 절차에 변화가 있는지 확인해야 합니다.\n"
+        "[확인 필요] 영문 공식 원문을 한국어로 자동 번역하지 못해, 원문에서 확인되는 항목만 한국어로 정리했습니다. 세부 내용은 링크된 원문에서 직접 확인해야 합니다.\n"
+        "[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다."
+    )
+
+
+def _korean_summary_from_english(title, body_text, max_sentences=5):
+    """Render an English source as a Korean summary (never verbatim English)."""
+    picked = _key_english_sentences(body_text, max_sentences=min(4, max_sentences))
+    lines = []
+    if picked:
+        translated = translate_to_korean("\n".join(picked))
+        lines = [line.strip(" \t-•*") for line in translated.splitlines() if line.strip()]
+        if len(lines) != len(picked):
+            lines = [text for text in (translate_to_korean(sentence) for sentence in picked) if text]
+    unique_lines = []
+    for line in lines:
+        if line and is_korean_text(line) and line not in unique_lines:
+            unique_lines.append(line)
+    lines = unique_lines
+    if not lines:
+        return _korean_fact_summary(title, body_text)
+
+    headline = _headline_sentence(lines[0])
+    bullets = lines[1:] if len(lines) > 1 else lines
+    points = "\n".join(f"  - {line}" for line in bullets)
+    scope = guess_scope(body_text, title=title)
+    return (
+        f"[문서 제목] {title}\n"
+        f"[핵심 내용] {headline}\n"
+        f"[원문 핵심 번역]\n{points}\n"
+        f"[적용 범위] {scope}\n"
+        "[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n"
+        "[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n"
+        "[확인 필요] 영문 공식 원문의 핵심 문장을 한국어로 옮긴 자동 요약입니다. 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문에서 최종 확인해야 합니다.\n"
+        "[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다."
+    )
+
+
+
 def _rule_based_summary(title: str, body_text: str, max_sentences=5) -> str:
     """
     첨부 원문에서 핵심으로 보이는 문장을 추출하는 매우 단순한 규칙기반 요약.
@@ -469,6 +863,10 @@ def _rule_based_summary(title: str, body_text: str, max_sentences=5) -> str:
         )
 
     normalized_body = re.sub(r"\s+", "", body_text)
+    # 영문 원문은 문장을 그대로 붙이지 않고 한국어 요약으로 재구성한다.
+    # (01 보고서 요약내용이 영문으로 노출되던 원인)
+    if looks_english_body(body_text):
+        return _korean_summary_from_english(title, body_text, max_sentences=max_sentences)
     has_page_major_content = "주요내용" in normalized_body or "주요사항" in normalized_body
     if not has_page_major_content and re.search(r"제\s*(?:\d+\s*)?(?:장|조)|부칙", body_text):
         lines = [re.sub(r"\s+", " ", line).strip() for line in body_text.splitlines()]
@@ -562,6 +960,8 @@ def _llm_summary(title: str, body_text: str) -> str | None:
         "원문에 없는 사실, 법적 해석, 회사 내부 절차 개정 여부는 추정하지 마세요. "
         "단순히 키워드를 나열하지 말고 문서의 목적과 규제상 의미를 연결해서 설명하세요. "
         "심사원 관점이나 내부 SOP 판단은 포함하지 마세요.\n\n"
+        "모든 항목과 문장은 한국어로만 작성하세요. 원문의 영문 문장을 그대로 인용하거나 복사하지 마세요. "
+        "문서번호·규정명·기관명 같은 고유명사만 영문을 유지할 수 있습니다.\n\n"
         "다음 형식을 반드시 지키세요. 각 항목은 원문 근거가 없으면 '원문에서 확인되지 않음'이라고 쓰세요.\n"
         "[문서 목적] 이 문서가 왜 발행되었고 무엇을 다루는지 1~2문장\n"
         "[핵심 내용] 독자가 반드시 알아야 할 내용을 2~4개 bullet로 설명\n"
@@ -646,7 +1046,7 @@ def summarize(title: str, body_text: str) -> str:
     if cached:
         return cached
     llm_result = _llm_summary(title, body_text)
-    if llm_result and len(llm_result) >= 80 and any(
+    if llm_result and len(llm_result) >= 80 and is_korean_text(llm_result) and any(
         marker in llm_result for marker in ("[문서 목적]", "[핵심 내용]", "[적용 범위]")
     ):
         return llm_result

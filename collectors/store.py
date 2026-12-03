@@ -238,7 +238,8 @@ def _retain_failed_collection(old, new):
             result["revision_evidence"] = dict(evidence, retained_evidence=retained, retained_evidence_stale=True)
     if (new.get("summary_status") in {"source_unavailable", "pdf_unavailable"}
             and isinstance(old.get("summary"), str) and old["summary"].strip()
-            and (old.get("summary_status") in {"source_extracted", "pdf_extracted"} or old.get("summary_retained_stale") is True)):
+            and (old.get("summary_status") in {"source_extracted", "pdf_extracted", "web_extracted"}
+                 or old.get("summary_retained_stale") is True)):
         result["summary"] = old["summary"]
         if isinstance(old.get("summary_source"), dict):
             result["summary_source"] = old["summary_source"]

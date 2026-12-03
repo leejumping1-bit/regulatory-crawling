@@ -281,11 +281,46 @@ RULE_BASED_SUMMARY_MARKER = "[요약 한계] 규칙기반"
 SUMMARY_SECTION_PRIORITY = (
     "핵심 내용",
     "최근 공식 변경",
+    "원문 핵심 번역",
     "원문 핵심 발췌",
     "제조업체 의무사항",
     "주요 요구사항 또는 변경사항",
 )
 _SUMMARY_HEADING_RE = re.compile(r"(?m)^\s*\[([^\]\r\n]+)\]")
+
+# 01 월별 업데이트 요약 보고서는 다른 직원도 보는 문서다. 영문 원문을 그대로 잘라
+# 보여 주면 읽기 어려우므로, 요약 발췌에서는 한국어 문단만 사용한다.
+_HANGUL_RE = re.compile(r"[가-힣]")
+_LATIN_LETTER_RE = re.compile(r"[A-Za-z]")
+NO_KOREAN_SUMMARY_NOTICE = "한글 요약이 아직 없습니다. 03 탭에서 원문을 확인해 주세요."
+
+
+def korean_ratio(text):
+    """Return the Hangul share of the letters in ``text`` (0.0 ~ 1.0)."""
+    text = str(text or "")
+    hangul = len(_HANGUL_RE.findall(text))
+    latin = len(_LATIN_LETTER_RE.findall(text))
+    if hangul + latin == 0:
+        return 0.0
+    return hangul / (hangul + latin)
+
+
+def is_korean_passage(text, threshold=0.25):
+    """True when a summary passage is Korean, not copied English source text.
+
+    숫자·날짜만 있는 짧은 조각(영문 글자가 없음)은 한국어 요약의 일부로 본다.
+    """
+    text = str(text or "").strip()
+    if not text:
+        return False
+    if not _LATIN_LETTER_RE.search(text):
+        return True
+    return korean_ratio(text) >= threshold
+
+
+def korean_excerpts(texts):
+    """Keep only Korean passages; drop English source sentences."""
+    return [text for text in texts if is_korean_passage(text)]
 
 
 def is_meta_notice(text):
@@ -333,27 +368,25 @@ def extract_core_content(summary):
     Export files should not repeat the purpose/scope/caveat sections in the
     Manufacturer obligation cell.  When ``[핵심 내용]`` holds only the
     rule-based boilerplate notice ("아래 내용은 원문에서 ... 우선 추출한 결과입니다"),
-    the actual core passages ([최근 공식 변경] / [원문 핵심 발췌]) are returned
-    instead so the cell shows findings rather than a disclaimer.  If the
+    the actual core passages ([최근 공식 변경] / [원문 핵심 번역] / [원문 핵심 발췌]) are
+    returned instead so the cell shows findings rather than a disclaimer.  영문 원문을
+    그대로 붙인 발췌는 한국어 요약이 아니므로 건너뛰고 한국어 문단을 고른다.  If the
     summary has no structured marker at all, return an empty string.
     """
     text = str(summary or "").strip()
     if not text:
         return ""
 
-    content = summary_section(text, "핵심 내용")
-    if content is None:
+    candidates = [summary_section(text, "핵심 내용")]
+    for name in ("최근 공식 변경", "원문 핵심 번역", "원문 핵심 발췌", "제조업체 의무사항"):
+        candidates.append(summary_section(text, name))
+    if candidates[0] is None:
         return ""
-    cleaned = strip_meta_notices(content)
-    if cleaned:
-        return cleaned.strip(" \t\r\n:-")
-
-    for name in ("최근 공식 변경", "원문 핵심 발췌", "제조업체 의무사항"):
-        fallback = summary_section(text, name)
-        if fallback is None:
+    for candidate in candidates:
+        if candidate is None:
             continue
-        cleaned = strip_meta_notices(fallback)
-        if cleaned:
+        cleaned = strip_meta_notices(candidate)
+        if cleaned and is_korean_passage(cleaned):
             return cleaned.strip(" \t\r\n:-")
     return ""
 
@@ -397,15 +430,15 @@ def _section_passages(content, limit=2):
 
 
 def monthly_summary_excerpts(summary):
-    """Select complete verbatim passages, never synthesize or truncate words.
+    """Select complete verbatim Korean passages, never synthesize or truncate words.
 
     Prefer the sections that actually carry findings — ``[핵심 내용]`` when it
-    has real content, then the latest official change note, then the verbatim
-    source excerpt — and skip the rule-based boilerplate notice
-    ("아래 내용은 원문에서 ... 우선 추출한 결과입니다").  Keep at most two
-    complete bullet blocks, or two sentences in long prose.  Otherwise keep
-    short text intact or the first two complete sentences; if boundaries are
-    unavailable, retain the whole text.
+    has real content, then the latest official change note, then the translated
+    or verbatim source excerpt — and skip the rule-based boilerplate notice
+    ("아래 내용은 원문에서 ... 우선 추출한 결과입니다").  영문 원문 문장은 01 보고서
+    요약내용으로 쓰지 않는다(한국어 발췌만 남김).  Keep at most two complete bullet
+    blocks, or two sentences in long prose.  Otherwise keep short text intact or the
+    first two complete sentences; if boundaries are unavailable, retain the whole text.
     """
     text = str(summary or "")
     if not text.strip():
@@ -429,7 +462,10 @@ def monthly_summary_excerpts(summary):
         else:
             ends = list(re.finditer(r"[.!?。！？](?=\s|$)", clean))
             passages = [clean[:ends[min(1, len(ends) - 1)].end()]] if ends else [clean]
-    return passages, len(passages) != 1 or passages[0] != text.strip()
+    korean = korean_excerpts(passages)
+    shortened = len(korean) != len(passages) or len(passages) != 1 or (
+        bool(passages) and passages[0] != text.strip())
+    return korean, bool(shortened) if korean else False
 
 
 def summary_headline(summary):
@@ -495,11 +531,17 @@ def monthly_report_html(items, selected_month, selected_publisher):
     parts = [f'<div class="monthly-report"><h2>월별 업데이트 요약 보고서</h2><p>조회 월: {e(selected_month)} · 발행처: {e(publisher_label(selected_publisher))} · 총 {len(items)}건<br>월 기준: 대장 분류 월(search_month), 기관별로 고시·변경·개정일 기준이 다를 수 있음. 전체는 모든 월을 포함합니다.</p><div class="monthly-footnote">MHRA는 해당 월의 업데이트일 우선 표시 · 2026년 이전 발표·상시 문서는 전체 조회에서만 개정·업데이트일로 표시</div><div class="monthly-table-container"><table class="monthly-table"><thead><tr><th>No.</th><th>고시일</th><th>발행처</th><th>제목</th><th>요약내용</th><th>Manufacturer obligation</th></tr></thead><tbody>']
     for item in items:
         excerpts, shortened = monthly_summary_excerpts(item.get("summary"))
-        summary = '<br>'.join('<span class="monthly-excerpt">' + e(x).replace("\n", "<br>") + '</span>' for x in excerpts) or '요약 없음'
-        if shortened:
+        if excerpts:
+            summary = '<br>'.join('<span class="monthly-excerpt">' + e(x).replace("\n", "<br>") + '</span>' for x in excerpts)
+        elif str(item.get("summary") or "").strip():
+            # 요약은 있는데 한국어 문단이 없으면 영문 원문을 노출하지 않고 안내한다.
+            summary = f'<div class="monthly-note">{e(NO_KOREAN_SUMMARY_NOTICE)}</div>'
+        else:
+            summary = '요약 없음'
+        if shortened and excerpts:
             summary += '<div class="monthly-note">발췌 · 전체 내용은 03 탭</div>'
         if item.get("summary_status") == "summary_unavailable":
-            summary += '<div class="monthly-warning">⚠ 한글 요약을 생성하지 못했습니다. 아래 내용은 공식 영문 원문입니다.</div>'
+            summary += '<div class="monthly-warning">⚠ 한글 요약을 생성하지 못했습니다. 원문 링크에서 확인해 주세요.</div>'
         if item.get("summary_retained_stale"):
             warning = "이번 원문의 한글 요약 생성이 실패하거나 미뤄져 이전 요약을 표시합니다. 현재 원문과 다를 수 있습니다." if item.get("summary_retained_stale_reason") == "generation_failed_or_deferred" else "원문 재조회에 실패해 이전에 저장한 요약을 표시합니다. 최신 여부는 확인되지 않았습니다."
             summary += f'<div class="monthly-warning">⚠ {warning}</div>'

@@ -111,6 +111,8 @@ WEBINAR_EXCLUDE_RE = re.compile(r"\bwebinars?\b|웨비나", re.IGNORECASE)
 MAX_PAGES_FULL = 15
 MAX_PAGES_TODAY = 2
 CHUNK_WINDOW = 3000  # 한 항목의 컨텍스트로 볼 최대 글자 수 (다음 항목까지 침범 방지)
+# 첨부 PDF가 없는 상세 페이지에서 본문으로 인정할 최소 글자 수(내비게이션 잡음 제거)
+WEB_BODY_MIN_CHARS = 200
 
 # 링크 텍스트가 이런 것들이면 항목 제목이 아니라 사이트 내비게이션/언어선택 등이다
 EXCLUDE_TITLE_SUBSTR = ["Skip to", "RSS", "Show", "Read more", "Next", "Previous"]
@@ -424,13 +426,20 @@ def run(since_year=2026, since_month=1, today_only=False):
         if body_text:
             save_snapshot("MDCG", doc_no, body_text)
 
-        summary_source = body_text
+        summary_source = None
+        web_body = "웹페이지 본문" in (status or "")
         if body_text:
             summary = summarize(c["title"], body_text)
-            summary_status = "pdf_extracted"
+            summary_status = "web_extracted" if web_body else "pdf_extracted"
+            summary_source = {
+                "type": "web_page_text" if web_body else "official_document_excerpt",
+                "url": c["url"],
+                "text": body_text[:4000],
+            }
         else:
-            summary = f"[요약 오류] PDF 원문을 확보·추출하지 못해 요약을 생성하지 않았습니다. ({status})"
+            summary = f"[요약 오류] 공식 원문(첨부 PDF·웹 본문)을 확보·추출하지 못해 요약을 생성하지 않았습니다. ({status})"
             summary_status = "pdf_unavailable"
+            summary_source = None
         results.append({
             "search_month": c["pub_date"][:7],
             "publish_date": c["pub_date"],
@@ -441,7 +450,8 @@ def run(since_year=2026, since_month=1, today_only=False):
             "title": c["title"],
             "summary": summary,
             "summary_status": summary_status,
-            "scope": guess_scope(c["title"] + " " + summary_source, title=c["title"], publisher="MDCG (EU)"),
+            "summary_source": summary_source,
+            "scope": guess_scope(c["title"] + " " + (body_text or ""), title=c["title"], publisher="MDCG (EU)"),
             "manufacturer_obligation": "★" if body_text and guess_manufacturer_obligation(c["title"], body_text) else "",
             "url": c["url"],
             "gap_analysis": gap,
@@ -485,6 +495,7 @@ def _fetch_detail(url, title=None, attachment_url=None):
 
     dl = DOWNLOAD_RE.search(res.text)
     file_url = urljoin(url, dl.group("url")) if dl else (attachment_url or "")
+    problems = []
     if file_url:
         qs = parse_qs(urlparse(file_url).query)
         filename = qs.get("filename", ["file.pdf"])[0]
@@ -493,9 +504,19 @@ def _fetch_detail(url, title=None, attachment_url=None):
             text, extract_status = extract_text(content, filename)
             if text:
                 return text, "OK (첨부 원문)"
-            return "", f"첨부파일 추출 실패: {extract_status}"
+            problems.append(f"첨부파일 추출 실패: {extract_status}")
+        else:
+            problems.append("첨부파일 다운로드 실패")
 
-    return "", "PDF 첨부파일을 찾지 못함"
+    # 첨부 PDF가 없는 뉴스·공지(eNews, newsletter-archives 등)는 페이지 자체의
+    # 본문이 원문이다. PDF만 찾고 포기하면 #216처럼 요약이 비어 pdf_unavailable로
+    # 저장되므로, 상세 페이지의 보이는 본문 텍스트를 요약 근거로 사용한다.
+    page_text = _visible_detail_text(res.text)
+    if len(page_text) >= WEB_BODY_MIN_CHARS:
+        status = "OK (웹페이지 본문)" + (f" — {', '.join(problems)}" if problems else "")
+        return page_text, status
+    problems.append("PDF 첨부파일을 찾지 못함")
+    return "", " / ".join(problems)
 
 
 def _is_specific_detail_url(url):

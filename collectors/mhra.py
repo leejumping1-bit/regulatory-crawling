@@ -11,7 +11,9 @@ from datetime import date
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 from collectors.http_utils import fetch, fetch_binary  # noqa: E402
 from collectors.file_extract import extract_text  # noqa: E402
-from collectors.summarizer import summarize, guess_scope, guess_manufacturer_obligation  # noqa: E402
+from collectors.summarizer import (
+    summarize, guess_scope, guess_manufacturer_obligation, korean_change_note,
+)  # noqa: E402
 from collectors.diff_engine import generate_document_gap  # noqa: E402
 from collectors.store import load_previous_snapshot, save_snapshot  # noqa: E402
 from collectors.regional_revision_evidence import collect_revision_evidence  # noqa: E402
@@ -303,11 +305,14 @@ def merge_events_by_page(events, page_cache=None):
 
         note = (representative.get("summary") or "").split("\n")[-1].strip()
         page_text = (page_cache or {}).get(url) or ""
+        # 공식 변경 설명은 영문인 경우가 많다. 01 보고서 요약내용이 영문으로 남지 않도록
+        # 한국어로 옮긴 문장을 요약에 붙인다(번역 불가 시 한국어 안내 문장).
+        korean_note = korean_change_note(note, item.get("change_date") or "")
         if page_text:
             document_summary = summarize(item.get("title") or url, page_text[:20000])
             item["summary"] = (
                 document_summary.rstrip()
-                + f"\n\n[최근 공식 변경 ({item.get('change_date') or '날짜 미확인'})]\n{note}"
+                + f"\n\n[최근 공식 변경 ({item.get('change_date') or '날짜 미확인'})]\n{korean_note}"
             )
             item["summary_source"] = {"type": "official_document_excerpt",
                                       "url": url, "text": page_text[:4000]}

@@ -96,6 +96,8 @@ def _is_ai_summary(text):
         return False
     if any(marker in stripped for marker in RULE_BASED_MARKERS):
         return False
+    if not summarizer.is_korean_text(stripped):
+        return False
     return any(marker in stripped for marker in AI_SUMMARY_MARKERS)
 
 
