@@ -287,6 +287,13 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 .summary-card .summary-headline { font-size:16px; font-weight:600; line-height:1.7; color:#17243A; background:#EEF3FB; border-radius:8px; padding:10px 12px; }
 
 .stApp [data-testid="stCaptionContainer"] { color:var(--slate-500); }
+
+/* 페이지 최하단 제작자 표기 — 은은한 회색, 얇은 상단 구분선 */
+.rw-site-footer {
+  margin-top:18px; padding:14px 0 8px; border-top:1px solid var(--ivory-line);
+  text-align:center; font-size:12px; line-height:1.6; letter-spacing:.01em;
+  color:#8A96A6;
+}
 .stApp [data-testid="stExpander"] details { border:1px solid var(--ivory-line); border-radius:10px; background:var(--ivory-surface); }
 </style>
 """), unsafe_allow_html=True)
@@ -709,4 +716,12 @@ st.markdown(
     "데이터 출처: MFDS · MDCG(EU) · FDA(US) · MHRA(UK) · MDSAP AU · TGA(AU) · Health Canada · PMDA(JP) · ANVISA(Brazil, 영문 참고본). "
     "각 항목의 원문 링크에서 최종 확인하시기 바랍니다.</p>",
     unsafe_allow_html=True,
+)
+
+# 페이지 최하단 제작자·소유권 표기
+render_html(
+    '<div class="rw-site-footer">'
+    'Developed & Maintained by 이용진'
+    ' · 개인 개발 (사내 업무 참고용 공유)'
+    '</div>'
 )

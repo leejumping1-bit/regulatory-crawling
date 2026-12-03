@@ -34,3 +34,27 @@ def test_employee_dashboard_read_only(monkeypatch):
     app.selectbox[1].select('FDA').run()
     assert not app.exception and not app.button
     assert calls and all(method.upper() == 'GET' for method, _ in calls)
+
+
+def test_employee_footer_credits(monkeypatch):
+    """직원용 화면 최하단에 제작자·소유권 푸터가 표시된다."""
+    st.cache_data.clear()
+
+    def request(self, method, url, **kwargs):
+        response = requests.Response()
+        response.status_code = 200
+        response.encoding = 'utf-8'
+        response._content = (__import__('json').dumps(ITEMS) if url.endswith('regulations.json')
+                             else '{"status":"ok","checked_at":"2026-11-09T00:00:00+00:00"}').encode()
+        return response
+
+    monkeypatch.setattr(requests.sessions.Session, 'request', request)
+    app = AppTest.from_file(str(APP), default_timeout=30).run()
+    assert not app.exception
+    footer = [x.value for x in app.markdown if 'Developed & Maintained by' in x.value]
+    assert footer, '제작자 푸터가 렌더링되지 않았습니다.'
+    assert 'Developed & Maintained by 이용진' in footer[0]
+    assert '개인 개발 (사내 업무 참고용 공유)' in footer[0]
+    assert 'rw-site-footer' in footer[0]
+    # 푸터는 화면 맨 마지막 요소여야 한다.
+    assert 'Developed & Maintained by' in app.markdown[-1].value
