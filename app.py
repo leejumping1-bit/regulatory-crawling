@@ -189,6 +189,8 @@ html, body, [class*="css"], .stApp, .stApp p, .stApp li, .stApp button, .stApp i
 .stTabs [role="tab"][aria-selected="true"]:hover { background:#1e40af; color:#fff; border-color:#1e40af; }
 .stTabs [role="tab"]:focus-visible { outline:3px solid #60a5fa; outline-offset:2px; }
 .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display:none; }
+/* 최신 Streamlit 탭은 react-aria 선택 인디케이터로 선택 탭 아래 밑줄을 그린다 — 하늘색 하단 바와 같은 선이므로 표시하지 않는다 */
+.stTabs .react-aria-SelectionIndicator, .stTabs [class*="SelectionIndicator"] { display:none; }
 
 /* 상단 배너 — 흰 카드 + 파란 테두리 + 남색 제목 / 회색 메타 */
 .rw-topbar {

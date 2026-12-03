@@ -26,3 +26,5 @@ def test_selected_tab_has_no_sky_blue_bottom_bar(name):
     assert "inset" not in selected
     assert "#60a5fa" not in selected
     assert "border-bottom" not in selected
+    # 최신 Streamlit의 react-aria 선택 인디케이터(선택 탭 밑줄)도 숨긴다
+    assert '.stTabs [class*="SelectionIndicator"] { display:none; }' in text
