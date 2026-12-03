@@ -2,6 +2,7 @@
 첨부파일 원문 텍스트 추출
 - PDF  : pypdf
 - DOCX : python-docx
+- XLSX/XLSM : openpyxl (시트별 행·셀 단위 표)
 - HWPX : 한글 신형식(.hwpx) — 내부적으로 zip+xml 구조이므로 zipfile로 열어 텍스트 노드만 추출
 - HWP  : 구형 바이너리 포맷은 이 프로젝트 범위에서 지원하지 않음(별도 변환 필요) — 실패 시 이유를 명확히 반환
 """
@@ -21,6 +22,8 @@ def extract_text(content: bytes, filename: str) -> tuple[str, str]:
             return _extract_pdf(content)
         if lower.endswith(".docx"):
             return _extract_docx(content)
+        if lower.endswith((".xlsx", ".xlsm")):
+            return _extract_xlsx(content)
         if lower.endswith(".hwpx"):
             return _extract_hwpx(content)
         if lower.endswith(".hwp"):
@@ -56,6 +59,29 @@ def _extract_docx(content: bytes):
     full = "\n".join(paras).strip()
     if not full:
         return "", "DOCX에서 텍스트를 추출하지 못했습니다"
+    return full, "OK"
+
+
+def _extract_xlsx(content: bytes):
+    """XLSX/XLSM 표를 행 단위 텍스트로 바꾼다(MDCG 변경이력 표 등)."""
+    try:
+        from openpyxl import load_workbook
+    except ImportError:
+        return "", "openpyxl 미설치 (requirements.txt 확인)"
+    workbook = load_workbook(io.BytesIO(content), read_only=True, data_only=True)
+    lines = []
+    for sheet in workbook.worksheets:
+        lines.append(f"[시트] {sheet.title}")
+        for row in sheet.iter_rows(values_only=True):
+            cells = [str(cell).strip() for cell in row if cell is not None and str(cell).strip()]
+            if cells:
+                lines.append(" | ".join(cells))
+            if sum(len(line) for line in lines) > 200000:
+                break
+    workbook.close()
+    full = "\n".join(lines).strip()
+    if not full:
+        return "", "XLSX에서 텍스트를 추출하지 못했습니다"
     return full, "OK"
 
 

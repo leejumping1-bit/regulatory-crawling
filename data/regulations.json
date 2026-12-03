@@ -1806,8 +1806,8 @@
     "publisher": "MDCG (EU)",
     "doc_no": "Publication of COMBINE Project 2 Sponsor",
     "title": "Publication of COMBINE Project 2 Sponsors’ guide on safety reporting in combined studies",
-    "summary": "[요약 오류] PDF 원문을 확보·추출하지 못해 요약을 생성하지 않았습니다. (PDF 첨부파일을 찾지 못함)",
-    "summary_status": "pdf_unavailable",
+    "summary": "[핵심 내용] 의약품 임상시험과 의료기기 임상시험이 결합된 복합 연구의 안전성 보고에 관한 COMBINE 프로젝트 2 스폰서 가이드(2026년 9월, CTAG·MDCG 승인, V01.01)입니다. 적용 범위와 로드맵, 관련 법령·EU 가이던스, 시험계획서·IB·CIP·CPSP에 담을 안전성 보고 요건, 복합 연구에서의 중대성 정의, 시험책임자의 중대성·인과관계 평가와 보고 기한을 다룹니다.\n[확인 필요] 연구 유형별 적용 조항과 보고 기한은 가이드 본문에서 확인해야 합니다.",
+    "summary_status": "pdf_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://health.ec.europa.eu/latest-updates/publication-combine-project-2-sponsors-guide-safety-reporting-combined-studies-2026-09-11_en",
@@ -1819,7 +1819,11 @@
     "no": 180,
     "taewoong_relevant": false,
     "view_tab": "general",
-    "doc_category": "대장/참고"
+    "doc_category": "대장/참고",
+    "summary_source": {
+      "type": "official_document_excerpt",
+      "url": "https://health.ec.europa.eu/latest-updates/publication-combine-project-2-sponsors-guide-safety-reporting-combined-studies-2026-09-11_en"
+    }
   },
   {
     "search_month": "2026-09",
@@ -3012,8 +3016,8 @@
     "publisher": "MDCG (EU)",
     "doc_no": "Updated list of notified bodies’ standar",
     "title": "Updated list of notified bodies’ standard fees",
-    "summary": "[요약 오류] PDF 원문을 확보·추출하지 못해 요약을 생성하지 않았습니다. (PDF 첨부파일을 찾지 못함)",
-    "summary_status": "pdf_unavailable",
+    "summary": "[핵심 내용] MDR·IVDR 관련 서비스에 대해 통지기관이 공개한 표준 수수료 목록 링크 모음(2026년 7월 13일 갱신)입니다. Table 1(MDR)과 Table 2(IVDR)로 통지기관 번호·기관명·국가·수수료 안내 링크를 제공합니다.\n[확인 필요] 실제 적용 수수료는 각 통지기관의 최신 가격표에서 확인해야 합니다.",
+    "summary_status": "pdf_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://health.ec.europa.eu/latest-updates/updated-list-notified-bodies-standard-fees-2026-07-13_en",
@@ -3072,8 +3076,8 @@
     "publisher": "MDCG (EU)",
     "doc_no": "June 2026 updated information on the app",
     "title": "June 2026 updated information on the applications for designation as a notified body - Overview of CABs/NBs at each stage of the designation process",
-    "summary": "[요약 오류] PDF 원문을 확보·추출하지 못해 요약을 생성하지 않았습니다. (PDF 첨부파일을 찾지 못함)",
-    "summary_status": "pdf_unavailable",
+    "summary": "[핵심 내용] 2026년 6월 30일 기준, 통지기관 지정 절차의 단계별 CAB/NB 현황 개요입니다. MDR 신청 67건(영국·스위스 및 철회 포함), IVDR 신청 25건이 접수되었고, 예비평가보고서(PAR)는 MDR 65건·IVDR 22건이 접수되었습니다. 최종 단계에서는 JAT CAPA 계획 검토·DA 최종보고서·JAT 최종의견·MDCG 권고·NANDO 지정이 모두 MDR 52건, IVDR 19건으로 집계되었습니다.",
+    "summary_status": "pdf_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://health.ec.europa.eu/latest-updates/june-2026-updated-information-applications-designation-notified-body-overview-cabsnbs-each-stage-2026-07-01_en",
@@ -3920,8 +3924,8 @@
     "publisher": "MDCG (EU)",
     "doc_no": "New guidance document on the “EU REP” sy",
     "title": "New guidance document on the “EU REP” symbol for authorised representatives",
-    "summary": "[요약 오류] PDF 원문을 확보·추출하지 못해 요약을 생성하지 않았습니다. (PDF 첨부파일을 찾지 못함)",
-    "summary_status": "pdf_unavailable",
+    "summary": "[핵심 내용] EN ISO 15223-1:2021 개정(Amendment 1:2025)에 따라 승인된 대리인 표시가 'EC REP'에서 'EU REP'로 바뀌는 내용을 설명하는 MDCG 2021-5 rev.1 부록(2026년 6월)입니다. 개정 표준은 2026년 6월 17일 EU 관보에 게재되었고, 2031년 6월 17일까지 5년간 두 심볼을 모두 사용할 수 있습니다.\n[주요 내용]\n  - 새 표준은 국가·관할 구역별 대리인을 위한 일반 심볼 'XX REP'를 도입했고, EU 대리인은 'XX'를 'EU'로 표기합니다.\n  - 심볼 변경은 용어상 변경으로 기기의 안전성·성능, 대리인의 역할·책임·법적 의무에는 영향이 없으며, 라벨 변경에 통지기관의 사전 승인이 필요하지 않습니다.\n  - 전환 기간에는 포장 단계별로 'EC REP'과 'EU REP' 중 하나 또는 둘 다 사용할 수 있습니다.\n[확인 필요] 2031년 6월 17일 이후에는 개정 표준만 적용되므로 라벨·포장 변경 일정을 계획해야 합니다.",
+    "summary_status": "pdf_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en#sec17",
@@ -3933,7 +3937,19 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 121
+    "no": 121,
+    "summary_source": {
+      "type": "official_document_excerpt",
+      "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en#sec17"
+    },
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:19:19+00:00",
+    "summary_pinned_note": "추출 불가로 비어 있던 원문을 확인해 한국어 요약으로 보완(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-06-17"
   },
   {
     "search_month": "2026-06",
@@ -4580,8 +4596,8 @@
     "publisher": "MDCG (EU)",
     "doc_no": "MDCG 2026-4",
     "title": "New MDCG 2026-4 Position Paper: MDCG Position Paper: Management of SS(C)P in EUDAMED after mandatory use",
-    "summary": "[요약 오류] PDF 원문을 확보·추출하지 못해 요약을 생성하지 않았습니다. (PDF 첨부파일을 찾지 못함)",
-    "summary_status": "pdf_unavailable",
+    "summary": "[핵심 내용] EUDAMED에서 SS(C)P(의료기기 안전성·임상성능 요약, IVD 안전성·성능 요약) 관리 방식을 정한 MDCG 2026-4 rev.1 포지션 페이퍼(2026년 10월)입니다. 현재는 인증서 정보 등록 시 통지기관이 SS(C)P를 업로드하지만, MDCG 2019-9 rev.1 개정으로 제조업체가 master 버전과 번역본을 EUDAMED에 업로드하는 방식으로 바뀝니다. 제조업체는 통지기관이 인증 과정에서 검증한 SS(C)P를 업로드해야 하고, 통지기관은 인증서 등록·연결 시 검증된 SS(C)P에 해당하는 Basic UDI-DI를 표시합니다. EUDAMED 의무 사용 이후 전환 기간을 두고 적용됩니다.\n[제조업체 의무] 개정 지침 시행 후 SSCP(및 IVD SSP) 업로드 주체가 제조업체로 바뀌므로, 통지기관이 검증한 버전과 번역본을 EUDAMED에 업로드할 책임이 제조업체에 있습니다.\n[확인 필요] 전환 기간과 EUDAMED 기능 제공 시점은 후속 공지에서 확인해야 합니다.",
+    "summary_status": "pdf_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en#mdcg-2026-4",
@@ -4593,7 +4609,11 @@
     "no": 100,
     "taewoong_relevant": true,
     "view_tab": "taewoong",
-    "doc_category": "수평규격/QMS"
+    "doc_category": "수평규격/QMS",
+    "summary_source": {
+      "type": "official_document_excerpt",
+      "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en#mdcg-2026-4"
+    }
   },
   {
     "search_month": "2026-06",
@@ -4958,7 +4978,7 @@
     "publisher": "MDCG (EU)",
     "doc_no": "Update - Notified bodies survey on certi",
     "title": "Update - Notified bodies survey on certifications and applications (8 May 2026)",
-    "summary": "[요약 오류] 원문(PDF) 확보·추출 전 생성된 요약이어서 폐기했습니다. 다음 수집에서 공식 PDF를 확보한 뒤 다시 요약해야 합니다.",
+    "summary": "[핵심 내용] EU 시장 의료기기 공급 모니터링을 위한 제20차 통지기관 설문 결과(데이터 기준일 2026년 2월 28일, 2026년 7월 2일 발표)입니다. MDR/IVDR로 지정된 53개 통지기관이 모두 참여했으며(응답률 100%), 의료기기와 체외진단기기 각각의 인증·신청 현황을 정리했습니다.\n[확인 필요] 세부 수치는 발표 자료와 대시보드에서 확인해야 하며, 대시보드가 최신 정보를 반영합니다.",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://health.ec.europa.eu/latest-updates/update-notified-bodies-survey-certifications-and-applications-8-may-2026-2026-05-08_en",
@@ -4968,7 +4988,7 @@
       "diff_html": "<div class=\"diff-del\">3 JULY 2026 md_nb_survey_certifications_applications_en.pdf English (1.17 MB - PDF) Download Publication date 8 May 2026 Author Directorate-General for Health and Food Safety</div>\n<div class=\"diff-add\">Update - Notified bodies survey on certifications and applications (8 May 2026)</div>"
     },
     "no": 90,
-    "summary_status": "source_unavailable_legacy",
+    "summary_status": "pdf_extracted",
     "date_precision": "day",
     "taewoong_relevant": false,
     "view_tab": "general",
@@ -5454,8 +5474,8 @@
     "publisher": "MDCG (EU)",
     "doc_no": "Update – Documents on European Medical D",
     "title": "Update – Documents on European Medical Device Nomenclature (EMDN)",
-    "summary": "[요약 오류] PDF 원문을 확보·추출하지 못해 요약을 생성하지 않았습니다. (PDF 첨부파일을 찾지 못함)",
-    "summary_status": "pdf_unavailable",
+    "summary": "[핵심 내용] EMDN(European Medical Device Nomenclature) 관련 문서가 2026년 4월 갱신되었습니다. MDCG 2026-3(2026 EMDN 버전 이력), MDCG 2026-2(2025-2026 연간 개정 변경 이력), MDCG 2026-1(2025년 EMDN 제출 및 연간 개정 결과 요약)이 모두 2026년 4월 공개되었습니다.\n[확인 필요] EMDN은 EUDAMED 등록에 쓰는 명명법이므로, 자사 제품 코드에 영향이 있는지 각 문서에서 확인해야 합니다.",
+    "summary_status": "web_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en#sec8",
@@ -5467,7 +5487,19 @@
     "taewoong_relevant": false,
     "view_tab": "general",
     "doc_category": "대장/참고",
-    "no": 73
+    "no": 73,
+    "summary_source": {
+      "type": "official_document_excerpt",
+      "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en#sec8"
+    },
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:19:19+00:00",
+    "summary_pinned_note": "추출 불가로 비어 있던 원문을 확인해 한국어 요약으로 보완(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-04-22"
   },
   {
     "search_month": "2026-04",
@@ -5899,8 +5931,8 @@
     "publisher": "MDCG (EU)",
     "doc_no": "MDCG 2026-3",
     "title": "New MDCG 2026-3: 2026 EMDN Version History",
-    "summary": "[요약 오류] PDF 원문을 확보·추출하지 못해 요약을 생성하지 않았습니다. (일치 첨부파일 추출 실패: 지원하지 않는 파일 형식: mdcg_2026-3_en.xlsx)",
-    "summary_status": "pdf_unavailable",
+    "summary": "[핵심 내용] EMDN 2026 버전(v.2026)의 전체 코드 이력표(MDCG 2026-3, 2026년 4월)입니다. 코드별 계층, 활성/비활성 상태, v.2026 코드·용어, v.2025·v.2024 용어, 도입 릴리스와 마지막 갱신 릴리스, 릴리스별 변경 유형을 함께 제공합니다. 현재 릴리스는 v.2026이고 이전 릴리스는 v.2024·v.2025입니다.\n[확인 필요] 제품에 사용하는 코드의 용어 변경·비활성화 여부는 표에서 코드 단위로 확인해야 합니다.",
+    "summary_status": "source_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en#mdcg-2026-3",
@@ -5912,7 +5944,19 @@
     "taewoong_relevant": false,
     "view_tab": "general",
     "doc_category": "대장/참고",
-    "no": 61
+    "no": 61,
+    "summary_source": {
+      "type": "official_document_excerpt",
+      "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en#mdcg-2026-3"
+    },
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:19:19+00:00",
+    "summary_pinned_note": "추출 불가로 비어 있던 원문을 확인해 한국어 요약으로 보완(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-04"
   },
   {
     "search_month": "2026-04",
@@ -5922,8 +5966,8 @@
     "publisher": "MDCG (EU)",
     "doc_no": "MDCG 2026-2",
     "title": "New MDCG 2026-2: 2025-2026 Annual Revision Change Log",
-    "summary": "[요약 오류] PDF 원문을 확보·추출하지 못해 요약을 생성하지 않았습니다. (일치 첨부파일 추출 실패: 지원하지 않는 파일 형식: mdcg_2026-2_en.xlsx)",
-    "summary_status": "pdf_unavailable",
+    "summary": "[핵심 내용] EMDN 2025년 연간 개정의 변경 이력(MDCG 2026-2, 2026년 4월)입니다. v.2025에서 v.2026으로 넘어가며 신규 코드 삽입 74건, 용어 수정 48건, 삭제 12건 등이 있었고, 범주·코드·v.2026 용어·변경 유형·v.2025 용어를 표로 정리했습니다. EMDN 릴리스 명명이 연속 번호(v.3) 대신 발행 연도(v.2026) 기준으로 바뀌었습니다.\n[확인 필요] 자사 제품에 사용하는 EMDN 코드의 삽입·수정·삭제 여부를 코드 단위로 확인해야 합니다.",
+    "summary_status": "source_extracted",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en#mdcg-2026-2",
@@ -5935,7 +5979,19 @@
     "taewoong_relevant": true,
     "view_tab": "taewoong",
     "doc_category": "수평규격/QMS",
-    "no": 60
+    "no": 60,
+    "summary_source": {
+      "type": "official_document_excerpt",
+      "url": "https://health.ec.europa.eu/medical-devices-sector/new-regulations/guidance-mdcg-endorsed-documents-and-other-guidance_en#mdcg-2026-2"
+    },
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:19:19+00:00",
+    "summary_pinned_note": "추출 불가로 비어 있던 원문을 확인해 한국어 요약으로 보완(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-04"
   },
   {
     "search_month": "2026-04",

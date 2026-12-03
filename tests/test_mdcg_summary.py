@@ -1,4 +1,5 @@
 from collectors import mdcg
+from collectors.file_extract import extract_text
 from collectors.summarizer import summarize
 
 
@@ -15,6 +16,26 @@ def test_mdcg_detail_text_excludes_styles_scripts_and_jsonld():
     assert "bad-css" not in text
     assert "fake" not in text
     assert "Navigation" not in text
+
+
+def test_xlsx_attachment_is_extracted_as_table_text():
+    """MDCG 2026-2/3처럼 XLSX로만 제공되는 첨부도 요약 근거로 쓸 수 있어야 한다."""
+    import io
+    from openpyxl import Workbook
+
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "2026 VERSION HISTORY"
+    sheet.append(["CODE", "TERM", "LEVEL"])
+    sheet.append(["A0101", "NEEDLES", 3])
+    buffer = io.BytesIO()
+    workbook.save(buffer)
+
+    text, status = extract_text(buffer.getvalue(), "mdcg_2026-3_en.xlsx")
+
+    assert status == "OK"
+    assert "[시트] 2026 VERSION HISTORY" in text
+    assert "A0101 | NEEDLES | 3" in text
 
 
 def test_rule_summary_is_korean_and_detailed():
