@@ -34,14 +34,16 @@ def display_no(item):
 
 
 def sort_for_ledger(data):
-    """Order the ledger by the canonical ``no`` so numbering reads 1, 2, 3, ...
+    """Order the ledger by the canonical ``no``, highest first.
 
+    ``no`` 는 대장 맨 아래가 1번이고 위로 갈수록 커지므로, 내림차순으로 놓으면
+    최신 문서가 맨 위에 온다. 번호는 고정이므로 이 순서가 곧 문서가 들어온 순서다.
     Rows without a numeric ``no`` keep their relative order at the end instead
     of breaking the sort.
     """
     items = list(data)
     return sorted(items, key=lambda item: (display_no(item) is None,
-                                           display_no(item) or 0))
+                                           -(display_no(item) or 0)))
 
 
 def filter_by_tab(data, tab):
@@ -49,9 +51,10 @@ def filter_by_tab(data, tab):
 
     ``태웅메디칼`` keeps only the items classified for Taewoong Medical.
     ``종합 (태웅 외 제품 포함)`` is the master ledger: it contains **all**
-    collected items (Taewoong included) so the tab reads 1..N continuously, in
-    the canonical ``no`` order that the detail selector and Excel export use.
-    2026년 이전 발표·상시 문서는 그 순서 뒤, 즉 대장 하단에 모아 표시한다.
+    collected items (Taewoong included) so the ``no`` runs continuously up to
+    the newest document, in the canonical order that the detail selector and
+    Excel export use.  2026년 이전 발표·상시 문서는 그 순서 뒤, 즉 대장 하단에
+    모아 표시한다.
     """
     if tab == VIEW_GENERAL:
         return sort_ledger_for_display(data)
@@ -198,18 +201,20 @@ def ledger_update_date(item):
 
 
 def sort_ledger_for_display(data):
-    """Order a ledger view: 2026+ notices by ``no``, standing documents last.
+    """Order a ledger view: newest notice on top, standing documents last.
 
-    2026년 이전 발표·상시 문서는 대장 하단에 모은다. 그 안에서는 개정·
-    업데이트일이 최신인 문서가 먼저 오고, 업데이트일이 없는 문서는 ``no``
-    순서대로 뒤에 붙는다.
+    ``no`` 는 맨 아래가 1번이므로 2026년 이후 공고는 번호 내림차순(최신 먼저)
+    으로 놓는다. 2026년 이전 발표·상시 문서는 그 아래에 모아, 그 안에서는
+    개정·업데이트일이 최신인 문서가 먼저 오고 업데이트일이 없는 문서는
+    ``no`` 가 큰(나중에 들어온) 문서부터 뒤에 붙는다.
     """
     items = list(data)
     notices = [item for item in items if not is_standing_or_pre_2026(item)]
-    standing = sort_for_ledger(item for item in items if is_standing_or_pre_2026(item))
+    standing = [item for item in items if is_standing_or_pre_2026(item)]
     standing = sorted(standing,
                       key=lambda item: (ledger_update_date(item) != "-",
-                                        ledger_update_date(item)),
+                                        ledger_update_date(item),
+                                        display_no(item) or 0),
                       reverse=True)
     return sort_for_ledger(notices) + standing
 

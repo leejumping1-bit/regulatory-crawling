@@ -20,8 +20,9 @@ def test_filtered_export_and_evidence_without_mutations(monkeypatch):
     ledger = ROOT / 'data/regulations.json'
     before = ledger.read_bytes()
     items = [
-        dict(no=1, title='FDA guidance', publisher='FDA', search_month='2026-01', summary='한국어 요약', revision_evidence={'status': 'discovery_incomplete'}),
-        dict(no=2, title='MHRA guidance', publisher='MHRA', search_month='2026-02', summary='다른 요약'),
+        # 대장 맨 아래가 1번이므로 최신 문서(FDA)가 더 큰 번호를 갖고 맨 위에 온다.
+        dict(no=2, title='FDA guidance', publisher='FDA', search_month='2026-02', publish_date='2026-02-10', summary='한국어 요약', revision_evidence={'status': 'discovery_incomplete'}),
+        dict(no=1, title='MHRA guidance', publisher='MHRA', search_month='2026-01', publish_date='2026-01-10', summary='다른 요약'),
     ]
     calls = []
     def request(self, method, url, **kwargs):

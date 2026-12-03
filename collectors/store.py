@@ -72,6 +72,51 @@ def load_remote_regulations(url, timeout=15):
     return payload
 
 
+def _int_no(item):
+    """Return the item's stored ledger number as a positive int, or None."""
+    try:
+        value = int(item.get("no"))
+    except (TypeError, ValueError):
+        return None
+    return value if value > 0 else None
+
+
+def _document_order_date(item):
+    """Date that decides the order of newly numbered documents."""
+    return item.get("change_date") or item.get("revision_date") or item.get("publish_date") or ""
+
+
+def assign_document_numbers(items):
+    """Give each item a fixed ledger number: bottom row 1, newest highest.
+
+    사용자 규칙: 대장 맨 아래가 1번이고 위로 갈수록 번호가 커진다. 문서가 새로
+    들어와도 기존 항목의 ``no`` 는 다시 매기지 않고, 새 항목만 ``max(기존 no)+1``
+    부터 받는다. 여러 건이 한 번에 들어오면 오래된 날짜순으로 +1씩 올려 가장
+    최신 문서가 가장 큰 번호가 된다. 그래야 "어제 47번 문서"가 오늘도 47번으로
+    불리고, 내림차순처럼 매번 전체 번호를 다시 붙이는 일이 없다.
+
+    번호가 없거나 다른 항목과 겹치는 항목만 새 번호를 받는다(겹치면 먼저 온
+    항목의 번호를 남긴다).
+    """
+    items = list(items)
+    used = set()
+    pending = []
+    for index, item in enumerate(items):
+        value = _int_no(item)
+        if value is None or value in used:
+            pending.append(index)
+            continue
+        used.add(value)
+    next_no = max(used, default=0) + 1
+    # 날짜가 없는 문서는 날짜 있는 문서 뒤에 붙여 가장 큰 번호를 받게 한다.
+    pending.sort(key=lambda index: (_document_order_date(items[index]) == "",
+                                    _document_order_date(items[index])))
+    for index in pending:
+        items[index]["no"] = next_no
+        next_no += 1
+    return items
+
+
 def save_regulations(items):
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     # 탭 구분(태웅메디칼/종합)과 문서 분류는 저장 시점에 항상 다시 계산한다.
@@ -79,10 +124,10 @@ def save_regulations(items):
     # 자동으로 태깅되도록 한다.
     for item in items:
         apply_classification(item)
-    # 정렬은 변경 이벤트일·개정일을 우선하되 원래 고시일 필드는 덮어쓰지 않는다.
+    # 번호는 고정한다: 기존 항목은 그대로, 새 항목만 max+1.
+    items = assign_document_numbers(items)
+    # 파일은 최신 문서가 앞에 오도록 저장한다(번호는 이 파일 순서와 무관하게 고정).
     items = sorted(items, key=lambda x: (x.get("change_date") or x.get("revision_date") or x.get("publish_date") or ""), reverse=True)
-    for idx, it in enumerate(items, start=1):
-        it["no"] = idx
     # Write beside the target and replace it atomically. A reader can then see
     # either the old complete JSON or the new complete JSON, never half of one.
     fd, temp_path = tempfile.mkstemp(
@@ -209,7 +254,14 @@ def upsert_regulations(new_items):
         key = f"{it.get('publisher')}::{it.get('doc_no')}"
         previous = by_key.get(key)
         retained = _retain_failed_collection(previous, it)
-        by_key[key] = _apply_summary_pin(previous, retained)
+        merged = _apply_summary_pin(previous, retained)
+        # 번호는 대장이 처음 준 값을 그대로 유지한다. 재수집으로 들어온 항목은
+        # 번호를 들고 오지 않으므로, 여기서 되돌려 놓지 않으면 매일 수집할 때마다
+        # 모든 문서가 새 번호를 받는다.
+        previous_no = _int_no(previous) if isinstance(previous, dict) else None
+        if previous_no is not None:
+            merged["no"] = previous_no
+        by_key[key] = merged
     items = list(by_key.values())
     # MDCG는 같은 게시물이 전용 피드와 일반 피드에서 동시에 발견될 수 있다.
     # 같은 제목·URL이면 MDCG 번호가 있는 항목을 남기고 번호 없는 중복은 제거한다.

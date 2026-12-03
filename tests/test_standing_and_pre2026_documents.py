@@ -174,7 +174,8 @@ def test_whole_ledger_puts_standing_documents_below_every_2026_notice():
     assert flags == sorted(flags)  # False(2026 공고) 먼저, True(이전 발표·상시) 뒤
     assert len(ordered) == len(REAL)
     notices = [item for item in ordered if not is_standing_or_pre_2026(item)]
-    assert [item['no'] for item in notices] == sorted(item['no'] for item in notices)
+    # 대장 맨 아래가 1번이므로 최신 공고(가장 큰 번호)가 맨 위, 번호는 내림차순.
+    assert [item['no'] for item in notices] == sorted((item['no'] for item in notices), reverse=True)
 
 
 def test_bottom_rows_are_ordered_by_update_date_then_number():
@@ -184,7 +185,7 @@ def test_bottom_rows_are_ordered_by_update_date_then_number():
     first_undated = next(index for index, item in enumerate(bottom) if ledger_update_date(item) == '-')
     assert all(ledger_update_date(item) == '-' for item in bottom[first_undated:])
     undated_numbers = [item['no'] for item in bottom[first_undated:]]
-    assert undated_numbers == sorted(undated_numbers)
+    assert undated_numbers == sorted(undated_numbers, reverse=True)
 
 
 def test_general_tab_keeps_the_bottom_block():
@@ -194,17 +195,18 @@ def test_general_tab_keeps_the_bottom_block():
 
 # ---------------------------------------------------------------- rendered apps
 
+# 번호는 대장 맨 아래(가장 오래된/상시)가 1번이고 위로 갈수록 커진다.
 APP_ITEMS = [
-    dict(no=1, title='2026 MHRA notice', publisher='MHRA (UK)', search_month='2026-10',
+    dict(no=4, title='2026 MHRA notice', publisher='MHRA (UK)', search_month='2026-10',
          publish_date='2026-10-01', summary='새 공고 요약', url='https://example.org/new',
          view_tab='taewoong', doc_category='수평규격/QMS'),
-    dict(no=2, title='2013 MHRA page', publisher='MHRA (UK)', search_month='2026-10',
+    dict(no=3, title='2013 MHRA page', publisher='MHRA (UK)', search_month='2026-10',
          publish_date='2013-08-16', change_date='2026-10-16', summary='갱신된 기존 페이지',
          url='https://example.org/old', view_tab='taewoong', doc_category='수평규격/QMS'),
-    dict(no=3, title='PMDA standing reference', publisher='PMDA (Japan)', search_month='상시',
+    dict(no=2, title='PMDA standing reference', publisher='PMDA (Japan)', search_month='상시',
          summary='상시 참고문서', url='https://example.org/pmda',
          view_tab='general', doc_category='대장/참고'),
-    dict(no=4, title='FDA standing regulation', publisher='FDA (US)', search_month='2026-02',
+    dict(no=1, title='FDA standing regulation', publisher='FDA (US)', search_month='2026-02',
          publish_date='', summary='발표일 없는 규정', url='https://example.org/fda',
          view_tab='general', doc_category='대장/참고'),
 ]
@@ -235,7 +237,8 @@ def test_rendered_ledger_hides_pre_2026_dates_and_stands_the_rows_at_the_bottom(
     ledger = next(m.value for m in app.markdown
                   if '<table class="reg-table">' in m.value and 'PMDA standing reference' in m.value)
     rows = _rows(ledger)
-    assert [row[0] for row in rows] == ['1', '2', '3', '4']
+    # 최신 공고가 맨 위(4번), 대장 맨 아래가 1번.
+    assert [row[0] for row in rows] == ['4', '3', '2', '1']
     assert rows[0][1] == '2026-10-01' and rows[0][2] == '-'
     # 2013년 발표 페이지: 고시일 없이 개정일만, 2026년 공고 다음(하단).
     assert rows[1][1] == '-' and rows[1][2] == '2026-10-16'
@@ -249,7 +252,7 @@ def test_rendered_ledger_hides_pre_2026_dates_and_stands_the_rows_at_the_bottom(
     app.selectbox[0].select('2026-10').run()
     assert not app.exception
     ledger = next(m.value for m in app.markdown if '<table class="reg-table">' in m.value)
-    assert [row[0] for row in _rows(ledger)] == ['1']
+    assert [row[0] for row in _rows(ledger)] == ['4']
     report = next(m.value for m in app.markdown if 'class="monthly-report"' in m.value)
     assert report.count('<tr class="monthly-row">') == 1
     assert '2013 MHRA page' not in '\n'.join(m.value for m in app.markdown)

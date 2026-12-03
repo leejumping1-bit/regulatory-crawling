@@ -1,4 +1,4 @@
-"""The 종합 tab is the master ledger: every item, numbered 1..N in No. order."""
+"""The 종합 tab is the master ledger: every item, newest document (highest No.) first."""
 import json
 import re
 from pathlib import Path
@@ -12,7 +12,8 @@ from app_logic import filter_by_tab, sort_for_ledger, tab_counts
 from collectors.applicability import VIEW_GENERAL, VIEW_TAEWOONG
 
 ROOT = Path(__file__).resolve().parents[1]
-# Non-contiguous ledger numbers: the tab must keep the canonical No. and order.
+# Non-contiguous ledger numbers: the tab must keep the canonical No. and its
+# descending (newest first) ledger order.
 ITEMS = [
     dict(no=9, title='General reference list', publisher='FDA (US)', search_month='2026-02',
          summary='Gamma summary', url='https://example.org/c',
@@ -32,14 +33,15 @@ PANELS = ['01. 월별 업데이트 요약 보고서', '02. 국내외 규격 및 
 
 def test_general_tab_selection_contains_every_item_in_no_order():
     selection = filter_by_tab(ITEMS, VIEW_GENERAL)
-    assert [item['no'] for item in selection] == [3, 9, 21]
+    # 대장 맨 아래가 1번이므로 최신(가장 큰 번호) 문서가 맨 위에 온다.
+    assert [item['no'] for item in selection] == [21, 9, 3]
     assert len(selection) == len(ITEMS)
     assert tab_counts(ITEMS) == {VIEW_TAEWOONG: 1, VIEW_GENERAL: 3}
 
 
 def test_sort_for_ledger_keeps_rows_without_numbers_last():
     rows = [dict(no=None, title='missing'), dict(no=2, title='two'), dict(no=1, title='one')]
-    assert [row['title'] for row in sort_for_ledger(rows)] == ['one', 'two', 'missing']
+    assert [row['title'] for row in sort_for_ledger(rows)] == ['two', 'one', 'missing']
 
 
 def _run(monkeypatch, filename='app.py'):
@@ -70,15 +72,15 @@ def test_general_tab_counts_all_items_and_lists_them_in_order(monkeypatch, filen
     assert 'Endoscopic stent guidance' in general_ledger
     assert 'General reference list' in general_ledger
     assert 'In vitro diagnostic regulation' in general_ledger
-    # No. cells keep the canonical ledger numbers, ascending, without rewriting them.
+    # No. cells keep the canonical ledger numbers, descending, without rewriting them.
     numbers = [int(value) for value in re.findall(r'<td>(\d+)</td>', general_ledger)]
-    assert numbers[:3] == [3, 9, 21]
+    assert numbers[:3] == [21, 9, 3]
 
     details = app.tabs[7]
     options = list(details.selectbox[0].options)
     assert len(options) == 3
-    assert options[0].startswith('No. 3') and options[1].startswith('No. 9')
-    assert details.selectbox[0].value == 3
+    assert options[0].startswith('No. 21') and options[1].startswith('No. 9')
+    assert details.selectbox[0].value == 21
 
 
 @pytest.mark.parametrize('filename', ['app.py', 'employee_app.py'])

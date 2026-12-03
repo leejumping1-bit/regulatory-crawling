@@ -687,7 +687,7 @@ with taewoong_tab:
     st.caption("문서 분류: " + " · ".join(f"{name} {count}건" for name, count in sorted(counts.items(), key=lambda x: -x[1])))
     render_tab_panels(
         "taewoong", taewoong_items,
-        number_note="No.는 종합 탭 전체 대장 기준 번호입니다. 태웅메디칼 항목만 표시하므로 번호 사이에 빈 구간이 있습니다.",
+        number_note="No.는 종합 탭 전체 대장 기준 번호입니다. 태웅메디칼 항목만 표시하므로 번호 사이에 빈 구간이 있습니다. 대장 맨 아래 문서가 1번이고 위로 갈수록 커지며, 새 문서가 들어와도 기존 번호는 바뀌지 않고 가장 큰 번호가 붙습니다.",
     )
 
 with general_tab:
@@ -696,11 +696,11 @@ with general_tab:
     render_html(
         '<div class="rw-panel-head"><h2>종합 <span class="rw-subtle">— 태웅메디칼 포함 전체 보관</span></h2></div>'
     )
-    st.caption("태웅메디칼 적용 항목을 포함해 수집한 전체 자료를 No. 순서대로 보관합니다. 체외진단(IVDR) 전용 자료, 태웅 제품 키워드와 무관한 FDA 개별 품목 분류·면제, 예외사용 승인 대장 등 참고 목록도 여기에 함께 표시합니다.")
+    st.caption("태웅메디칼 적용 항목을 포함해 수집한 전체 자료를 No. 순서대로 보관합니다(맨 아래가 1번). 체외진단(IVDR) 전용 자료, 태웅 제품 키워드와 무관한 FDA 개별 품목 분류·면제, 예외사용 승인 대장 등 참고 목록도 여기에 함께 표시합니다.")
     st.caption("문서 분류: " + " · ".join(f"{name} {count}건" for name, count in sorted(counts.items(), key=lambda x: -x[1])))
     render_tab_panels(
         "general", general_items,
-        number_note="태웅메디칼 항목까지 포함한 전체 대장을 No. 순서대로 표시합니다. 조회 월·발행처 필터를 적용하면 조건에 맞는 번호만 남고, No.는 전체 대장 기준 번호입니다.",
+        number_note="태웅메디칼 항목까지 포함한 전체 대장을 No. 내림차순으로 표시합니다. 대장 맨 아래가 1번이고 위로 갈수록 커지며, 새 문서가 들어와도 기존 번호는 그대로 두고 가장 큰 번호만 붙습니다. 조회 월·발행처 필터를 적용하면 조건에 맞는 번호만 남고, No.는 전체 대장 기준 번호입니다.",
     )
 
 
