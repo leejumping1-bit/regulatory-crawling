@@ -20,7 +20,7 @@ VIEW_GENERAL = "general"
 
 TAB_LABELS = {
     VIEW_TAEWOONG: "태웅메디칼",
-    VIEW_GENERAL: "종합 (체외진단의료기기 포함)",
+    VIEW_GENERAL: "종합 (태웅 외 제품 포함)",
 }
 
 # 수평규격/QMS · 개별품목 · 시험·표준 · 대장/참고

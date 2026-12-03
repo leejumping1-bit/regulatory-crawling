@@ -48,7 +48,7 @@ def filter_by_tab(data, tab):
     """Return the items shown in the given top-level tab, ledger-ordered.
 
     ``태웅메디칼`` keeps only the items classified for Taewoong Medical.
-    ``종합 (체외진단의료기기 포함)`` is the master ledger: it contains **all**
+    ``종합 (태웅 외 제품 포함)`` is the master ledger: it contains **all**
     collected items (Taewoong included) so the tab reads 1..N continuously, in
     the canonical ``no`` order that the detail selector and Excel export use.
     2026년 이전 발표·상시 문서는 그 순서 뒤, 즉 대장 하단에 모아 표시한다.

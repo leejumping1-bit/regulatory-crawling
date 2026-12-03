@@ -14,7 +14,7 @@ ITEMS = [
          revision_evidence={'status': 'discovery_incomplete'}, view_tab='taewoong', doc_category='수평규격/QMS'),
 ]
 LABELS = ['01. 월별 업데이트 요약 보고서', '02. 국내외 규격 및 가이던스 검토대장', '03. 업데이트 내용 요약 및 개정이력']
-TOP_LABELS = ['태웅메디칼 (2건)', '종합 (체외진단의료기기 포함) (2건)']
+TOP_LABELS = ['태웅메디칼 (2건)', '종합 (태웅 외 제품 포함) (2건)']
 
 
 def test_tabs_contain_separate_filtered_panels_and_selection(monkeypatch):

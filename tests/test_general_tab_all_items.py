@@ -63,7 +63,7 @@ def test_general_tab_counts_all_items_and_lists_them_in_order(monkeypatch, filen
     labels = [tab.label for tab in app.tabs]
     assert labels[0] == '태웅메디칼 (1건)'
     assert labels[1:4] == PANELS
-    assert labels[4] == '종합 (체외진단의료기기 포함) (3건)'
+    assert labels[4] == '종합 (태웅 외 제품 포함) (3건)'
     assert labels[5:] == PANELS
 
     general_ledger = '\n'.join(m.value for m in app.tabs[6].markdown)

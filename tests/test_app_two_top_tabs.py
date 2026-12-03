@@ -41,10 +41,10 @@ def test_app_has_two_top_level_tabs_each_with_the_three_panels(monkeypatch):
     labels = [tab.label for tab in app.tabs]
     assert labels[0].startswith('태웅메디칼')
     assert labels[1:4] == PANELS
-    assert labels[4].startswith('종합 (체외진단의료기기 포함)')
+    assert labels[4].startswith('종합 (태웅 외 제품 포함)')
     assert labels[5:] == PANELS
     assert '태웅메디칼 (1건)' == labels[0]
-    assert labels[4] == '종합 (체외진단의료기기 포함) (2건)'
+    assert labels[4] == '종합 (태웅 외 제품 포함) (2건)'
 
 
 def test_general_tab_includes_taewoong_items_too(monkeypatch):
@@ -75,7 +75,7 @@ def test_employee_app_has_the_same_two_top_level_tabs(monkeypatch):
     labels = [tab.label for tab in app.tabs]
     assert labels[0] == '태웅메디칼 (1건)'
     assert labels[1:4] == PANELS
-    assert labels[4] == '종합 (체외진단의료기기 포함) (2건)'
+    assert labels[4] == '종합 (태웅 외 제품 포함) (2건)'
     assert labels[5:] == PANELS
 
 
