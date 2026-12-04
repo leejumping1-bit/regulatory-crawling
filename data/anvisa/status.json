@@ -1,9 +1,6 @@
 {
   "schema_version": 1,
-  "status": "ok",
-  "outcome": "unchanged",
-  "checked_at": "2026-12-04T12:24:02.019463+00:00",
-  "pdf_sha256": "3413e06a5ac867b2d0f986a035c93e1a5e89e28a7aa3aeb22e297fe97c58e34c",
-  "pdf_bytes_changed": false,
-  "url": "https://www.gov.br/anvisa/en/rules-and-regulations/arquivos/rdc-751_2022.pdf/@@download/file"
+  "status": "error",
+  "checked_at": "2026-12-04T16:25:02.584537+00:00",
+  "error": "official reference discovery failed; manual review required: untrusted source or redirect"
 }
