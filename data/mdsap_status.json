@@ -1,9 +1,1 @@
-{
-  "status": "ok",
-  "checked_at": "2026-12-08T09:15:15.246904+00:00",
-  "sources": {
-    "p0002": "ok",
-    "documents_rss": "ok",
-    "news_rss": "ok"
-  }
-}
+{"status": "ok", "checked_at": "2026-12-09T08:50:53.931339+00:00", "sources": {"p0002": "ok", "documents_rss": "ok", "news_rss": "ok"}}
