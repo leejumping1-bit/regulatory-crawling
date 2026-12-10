@@ -1,6 +1,155 @@
 [
   {
     "search_month": "2026-12",
+    "publish_date": "2014-12-18",
+    "change_date": "2026-12-10",
+    "source_updated_date": "2026-12-10",
+    "collected_date": "2026-12-10",
+    "effective_date": null,
+    "publisher": "MHRA (UK)",
+    "doc_no": "MHRA-37a3b57edb7dc1cc9d8666f3",
+    "title": "Clinical investigations for medical devices",
+    "summary": "[핵심 내용] 의료기기의 임상 조사를 수행하려는 의도를 MHRA에 통지하는 방법입니다. UKCA·CE·CE UKNI 마크 획득 과정에서 임상 조사가 필요할 수 있으며, 조사 시작 최소 60일 전에 MHRA에 알려야 합니다. GB와 북아일랜드별 판단 흐름도를 제공합니다.\n[확인 필요] 2025년 8월 개정된 흐름도·안내문을 기준으로 신청 필요 여부를 확인해야 합니다.",
+    "scope": "",
+    "summary_source": {
+      "type": "official_document_excerpt",
+      "url": "https://www.gov.uk/guidance/notify-mhra-about-a-clinical-investigation-for-a-medical-device",
+      "text": "Guidance Clinical investigations for medical devices How to notify the MHRA of your intention to carry out a clinical investigation for medical devices. From: Medicines and Healthcare products Regulatory Agency Published: 18 December 2014 Last updated: 10 December 2026 — See all updates Get emails about this page Print this page You may need to carry out a clinical investigation as part of the process to obtain a UKCA, CE or CE UKNI marking for your medical device. You must inform the MHRA if you are planning to do this at least 60 days before starting your investigation. Does my study require a clinical investigation application? For studies in Great Britain, please use this flow chart and accompanying guidance to determine if you need to submit an application to MHRA. In August 2025, MHRA published updated versions of these documents. Please review the latest available guidance and ensure you are aware of its contents with respect to clinical investigation applications from this date. For studies in Northern Ireland or Great Britain and Northern Ireland, use the flow chart and accompanying guidance in the Northern Ireland section . Note: a notification to the MHRA will not be required for medical devices that are UKCA, CE or CE UKNI marked for the purpose that is under investigation. Applications under Annex XVI of the Medical Device Regulation (EU) 2017/745 (MDR) for devices with no intended medical purpose cannot be accepted in GB. Special circumstances for healthcare establishments You do not need to notify us of a clinical investigation if: you have manufactured the medical device in-house for your own patients with no objective to place it on the market You may need to notify the MHRA of a clinical investigation if: you want to provide a medical device to another organisation, that up until now has been manufactured in-house for patients, for data to support safety and performance of a commercial product Read more about the Health Institution Exemption for general medical devices to find out whether an exemption applies to your study. Please refer to the flow chart and accompanying guidance to help determine if you need to submit an application to MHRA. Contact us Clinical investigation enquiries For specific enquires relating to applications for clinical investigations, contact info@mhra.gov.uk and ensure you add ‘clinical investigation enquiry’ in the subject line. Regulatory advice meetings The MHRA clinical investigations team can offer a comprehensive device regulatory advice meeting. We cannot review individual documents but we can provide guidance on navigating the regulatory landscape. See our information on fees regarding the charges for a regulatory advice meeting To request a regulatory advice meeting, contact the Head of Clinical Investigations mark.grumbridge@mhra.gov.uk . Fees See section 7 of our fees page . A fee under the Medical Devices Regulations 2002: (a) shall be payable when the notice to which it relates is given to the Secretary of State; and (b) shall accompany that notice when it is given. The fees detailed on our fees page also cover applications for device studies in Northern Ireland Payment for a clinical investigation How to make a payment to MHRA . We will create an invoice for the payment and to assist us with the invoice please ensure you provide us with a purchase order number as soon as possible and confirm who is responsible for the payment. Once you have received your invoice and made the payment, you should send evidence of payment by email to CI-applications@mhra.gov.uk and your assigned Regulatory Handler, quoting the MHRA reference (CI/XXXX/XXX). We will not provide a final regulatory decision (approval or objection letter) on the application until we have received payment. Payment easements for small, and medium enterprises Easements are available to SME for clinical investigations. At the point of submission of the application you must provide the MHRA SME approval letter for "
+    },
+    "manufacturer_obligation": "",
+    "url": "https://www.gov.uk/guidance/notify-mhra-about-a-clinical-investigation-for-a-medical-device",
+    "revision_evidence": {
+      "status": "revision_history",
+      "current_url": "https://www.gov.uk/guidance/notify-mhra-about-a-clinical-investigation-for-a-medical-device",
+      "sections": [
+        {
+          "title": "2026-12-10",
+          "quote": "Newly published electrical safety form to complete and submit as part of clinical investigation document package."
+        }
+      ]
+    },
+    "change_history": [
+      {
+        "date": "2026-12-10",
+        "note": "Newly published electrical safety form to complete and submit as part of clinical investigation document package."
+      },
+      {
+        "date": "2026-11-06",
+        "note": "Added link to \"Guidance on bringing software as a medical device to market\"."
+      },
+      {
+        "date": "2026-08-12",
+        "note": "Adjusted fee waiver process to require SME status at time of eligibility check. Removed ‘pilot’ terminology from fee waiver section."
+      },
+      {
+        "date": "2026-07-23",
+        "note": "Minor clarifications. Minor change to SAE reporting section regarding studies conducted in both Great Britain and Northern Ireland."
+      },
+      {
+        "date": "2026-07-06",
+        "note": "Updated information: Applications for an investigative medicinal product and medical device - Parallel Review"
+      },
+      {
+        "date": "2026-05-19",
+        "note": "Notes added to section 'Fee waiver programme details'"
+      },
+      {
+        "date": "2026-05-14",
+        "note": "Updated the section ‘Applications for an investigative medicinal product and medical device - IMP+Device’ with latest guidance"
+      },
+      {
+        "date": "2026-04-28",
+        "note": "Added fee waiver cover letter requirement for a brief summary of the planned clinical investigation"
+      },
+      {
+        "date": "2026-04-19",
+        "note": "Updated the section Pilot of a medical device clinical investigation fee waiver programme for micro and small sized enterprises to add information on the fees waiver pilot "
+      },
+      {
+        "date": "2026-04-01",
+        "note": "Updated to reflect the Pilot of a medical device clinical investigation fee waiver programme for micro and small sized enterprises has now closed "
+      },
+      {
+        "date": "2026-01-14",
+        "note": "Updated to add latest version of QSR Template Guidance "
+      },
+      {
+        "date": "2026-01-12",
+        "note": "Updated documents: MP+Device Review Applications for an investigational medicinal product and investigational medical device IMP+Device review process flowchart"
+      },
+      {
+        "date": "2026-01-08",
+        "note": ""
+      }
+    ],
+    "change_event_count": 13,
+    "summary_status": "source_extracted",
+    "summary_pinned": true,
+    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
+    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
+    "summary_pinned_fields": [
+      "summary",
+      "summary_status"
+    ],
+    "summary_pinned_source_date": "2026-11-06",
+    "summary_pinned_review_needed": {
+      "first_seen_at": "2026-12-10T12:20:14+00:00",
+      "pinned_source_date": "2026-11-06",
+      "crawl_event_date": "2026-12-10"
+    },
+    "no": 28,
+    "taewoong_relevant": true,
+    "view_tab": "taewoong",
+    "doc_category": "수평규격/QMS"
+  },
+  {
+    "search_month": "2026-12",
+    "publish_date": "2026-12-10",
+    "effective_date": null,
+    "document_status": "final",
+    "publisher": "MFDS (Korea)",
+    "doc_no": "제 2026-83 호",
+    "title": "체외진단의료기기 허가·신고·심사 등에 관한 규정 일부개정 고시",
+    "summary": "[문서 제목] 체외진단의료기기 허가·신고·심사 등에 관한 규정 일부개정 고시\n[핵심 내용] 1등급 신고 대상 체외진단의료기기 중 체외진단시약에 비해 상대적으로 원재료 관리 중요도가 낮은 체외진단장비는 제조(수입)\n[원문 핵심 발췌]\n  - 1등급 신고 대상 체외진단의료기기 중 체외진단시약에 비해 상대적으로 원재료 관리 중요도가 낮은 체외진단장비는 제조(수입)\n  - 최근 국내 제조업체의 해외 풍토병 검사시약의 개발 및 수출 수요가 증가하고 있으나, 발생 국가 현지에서 수행된 임상 데이터의 국내 허가 진입장벽이 존재함\n  - 등재 결정에 반영되었음을 확인한 임상적 성능시험 자료를 국내 허가를 위한 첨부자료의 요건에 추가하여 중복 임상시험 부담을 해소함으로써 신속한 제품화 지원을 통한 글로벌 규제 경쟁력 강화를 도모하고자 함\n  - 개인용 코로나19 진단키트뿐 아니라 갑작스런 감염병 유행 등 공중보건 위기상황에서 진단시약에 대해 한시적으로 판매업 신고를 면제하여 신속한 공급이 이루어질 수 있도록 하고자 함\n  - 임상적 성능시험 자료가 미비한 사유만으로 품목허가신청서가 반려된 체외진단의료기기에 대해 품목허가를 재신청하는 경우, 이미 적합성을 확인한 자료의 중복 심사를 방지하고 보완된 자료만을 효율적으로 검토할 수 있는 근거를 마련함으로써 허가？심사의 효율성을 제고하여 우수한 체외진단의료기기가 적기에 시장에 진입할 수 있도록 지원하고자 함\n[변경·영향 검토] 개정·신설·폐지·적용 시점과 대상 제품 또는 제조·품질관리 절차에 변화가 있는지 확인해야 합니다.\n[규제상 제조업체 의무 검토] 제조업체의 의무·책임·문서화·기록 요구가 원문에 명시되어 있는지 확인해야 합니다.\n[확인 필요] 본 요약은 자동 발췌이므로 법적 효력, 시행일, 예외 조건은 반드시 링크된 공식 원문과 첨부파일에서 최종 확인해야 합니다.\n[요약 한계] 규칙기반 fallback은 원문을 완전하게 번역하거나 법률적 의미를 확정하지 않습니다.",
+    "summary_status": "source_extracted",
+    "scope": "체외진단 의료기기",
+    "manufacturer_obligation": "",
+    "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15214&srchFr=&srchTo=&srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&srchTp=0&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+    "revision_evidence": {
+      "status": "revision_history",
+      "current_url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15214&srchFr=&srchTo=&srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&srchTp=0&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "sections": [
+        {
+          "title": "주요내용",
+          "quote": "가. 체외진단장비에 대한 제조(수입) 신고서 작성시 원재료 항목 기재 생략(안 제9조제2호)\n1등급 신고 대상 체외진단의료기기 중 체외진단시약에 비해 상대적으로 원재료 관리 중요도가 낮은 체외진단장비는 제조(수입) 신고서의 원재료 항목 기재를 생략할 수 있도록 함\n나. 임상적 성능시험자료에 대한 첨부자료 요건 추가(안 제27조제1항, 제2항)\n1) 최근 국내 제조업체의 해외 풍토병 검사시약의 개발 및 수출 수요가 증가하고 있으나, 발생 국가 현지에서 수행된 임상 데이터의 국내 허가 진입장벽이 존재함\n2) 이에 세계보건기구의 사전적격성평가(WHO-PQ) 당시 제출하여 인정되었거나 사전적격성평가(PQ) 등재 결정에 반영되었음을 확인한 임상적 성능시험 자료를 국내 허가를 위한 첨부자료의 요건에 추가하여 중복 임상시험 부담을 해소함으로써 신속한 제품화 지원을 통한 글로벌 규제 경쟁력 강화를 도모하고자 함\n다. 공중보건 위기대응 체외진단의료기기의 판매업 신고 면제 범위 확대(안 제54조제3호)\n개인용 코로나19 진단키트뿐 아니라 갑작스런 감염병 유행 등 공중보건 위기상황에서 진단시약에 대해 한시적으로 판매업 신고를 면제하여 신속한 공급이 이루어질 수 있도록 하고자 함\n라. 품목허가를 재신청하는 경우의 신속 처리(안 제62조의2)\n임상적 성능시험 자료가 미비한 사유만으로 품목허가신청서가 반려된 체외진단의료기기에 대해 품목허가를 재신청하는 경우, 이미 적합성을 확인한 자료의 중복 심사를 방지하고 보완된 자료만을 효율적으로 검토할 수 있는 근거를 마련함으로써 허가？심사의 효율성을 제고하여 우수한 체외진단의료기기가 적기에 시장에 진입할 수 있도록 지원하고자 함"
+        },
+        {
+          "title": "신구조문대비표 확인 (고시)",
+          "quote": "붙임1_체외진단의료기기 허가ㆍ신고ㆍ심사 등에 관한 규정 일부개정고시_261210.pdf\n15쪽부터. 표의 좌우 문구를 재구성하지 않고 하단에 원본 페이지로 표시합니다.\nhttps://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15214&data_tp=A&file_seq=2",
+          "source_url": "https://www.mfds.go.kr/brd/m_207/down.do?brd_id=data0008&seq=15214&data_tp=A&file_seq=2",
+          "page": 15,
+          "sha256": "dbb605a3f76072e2b7583f20803e2f36ce92b28dc3ff44b6e5e029e876ad10d1"
+        }
+      ]
+    },
+    "gap_analysis": {
+      "past_text": "과거 이력 확인 실패",
+      "present_text": "개정일자: 2026-12-10\n\n주요내용] - 가. 체외진단장비에 대한 제조(수입) 신고서 작성시 원재료 항목 기재 생략(안 제9조제2호) 1등급 신고 대상 체외진단의료기기 중 체외진단시약에 비해 상대적으로 원재료 관리 중요도가 낮은 체외진단장비는 제조(수입) 신고서의 원재료 항목 기재를 생략할 수 있도록 함 - 나. 임상적 성능시험자료에 대한 첨부자료 요건 추가(안 제27조제1항, 제2항) 1) 최근 국내 제조업체의 해외 풍토병 검사시약의 개발 및 수출 수요가 증가하고 있으나, 발생 국가 현지에서 수행된 임상 데이터의 국내 허가 진입장벽이 존재함 2) 이에 세계보건기구의 사전적격성평가(WHO-PQ) 당시 제출하여 인정되었거나 사전적격성평가(PQ) 등재 결정에 반영되었음을 확인한 임상적 성능시험 자료를 국내 허가를 위한 첨부자료의 요건에 추가하여 중복 임상시험 부담을 해소함으로써 신속한 제품화 지원을 통한 글로벌 규제 경쟁력 강화를 도모하고자 함 - 다. 공중보건 위기대응 체외진단의료기기의 판매업 신고 면제 범위 확대(안 제54조제3호) 개인용 코로나19 진단키트뿐 아니라 갑작스런 감염병 유행 등 공중보건 위기상황에서 진단시약에 대해 한시적으로 판매업 신고를 면제하여 신속한 공급이 이루어질 수 있도록 하고자 함 - 라. 품목허가를 재신청하는 경우의 신속 처리(안 제62조의2) 임상적 성능시험 자료가 미비한 사유만으로 품목허가신청서가 반려된 체외진단의료기기에 대해 품목허가를 재신청하는 경우, 이미 적합성을 확인한 자료의 중복 심사를 방지하고 보완된 자료만을 효율적으로 검토할 수 있는 근거를 마련함으로써 허가？심사의 효율성을 제고하여 우수한 체외진단의료기기가 적기에 시장에 진입할 수 있도록 지원하고자 함\n\n공식 개정 공고: https://www.mfds.go.kr/brd/m_207/view.do?seq=15214&srchFr=&srchTo=&srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&srchTp=0&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "diff_html": "<div class=\"diff-del\">과거 이력 확인 실패</div>\n<div class=\"diff-add\">개정일자: 2026-12-10<br><br>주요내용] - 가. 체외진단장비에 대한 제조(수입) 신고서 작성시 원재료 항목 기재 생략(안 제9조제2호) 1등급 신고 대상 체외진단의료기기 중 체외진단시약에 비해 상대적으로 원재료 관리 중요도가 낮은 체외진단장비는 제조(수입) 신고서의 원재료 항목 기재를 생략할 수 있도록 함 - 나. 임상적 성능시험자료에 대한 첨부자료 요건 추가(안 제27조제1항, 제2항) 1) 최근 국내 제조업체의 해외 풍토병 검사시약의 개발 및 수출 수요가 증가하고 있으나, 발생 국가 현지에서 수행된 임상 데이터의 국내 허가 진입장벽이 존재함 2) 이에 세계보건기구의 사전적격성평가(WHO-PQ) 당시 제출하여 인정되었거나 사전적격성평가(PQ) 등재 결정에 반영되었음을 확인한 임상적 성능시험 자료를 국내 허가를 위한 첨부자료의 요건에 추가하여 중복 임상시험 부담을 해소함으로써 신속한 제품화 지원을 통한 글로벌 규제 경쟁력 강화를 도모하고자 함 - 다. 공중보건 위기대응 체외진단의료기기의 판매업 신고 면제 범위 확대(안 제54조제3호) 개인용 코로나19 진단키트뿐 아니라 갑작스런 감염병 유행 등 공중보건 위기상황에서 진단시약에 대해 한시적으로 판매업 신고를 면제하여 신속한 공급이 이루어질 수 있도록 하고자 함 - 라. 품목허가를 재신청하는 경우의 신속 처리(안 제62조의2) 임상적 성능시험 자료가 미비한 사유만으로 품목허가신청서가 반려된 체외진단의료기기에 대해 품목허가를 재신청하는 경우, 이미 적합성을 확인한 자료의 중복 심사를 방지하고 보완된 자료만을 효율적으로 검토할 수 있는 근거를 마련함으로써 허가？심사의 효율성을 제고하여 우수한 체외진단의료기기가 적기에 시장에 진입할 수 있도록 지원하고자 함<br><br>공식 개정 공고: https://www.mfds.go.kr/brd/m_207/view.do?seq=15214&amp;srchFr=&amp;srchTo=&amp;srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&amp;srchTp=0&amp;itm_seq_1=0&amp;itm_seq_2=0&amp;multi_itm_seq=0&amp;company_cd=&amp;company_nm=&amp;page=1<br><br><a href=\"https://www.mfds.go.kr/brd/m_207/view.do?seq=15214&amp;srchFr=&amp;srchTo=&amp;srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&amp;srchTp=0&amp;itm_seq_1=0&amp;itm_seq_2=0&amp;multi_itm_seq=0&amp;company_cd=&amp;company_nm=&amp;page=1\" target=\"_blank\">공식 MFDS 개정 공고 열기</a></div>"
+    },
+    "summary_source": {
+      "type": "official_document_excerpt",
+      "text": "[주요내용]\n- 가. 체외진단장비에 대한 제조(수입) 신고서 작성시 원재료 항목 기재 생략(안 제9조제2호) 1등급 신고 대상 체외진단의료기기 중 체외진단시약에 비해 상대적으로 원재료 관리 중요도가 낮은 체외진단장비는 제조(수입) 신고서의 원재료 항목 기재를 생략할 수 있도록 함\n- 나. 임상적 성능시험자료에 대한 첨부자료 요건 추가(안 제27조제1항, 제2항) 1) 최근 국내 제조업체의 해외 풍토병 검사시약의 개발 및 수출 수요가 증가하고 있으나, 발생 국가 현지에서 수행된 임상 데이터의 국내 허가 진입장벽이 존재함 2) 이에 세계보건기구의 사전적격성평가(WHO-PQ) 당시 제출하여 인정되었거나 사전적격성평가(PQ) 등재 결정에 반영되었음을 확인한 임상적 성능시험 자료를 국내 허가를 위한 첨부자료의 요건에 추가하여 중복 임상시험 부담을 해소함으로써 신속한 제품화 지원을 통한 글로벌 규제 경쟁력 강화를 도모하고자 함\n- 다. 공중보건 위기대응 체외진단의료기기의 판매업 신고 면제 범위 확대(안 제54조제3호) 개인용 코로나19 진단키트뿐 아니라 갑작스런 감염병 유행 등 공중보건 위기상황에서 진단시약에 대해 한시적으로 판매업 신고를 면제하여 신속한 공급이 이루어질 수 있도록 하고자 함\n- 라. 품목허가를 재신청하는 경우의 신속 처리(안 제62조의2) 임상적 성능시험 자료가 미비한 사유만으로 품목허가신청서가 반려된 체외진단의료기기에 대해 품목허가를 재신청하는 경우, 이미 적합성을 확인한 자료의 중복 심사를 방지하고 보완된 자료만을 효율적으로 검토할 수 있는 근거를 마련함으로써 허가？심사의 효율성을 제고하여 우수한 체외진단의료기기가 적기에 시장에 진입할 수 있도록 지원하고자 함",
+      "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15214&srchFr=&srchTo=&srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&srchTp=0&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "sha256": "4eaacb007d5da86fde370eae353732b268c28812033453f7ac3d6655308a2146"
+    },
+    "taewoong_relevant": false,
+    "view_tab": "general",
+    "doc_category": "수평규격/QMS",
+    "no": 236
+  },
+  {
+    "search_month": "2026-12",
     "publish_date": "2026-12-09",
     "effective_date": null,
     "document_status": "final",
@@ -22,10 +171,130 @@
       "present_text": "개정일자: 2026-12-09\n\n공식 개정 공고의 변경 내용을 확인하세요.\n\n공식 개정 공고: https://www.law.go.kr/법령/의료기기법시행규칙/(02181,20261209)",
       "diff_html": "<div class=\"diff-del\">과거 이력 확인 실패</div>\n<div class=\"diff-add\">개정일자: 2026-12-09<br><br>공식 개정 공고의 변경 내용을 확인하세요.<br><br>공식 개정 공고: https://www.law.go.kr/법령/의료기기법시행규칙/(02181,20261209)<br><br><a href=\"https://www.law.go.kr/법령/의료기기법시행규칙/(02181,20261209)\" target=\"_blank\">공식 MFDS 개정 공고 열기</a></div>"
     },
+    "no": 230,
     "taewoong_relevant": true,
     "view_tab": "taewoong",
-    "doc_category": "수평규격/QMS",
-    "no": 230
+    "doc_category": "수평규격/QMS"
+  },
+  {
+    "search_month": "2026-12",
+    "publish_date": "2026-12-09",
+    "effective_date": "2026-12-09",
+    "publisher": "FDA (US)",
+    "doc_no": "2026-24984",
+    "title": "Medical Devices; General Hospital and Personal Use Devices; Classification of the Body Temperature Sensing Software",
+    "summary": "[Federal Register 공식 초록 (영문)]\nThe Food and Drug Administration (FDA) is classifying the body temperature sensing software into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the body temperature sensing software. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+    "scope": "종합",
+    "manufacturer_obligation": "",
+    "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24984/medical-devices-general-hospital-and-personal-use-devices-classification-of-the-body-temperature",
+    "document_status": "final",
+    "gap_analysis": null,
+    "summary_source": {
+      "type": "official_abstract",
+      "text": "The Food and Drug Administration (FDA) is classifying the body temperature sensing software into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the body temperature sensing software. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+      "sha256": "755b2eb4aab36ab60acfd509408704bfb398bd13adde2030dde5ea6df213f9e8"
+    },
+    "summary_status": "summary_unavailable",
+    "taewoong_relevant": false,
+    "view_tab": "general",
+    "doc_category": "개별품목",
+    "no": 231
+  },
+  {
+    "search_month": "2026-12",
+    "publish_date": "2026-12-09",
+    "effective_date": "2026-12-09",
+    "publisher": "FDA (US)",
+    "doc_no": "2026-24983",
+    "title": "Medical Devices; General and Plastic Surgery Devices; Classification of the Electromechanical System for Open Microsurgery",
+    "summary": "[Federal Register 공식 초록 (영문)]\nThe Food and Drug Administration (FDA) is classifying the electromechanical system for open microsurgery into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the electromechanical system for open microsurgery. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+    "scope": "종합",
+    "manufacturer_obligation": "",
+    "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24983/medical-devices-general-and-plastic-surgery-devices-classification-of-the-electromechanical-system",
+    "document_status": "final",
+    "gap_analysis": null,
+    "summary_source": {
+      "type": "official_abstract",
+      "text": "The Food and Drug Administration (FDA) is classifying the electromechanical system for open microsurgery into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the electromechanical system for open microsurgery. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+      "sha256": "dca4622a473cc66d154b8fc15cf2dba67346a7f612f1591146cf25ed4c99cfe7"
+    },
+    "summary_status": "summary_unavailable",
+    "taewoong_relevant": false,
+    "view_tab": "general",
+    "doc_category": "개별품목",
+    "no": 232
+  },
+  {
+    "search_month": "2026-12",
+    "publish_date": "2026-12-09",
+    "effective_date": "2026-12-09",
+    "publisher": "FDA (US)",
+    "doc_no": "2026-24982",
+    "title": "Medical Devices; Orthopedic Devices; Classification of the Limb and Joint Salvage Device With Quaternary Ammonium Compound Coating",
+    "summary": "[Federal Register 공식 초록 (영문)]\nThe Food and Drug Administration (FDA) is classifying the limb and joint salvage device with quaternary ammonium compound coating into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the limb and joint salvage device with quaternary ammonium compound coating. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+    "scope": "종합",
+    "manufacturer_obligation": "",
+    "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24982/medical-devices-orthopedic-devices-classification-of-the-limb-and-joint-salvage-device-with",
+    "document_status": "final",
+    "gap_analysis": null,
+    "summary_source": {
+      "type": "official_abstract",
+      "text": "The Food and Drug Administration (FDA) is classifying the limb and joint salvage device with quaternary ammonium compound coating into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the limb and joint salvage device with quaternary ammonium compound coating. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+      "sha256": "38249e1282c3ccc6e1f1c208ce23a0a97ec1301a5702ea31e18621675360f4e4"
+    },
+    "summary_status": "summary_unavailable",
+    "taewoong_relevant": false,
+    "view_tab": "general",
+    "doc_category": "개별품목",
+    "no": 233
+  },
+  {
+    "search_month": "2026-12",
+    "publish_date": "2026-12-09",
+    "effective_date": "2026-12-09",
+    "publisher": "FDA (US)",
+    "doc_no": "2026-24981",
+    "title": "Medical Devices; Ophthalmic Devices; Classification of the Home Monitoring Ophthalmic Imaging Device",
+    "summary": "[Federal Register 공식 초록 (영문)]\nThe Food and Drug Administration (FDA) is classifying the home monitoring ophthalmic imaging device into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the home monitoring ophthalmic imaging device. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+    "scope": "종합",
+    "manufacturer_obligation": "",
+    "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24981/medical-devices-ophthalmic-devices-classification-of-the-home-monitoring-ophthalmic-imaging-device",
+    "document_status": "final",
+    "gap_analysis": null,
+    "summary_source": {
+      "type": "official_abstract",
+      "text": "The Food and Drug Administration (FDA) is classifying the home monitoring ophthalmic imaging device into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the home monitoring ophthalmic imaging device. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+      "sha256": "89d56a02bbc23dc6c230ee1f9b181fe66bea937e216526a835438deca478b9da"
+    },
+    "summary_status": "summary_unavailable",
+    "taewoong_relevant": false,
+    "view_tab": "general",
+    "doc_category": "개별품목",
+    "no": 234
+  },
+  {
+    "search_month": "2026-12",
+    "publish_date": "2026-12-09",
+    "effective_date": "2026-12-09",
+    "publisher": "FDA (US)",
+    "doc_no": "2026-24980",
+    "title": "Medical Devices; General Hospital and Personal Use Devices; Classification of the Software Device To Aid in the Prediction or Diagnosis of Sepsis",
+    "summary": "[Federal Register 공식 초록 (영문)]\nThe Food and Drug Administration (FDA) is classifying the software device to aid in the prediction or diagnosis of sepsis into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the software device to aid in the prediction or diagnosis of sepsis. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+    "scope": "종합",
+    "manufacturer_obligation": "",
+    "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24980/medical-devices-general-hospital-and-personal-use-devices-classification-of-the-software-device-to",
+    "document_status": "final",
+    "gap_analysis": null,
+    "summary_source": {
+      "type": "official_abstract",
+      "text": "The Food and Drug Administration (FDA) is classifying the software device to aid in the prediction or diagnosis of sepsis into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the software device to aid in the prediction or diagnosis of sepsis. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+      "sha256": "5e9da99077ba46a90c50b5edc225b69aff984a783b7b1c48a50ff247a61f33e1"
+    },
+    "summary_status": "summary_unavailable",
+    "taewoong_relevant": false,
+    "view_tab": "general",
+    "doc_category": "개별품목",
+    "no": 235
   },
   {
     "search_month": "2026-12",
@@ -83,9 +352,9 @@
       ]
     },
     "gap_analysis": {
-      "past_text": "과거 이력 확인 실패",
-      "present_text": "개정일자: 2026-12-08\n\n개정이유 「의료기기법」개정(법률 제21775호, ‘26.6.9.개정, ’26.12.10 시행)으로 ‘희소·긴급도입 필요 의료기기’가 ‘긴급도입 의료기기’로 변경됨에 따라 규정의 제명 및 관련 용어를 정비하고, 긴급도입 의료기기 공급사업의 체계적인 운영을 위해 한국의료기기안전정보원의 사업운영 계획 등 제출기한을 조정하려는 것임 2.\n\n주요내용 가. “희소ㆍ긴급도입 필요 의료기기 공급 등에 관한 규정”을 “긴급도입 의료기기 공급 등에 관한 규정”으로 제명 변경 1) 의료기기법 개정(’26.6.9, 시행일 ’26.12.10)에 따른 변경사항 반영 나. ‘ 희소ㆍ긴급도입 필요 의료기기’를 ‘긴급도입 의료기기’로 용어 변경(안 제1조, 제2조제1항, 제2항, 제2조의2제3항, 제4항, 제5항, 제3조제1항, 제3조의2, 제4조, 제5조, 제6조의2) 1) 의료기기법 개정(’26.6.9, 시행일 ’26.12.10)에 따른 변경사항 반영 다. 한국의료기기안전정보원의 사업운영 계획 등 제출기한 조정 및 명확화(안 제6 조) 1) 긴급도입 의료기기 공급사업의 체계적인 운영을 위해 제출기한 조정 및 명확화 라. 기타 상위 법령에 따른 용어 정비(안 제2조의2제4항 제2호, 제3조의2) 3. 참고사항 가. 관계법령 : 해당사항 없음 나. 예산조치 : 별도조치 필요 없음 다. 합 의 : 해당기관 없음 라. 기 타 1) 행정예고(2026.11.16. ∼ 2026.12.7.) 2) 규제심사 : 규제신설․강화, 없음 식품의약품안전처고시 제 2026 - 80 호 「의료기기법」 제15조의2 및 같은 법 시행규칙 제34조의2에 따른「희소ㆍ긴급도입 필요 의료기기 공급 등에 관한 규정」(식품의약품안전처 고시 제2026-3호, 2026.1.22.)을 다음과 같이 개정 고시합니다. 2026년 12월 8일 식품의약품안전처장 희소ㆍ긴급도입 필요 의료기기 공급 등에 관한 규정 일부개정고시 희소ㆍ긴급도입 필요 의료기기 공급 등에 관한 규정 일부를 다음과 같이 개정한다. 제명 “희소ㆍ긴급도입 필요 의료기기 공급 등에 관한 규정”을 “긴급도입 의료기기 공급 등에 관한 규정”으로 한다. 제1조 중 “희소ㆍ긴급도입 필요 의료기기의”를 “긴급도입 의료기기의”로 , “희소ㆍ긴급도입 필요 의료기기 공급”을 “긴급도입 의료기기 공급”으로 한다. 제2조제1항 및 제2항 중 “희소ㆍ긴급도입 필요”를 각각 “긴급도입”으로 한다. 제2조의2제3항 및 같은 조 제4항 각 호 외의 부분 중 “희소ㆍ긴급도입 필요”를 각각 “긴급도입”으로 한다. 제2조의2제4항제2호를 다음과 같이 하며, 같은 조 제5항 전단 중 “희소ㆍ긴급도입 필요”를 “긴급도입”으로 한다. 2. 시행규칙 제34조의2제3항에 따라 공급 계약을 체결한 국내외 제조원이 긴급도입 의료기기 생산을 중단한 경우 제3조제1항 중 “희소ㆍ긴급도입 필요”를 “긴급도입”으로 한다. 제3조의2 중 “희소ㆍ긴급도입 필요 의료기기를 제조하는 해외제조원 등 공급 대상자와”를 “긴급도입 의료기기를 공급하려는 경우에는 국ㆍ내외 제조원 등 공급자와 공급”으로 한다. 제4조의 제목 “(희소ㆍ긴급도입 필요 의료기기 공급 신청 등 절차)”를 “(긴급도입 의료기기 공급 신청 등 절차)”로 하고, 같은 조 제1항, 제3항 및 같은 조 제4항제1호 중 “희소ㆍ긴급도입 필요”를 각각 “긴급도입”으로 한다. 제5조의 제목 “(희소ㆍ긴급도입 필요 의료기기의 비축)”을 “(긴급도입 의료기기의 비축)”으로 하고, 같은 조 제목 외의 부분 중 “희소ㆍ긴급도입 필요”를 “긴급도입”으로 한다. 제6조의 제목 “(사업계획 및 결산보고)”를 “(사업계획 및 결산보고 등)”으로 하고, 같은 조 제목 외의 부분 중 “매년 2월 말까지”를 “다음 각 호의 구분에 따라”로 하며, 같은 조에 각 호를 다음과 같이 신설한다. 1. 해당 연도 사업운영 및 자금운용 계획: 전년도 12월 말까지 2. 해당 연도 사업추진 현황 및 자금집행 내역: 다음 연도 2월 말까지 제6조의2 중 “희소ㆍ긴급도입 필요”를 “긴급도입”으로 한다. 부 칙 이 고시는 2026년 12월 10일부터 시행한다. ■ 긴급도입 의료기기 공급 등에 관한 규정 [별지 제1호서식] 긴급도입 의료기기 공급 신청서 ※ [ ]에는 해당되는 곳에 √ 표시를 합니다. 접수번호 접수일 처리기간 사용처 [ ] 개인 [ ] 의료기관 신청인 성명 기관명(해당되는 경우에 한함) E-mail 주소(기관의 경우 기관의 소재지) 우편번호 휴대전화번호 전화번호 FAX번호 대상환자 성명 생년월일 대상질환 휴대전화번호 전화번호 E-mail 대상환자 주치의 성명 소속(의료기관명 진료과) 휴대전화번호 또는 전화번호 신청제품 연번 제 품 명 모 델 명 수 량 포장단위 1 2 3 4 5 신청사유 「의료기기법 시행규칙」 제34조의2 및 「긴급도입 의료기기 공급 등에 관한 규정」 제4조제1항에 따라 위와 같이 긴급도입 의료기기의 공급을 신청합니다. 년 월 일 신청인 : (서명 또는 인) 한국의료기기안전정보원장 귀하 210㎜ × 297㎜[백상지 80g/㎡ 또는 중질지 80g/㎡] 신ㆍ구조문대비표 현 행 개 정 안 희소ㆍ긴급도입 필요 의료기기 공급 등에 관한 규정 긴급도입 의료기기 공급 등에 관한 규정 제1조(목적) 이 규정은 「의료기기법 시행규칙」 (이하 “시행규칙”이라 한다.) 제34조의2 및 제34조의3에 따라 희소ㆍ긴급도입 필요 의료기기의 공급 등에 필요한 세부사항을 정하여 희소ㆍ긴급도입 필요 의료기기 공급 업무에 적정을 기함을 목적으로 한다. 제1조(목적) ---------------------------------------------------------------------------- 긴급도입 의료기기의 -------------------------------------- 긴급도입 의료기기 공급 -----------------------------------. 제2조(수요조사 실시 등) ① 「의료기기법」제42조에 따른 한국의료기기안전정보원(이하, “정보원”이라 한다)의 장은 반기별로 시행규칙 제34조의2제1항에 따라 희소ㆍ긴급도입 필요 의료기기 대상 지정 및 공급을 위한 수요조사를 실시하여야 한다. 제2조(수요조사 실시 등) ① ------------------------------------------------------------------------------------------------------- 긴급도입 -----------------------------------------------------------. ② 관계 행정기관, 의료기관, 보건의료 관련 기관ㆍ단체ㆍ전문가 또는 환자 등은 제1항 따른 수요조사 기간 이외에도 희소ㆍ긴급도입 필요 의료기기의 지정 및 공급을 위하여 필요한 의료기기를 정보원의 장에게 요청할 수 있다. ② ---------------------------------------------------------------------------------------- 긴급도입 ---------------------------------------------------------------------------. 제2조의2(지정 및 해제) ①ㆍ② (생 략) 제2조의2(지정 및 해제) ①ㆍ② (현행과 같음) ③ 식품의약품안전처장은 제1항에 따라 보고된 해당 의료기기가 「의료기기법」제15조의2제1항 각 호의 기준에 적합한 경우 해당 의료기기를 희소ㆍ긴급도입 필요 의료기기로 지정하고 정보원의 장에게 통보한다. ③\n\n공식 개정 공고: https://www.mfds.go.kr/brd/m_207/view.do?seq=15212&srchFr=&srchTo=&srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&srchTp=0&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
-      "diff_html": "<div class=\"diff-del\">과거 이력 확인 실패</div>\n<div class=\"diff-add\">개정일자: 2026-12-08<br><br>개정이유 「의료기기법」개정(법률 제21775호, ‘26.6.9.개정, ’26.12.10 시행)으로 ‘희소·긴급도입 필요 의료기기’가 ‘긴급도입 의료기기’로 변경됨에 따라 규정의 제명 및 관련 용어를 정비하고, 긴급도입 의료기기 공급사업의 체계적인 운영을 위해 한국의료기기안전정보원의 사업운영 계획 등 제출기한을 조정하려는 것임 2.<br><br>주요내용 가. “희소ㆍ긴급도입 필요 의료기기 공급 등에 관한 규정”을 “긴급도입 의료기기 공급 등에 관한 규정”으로 제명 변경 1) 의료기기법 개정(’26.6.9, 시행일 ’26.12.10)에 따른 변경사항 반영 나. ‘ 희소ㆍ긴급도입 필요 의료기기’를 ‘긴급도입 의료기기’로 용어 변경(안 제1조, 제2조제1항, 제2항, 제2조의2제3항, 제4항, 제5항, 제3조제1항, 제3조의2, 제4조, 제5조, 제6조의2) 1) 의료기기법 개정(’26.6.9, 시행일 ’26.12.10)에 따른 변경사항 반영 다. 한국의료기기안전정보원의 사업운영 계획 등 제출기한 조정 및 명확화(안 제6 조) 1) 긴급도입 의료기기 공급사업의 체계적인 운영을 위해 제출기한 조정 및 명확화 라. 기타 상위 법령에 따른 용어 정비(안 제2조의2제4항 제2호, 제3조의2) 3. 참고사항 가. 관계법령 : 해당사항 없음 나. 예산조치 : 별도조치 필요 없음 다. 합 의 : 해당기관 없음 라. 기 타 1) 행정예고(2026.11.16. ∼ 2026.12.7.) 2) 규제심사 : 규제신설․강화, 없음 식품의약품안전처고시 제 2026 - 80 호 「의료기기법」 제15조의2 및 같은 법 시행규칙 제34조의2에 따른「희소ㆍ긴급도입 필요 의료기기 공급 등에 관한 규정」(식품의약품안전처 고시 제2026-3호, 2026.1.22.)을 다음과 같이 개정 고시합니다. 2026년 12월 8일 식품의약품안전처장 희소ㆍ긴급도입 필요 의료기기 공급 등에 관한 규정 일부개정고시 희소ㆍ긴급도입 필요 의료기기 공급 등에 관한 규정 일부를 다음과 같이 개정한다. 제명 “희소ㆍ긴급도입 필요 의료기기 공급 등에 관한 규정”을 “긴급도입 의료기기 공급 등에 관한 규정”으로 한다. 제1조 중 “희소ㆍ긴급도입 필요 의료기기의”를 “긴급도입 의료기기의”로 , “희소ㆍ긴급도입 필요 의료기기 공급”을 “긴급도입 의료기기 공급”으로 한다. 제2조제1항 및 제2항 중 “희소ㆍ긴급도입 필요”를 각각 “긴급도입”으로 한다. 제2조의2제3항 및 같은 조 제4항 각 호 외의 부분 중 “희소ㆍ긴급도입 필요”를 각각 “긴급도입”으로 한다. 제2조의2제4항제2호를 다음과 같이 하며, 같은 조 제5항 전단 중 “희소ㆍ긴급도입 필요”를 “긴급도입”으로 한다. 2. 시행규칙 제34조의2제3항에 따라 공급 계약을 체결한 국내외 제조원이 긴급도입 의료기기 생산을 중단한 경우 제3조제1항 중 “희소ㆍ긴급도입 필요”를 “긴급도입”으로 한다. 제3조의2 중 “희소ㆍ긴급도입 필요 의료기기를 제조하는 해외제조원 등 공급 대상자와”를 “긴급도입 의료기기를 공급하려는 경우에는 국ㆍ내외 제조원 등 공급자와 공급”으로 한다. 제4조의 제목 “(희소ㆍ긴급도입 필요 의료기기 공급 신청 등 절차)”를 “(긴급도입 의료기기 공급 신청 등 절차)”로 하고, 같은 조 제1항, 제3항 및 같은 조 제4항제1호 중 “희소ㆍ긴급도입 필요”를 각각 “긴급도입”으로 한다. 제5조의 제목 “(희소ㆍ긴급도입 필요 의료기기의 비축)”을 “(긴급도입 의료기기의 비축)”으로 하고, 같은 조 제목 외의 부분 중 “희소ㆍ긴급도입 필요”를 “긴급도입”으로 한다. 제6조의 제목 “(사업계획 및 결산보고)”를 “(사업계획 및 결산보고 등)”으로 하고, 같은 조 제목 외의 부분 중 “매년 2월 말까지”를 “다음 각 호의 구분에 따라”로 하며, 같은 조에 각 호를 다음과 같이 신설한다. 1. 해당 연도 사업운영 및 자금운용 계획: 전년도 12월 말까지 2. 해당 연도 사업추진 현황 및 자금집행 내역: 다음 연도 2월 말까지 제6조의2 중 “희소ㆍ긴급도입 필요”를 “긴급도입”으로 한다. 부 칙 이 고시는 2026년 12월 10일부터 시행한다. ■ 긴급도입 의료기기 공급 등에 관한 규정 [별지 제1호서식] 긴급도입 의료기기 공급 신청서 ※ [ ]에는 해당되는 곳에 √ 표시를 합니다. 접수번호 접수일 처리기간 사용처 [ ] 개인 [ ] 의료기관 신청인 성명 기관명(해당되는 경우에 한함) E-mail 주소(기관의 경우 기관의 소재지) 우편번호 휴대전화번호 전화번호 FAX번호 대상환자 성명 생년월일 대상질환 휴대전화번호 전화번호 E-mail 대상환자 주치의 성명 소속(의료기관명 진료과) 휴대전화번호 또는 전화번호 신청제품 연번 제 품 명 모 델 명 수 량 포장단위 1 2 3 4 5 신청사유 「의료기기법 시행규칙」 제34조의2 및 「긴급도입 의료기기 공급 등에 관한 규정」 제4조제1항에 따라 위와 같이 긴급도입 의료기기의 공급을 신청합니다. 년 월 일 신청인 : (서명 또는 인) 한국의료기기안전정보원장 귀하 210㎜ × 297㎜[백상지 80g/㎡ 또는 중질지 80g/㎡] 신ㆍ구조문대비표 현 행 개 정 안 희소ㆍ긴급도입 필요 의료기기 공급 등에 관한 규정 긴급도입 의료기기 공급 등에 관한 규정 제1조(목적) 이 규정은 「의료기기법 시행규칙」 (이하 “시행규칙”이라 한다.) 제34조의2 및 제34조의3에 따라 희소ㆍ긴급도입 필요 의료기기의 공급 등에 필요한 세부사항을 정하여 희소ㆍ긴급도입 필요 의료기기 공급 업무에 적정을 기함을 목적으로 한다. 제1조(목적) ---------------------------------------------------------------------------- 긴급도입 의료기기의 -------------------------------------- 긴급도입 의료기기 공급 -----------------------------------. 제2조(수요조사 실시 등) ① 「의료기기법」제42조에 따른 한국의료기기안전정보원(이하, “정보원”이라 한다)의 장은 반기별로 시행규칙 제34조의2제1항에 따라 희소ㆍ긴급도입 필요 의료기기 대상 지정 및 공급을 위한 수요조사를 실시하여야 한다. 제2조(수요조사 실시 등) ① ------------------------------------------------------------------------------------------------------- 긴급도입 -----------------------------------------------------------. ② 관계 행정기관, 의료기관, 보건의료 관련 기관ㆍ단체ㆍ전문가 또는 환자 등은 제1항 따른 수요조사 기간 이외에도 희소ㆍ긴급도입 필요 의료기기의 지정 및 공급을 위하여 필요한 의료기기를 정보원의 장에게 요청할 수 있다. ② ---------------------------------------------------------------------------------------- 긴급도입 ---------------------------------------------------------------------------. 제2조의2(지정 및 해제) ①ㆍ② (생 략) 제2조의2(지정 및 해제) ①ㆍ② (현행과 같음) ③ 식품의약품안전처장은 제1항에 따라 보고된 해당 의료기기가 「의료기기법」제15조의2제1항 각 호의 기준에 적합한 경우 해당 의료기기를 희소ㆍ긴급도입 필요 의료기기로 지정하고 정보원의 장에게 통보한다. ③<br><br>공식 개정 공고: https://www.mfds.go.kr/brd/m_207/view.do?seq=15212&amp;srchFr=&amp;srchTo=&amp;srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&amp;srchTp=0&amp;itm_seq_1=0&amp;itm_seq_2=0&amp;multi_itm_seq=0&amp;company_cd=&amp;company_nm=&amp;page=1<br><br><a href=\"https://www.mfds.go.kr/brd/m_207/view.do?seq=15212&amp;srchFr=&amp;srchTo=&amp;srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&amp;srchTp=0&amp;itm_seq_1=0&amp;itm_seq_2=0&amp;multi_itm_seq=0&amp;company_cd=&amp;company_nm=&amp;page=1\" target=\"_blank\">공식 MFDS 개정 공고 열기</a></div>"
+      "past_text": "변경된 내용 없음",
+      "present_text": "변경된 내용 없음",
+      "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
     "summary_source": {
       "type": "official_document_excerpt",
@@ -93,10 +362,10 @@
       "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15212&srchFr=&srchTo=&srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&srchTp=0&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
       "sha256": "4bf90cc0cdda1c31a0008c106350414b21625da7eb8e3edb87f93b3a5caca4cb"
     },
+    "no": 229,
     "taewoong_relevant": true,
     "view_tab": "taewoong",
-    "doc_category": "수평규격/QMS",
-    "no": 229
+    "doc_category": "수평규격/QMS"
   },
   {
     "search_month": "2026-12",
@@ -299,12 +568,12 @@
     "publish_date": "2020-06-29",
     "change_date": "2026-11-27",
     "source_updated_date": "2026-11-27",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-9325b9efb6f16c8ef34825e7",
     "title": "Medical devices given exceptional use authorisations",
-    "summary": "[문서 목적]\n이 문서는 영국 내 의료기기 공급의 투명성을 확보하기 위해 MHRA로부터 예외적 사용 승인(Exceptional use authorisations)을 받은 의료기기 및 제조업체 목록을 공개합니다. 또한, 승인 만료·철회·취소된 기기 목록을 별도로 제공하여 현재 예외적 승인이 유효한지 여부를 확인하게 합니다.\n\n[핵심 내용]\n*   **공급 보장:** 임상적 필요성이 명확하고 CE 마킹 제품 또는 이미 승인된 대체재를 사용할 수 없는 경우에 한해 승인이 결정됩니다.\n*   **공급 경로:** 승인은 제조업체에 직접 발행되며, 일반적으로 유통업체를 통한 판매는 허용되지 않습니다.\n*   **투명성 관리:** 승인 상태의 변경(신규, 철회, 만료 등)을 반영하여 매주 관련 목록을 갱신합니다.\n*   **결과 공고:** 승인 효력이 정지(만료, 철회, 취소)된 제품은 해당 목록에서 제외되어 2개월 동안 '별도 목록'에서 관리됩니다.\n\n[주요 요구사항 또는 변경사항]\n*   **변경 내용:** 승인된 의료기기의 추가, 승인 기간 연장, 또는 순응성 회복으로 인한 승인 종료 등의 내용이 지속적으로 업데이트됩니다.\n*   **대상:** 예외적 사용 승인을 신청한 의료기기 제조업체 및 해당 제품.\n\n[적용 범위]\n*   **규제 기관:** MHRA(Medicines and Healthcare products Regulatory Agency)\n*   **적용 대상:** 영국 내 NHS(National Health Service) 및 사회 복지(social care) 환경에서 사용되는 의료기기.\n\n[Manufacturer obligation]\n*   **문서화 및 기록:** 제조업체는 예외적 사용 승인 신청의 주체로서 MHRA에 임상적 필요성을 증명해야 합니다.\n*   **책임:** 승인은 제조업체별로 개별 발행되며, 제조업체는 부여된 승인 조건 및 기간을 준수할 책임이 있습니다. 승인 조건이 충족되어 제품이 CE 마킹 등 규제 순응성을 회복하는 경우, 더 이상 예외적 승인이 요구되지 않습니다.\n\n[시행일 및 일정]\n*   **시행일:** 2020년 6월 29일 발행되어 현재까지 최신화되고 있음(최종 업데이트: 2026년 11월 27일).\n*   **유예 및 기한:** 승인된 각 제품별로 고유한 유효기간이 설정되어 있으며, 필요 시 연장 승인이 발행되거나 승인 종료 사유가 발생할 경우 해당 목록에서 제외됩니다.\n\n[확인 필요 사항]\n*   특정 의료기기의 승인 여부, 유효기간, 연장 여부 등은 본 문서에 첨부된 두 가지 공식 목록(List of medical devices given exceptional use authorisations / List of medical devices that are no longer covered by an exceptional use authorisation)을 통해 매주 확인해야 합니다.\n\n[최근 공식 변경 (2026-11-27)]\n첨부 파일 '예외 사용 허가가 더 이상 적용되지 않는 의료기기 목록'의 DEU/003/2026/001에 대한 세부 정보가 업데이트되었습니다.",
+    "summary": "[문서 목적]\n이 문서는 영국 내 의료기기 공급의 투명성을 확보하기 위해 MHRA로부터 예외적 사용 승인(Exceptional use authorisations)을 받은 의료기기 및 제조업체 목록을 공개합니다. 또한, 승인 만료·철회·취소된 기기 목록을 별도로 제공하여 현재 예외적 승인이 유효한지 여부를 확인하게 합니다.\n\n[핵심 내용]\n*   **공급 보장:** 임상적 필요성이 명확하고 CE 마킹 제품 또는 이미 승인된 대체재를 사용할 수 없는 경우에 한해 승인이 결정됩니다.\n*   **공급 경로:** 승인은 제조업체에 직접 발행되며, 일반적으로 유통업체를 통한 판매는 허용되지 않습니다.\n*   **투명성 관리:** 승인 상태의 변경(신규, 철회, 만료 등)을 반영하여 매주 관련 목록을 갱신합니다.\n*   **결과 공고:** 승인 효력이 정지(만료, 철회, 취소)된 제품은 해당 목록에서 제외되어 2개월 동안 '별도 목록'에서 관리됩니다.\n\n[주요 요구사항 또는 변경사항]\n*   **변경 내용:** 승인된 의료기기의 추가, 승인 기간 연장, 또는 순응성 회복으로 인한 승인 종료 등의 내용이 지속적으로 업데이트됩니다.\n*   **대상:** 예외적 사용 승인을 신청한 의료기기 제조업체 및 해당 제품.\n\n[적용 범위]\n*   **규제 기관:** MHRA(Medicines and Healthcare products Regulatory Agency)\n*   **적용 대상:** 영국 내 NHS(National Health Service) 및 사회 복지(social care) 환경에서 사용되는 의료기기.\n\n[Manufacturer obligation]\n*   **문서화 및 기록:** 제조업체는 예외적 사용 승인 신청의 주체로서 MHRA에 임상적 필요성을 증명해야 합니다.\n*   **책임:** 승인은 제조업체별로 개별 발행되며, 제조업체는 부여된 승인 조건 및 기간을 준수할 책임이 있습니다. 승인 조건이 충족되어 제품이 CE 마킹 등 규제 순응성을 회복하는 경우, 더 이상 예외적 승인이 요구되지 않습니다.\n\n[시행일 및 일정]\n*   **시행일:** 2020년 6월 29일 발행되어 현재까지 최신화되고 있음(최종 업데이트: 2026년 11월 27일).\n*   **유예 및 기한:** 승인된 각 제품별로 고유한 유효기간이 설정되어 있으며, 필요 시 연장 승인이 발행되거나 승인 종료 사유가 발생할 경우 해당 목록에서 제외됩니다.\n\n[확인 필요 사항]\n*   특정 의료기기의 승인 여부, 유효기간, 연장 여부 등은 본 문서에 첨부된 두 가지 공식 목록(List of medical devices given exceptional use authorisations / List of medical devices that are no longer covered by an exceptional use authorisation)을 통해 매주 확인해야 합니다.\n\n[최근 공식 변경 (2026-11-27)]\n첨부된 '예외 사용 허가가 더 이상 적용되지 않는 의료기기 목록'의 DEU/003/2026/001에 대한 세부 정보가 업데이트되었습니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -544,7 +813,7 @@
     "publish_date": "2024-05-09",
     "change_date": "2026-11-23",
     "source_updated_date": "2026-11-23",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ab0a442b6d49b27fa51f3f52",
@@ -661,7 +930,7 @@
     "publish_date": "2020-12-31",
     "change_date": "2026-11-11",
     "source_updated_date": "2026-11-11",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-1978f622d438b140f683da1f",
@@ -828,100 +1097,6 @@
   },
   {
     "search_month": "2026-11",
-    "publish_date": "2014-12-18",
-    "change_date": "2026-11-06",
-    "source_updated_date": "2026-11-06",
-    "collected_date": "2026-12-09",
-    "effective_date": null,
-    "publisher": "MHRA (UK)",
-    "doc_no": "MHRA-37a3b57edb7dc1cc9d8666f3",
-    "title": "Clinical investigations for medical devices",
-    "summary": "[핵심 내용] 의료기기의 임상 조사를 수행하려는 의도를 MHRA에 통지하는 방법입니다. UKCA·CE·CE UKNI 마크 획득 과정에서 임상 조사가 필요할 수 있으며, 조사 시작 최소 60일 전에 MHRA에 알려야 합니다. GB와 북아일랜드별 판단 흐름도를 제공합니다.\n[확인 필요] 2025년 8월 개정된 흐름도·안내문을 기준으로 신청 필요 여부를 확인해야 합니다.",
-    "scope": "",
-    "summary_source": {
-      "type": "official_document_excerpt",
-      "url": "https://www.gov.uk/guidance/notify-mhra-about-a-clinical-investigation-for-a-medical-device",
-      "text": "Guidance Clinical investigations for medical devices How to notify the MHRA of your intention to carry out a clinical investigation for medical devices. From: Medicines and Healthcare products Regulatory Agency Published: 18 December 2014 Last updated: 6 November 2026 — See all updates Get emails about this page Print this page You may need to carry out a clinical investigation as part of the process to obtain a UKCA, CE or CE UKNI marking for your medical device. You must inform the MHRA if you are planning to do this at least 60 days before starting your investigation. Does my study require a clinical investigation application? For studies in Great Britain, please use this flow chart and accompanying guidance to determine if you need to submit an application to MHRA. In August 2025, MHRA published updated versions of these documents. Please review the latest available guidance and ensure you are aware of its contents with respect to clinical investigation applications from this date. For studies in Northern Ireland or Great Britain and Northern Ireland, use the flow chart and accompanying guidance in the Northern Ireland section . Note: a notification to the MHRA will not be required for medical devices that are UKCA, CE or CE UKNI marked for the purpose that is under investigation. Applications under Annex XVI of the Medical Device Regulation (EU) 2017/745 (MDR) for devices with no intended medical purpose cannot be accepted in GB. Special circumstances for healthcare establishments You do not need to notify us of a clinical investigation if: you have manufactured the medical device in-house for your own patients with no objective to place it on the market You may need to notify the MHRA of a clinical investigation if: you want to provide a medical device to another organisation, that up until now has been manufactured in-house for patients, for data to support safety and performance of a commercial product Read more about the Health Institution Exemption for general medical devices to find out whether an exemption applies to your study. Please refer to the flow chart and accompanying guidance to help determine if you need to submit an application to MHRA. Contact us Clinical investigation enquiries For specific enquires relating to applications for clinical investigations, contact info@mhra.gov.uk and ensure you add ‘clinical investigation enquiry’ in the subject line. Regulatory advice meetings The MHRA clinical investigations team can offer a comprehensive device regulatory advice meeting. We cannot review individual documents but we can provide guidance on navigating the regulatory landscape. See our information on fees regarding the charges for a regulatory advice meeting To request a regulatory advice meeting, contact the Head of Clinical Investigations mark.grumbridge@mhra.gov.uk . Fees See section 7 of our fees page . A fee under the Medical Devices Regulations 2002: (a) shall be payable when the notice to which it relates is given to the Secretary of State; and (b) shall accompany that notice when it is given. The fees detailed on our fees page also cover applications for device studies in Northern Ireland Payment for a clinical investigation How to make a payment to MHRA . We will create an invoice for the payment and to assist us with the invoice please ensure you provide us with a purchase order number as soon as possible and confirm who is responsible for the payment. Once you have received your invoice and made the payment, you should send evidence of payment by email to CI-applications@mhra.gov.uk and your assigned Regulatory Handler, quoting the MHRA reference (CI/XXXX/XXX). We will not provide a final regulatory decision (approval or objection letter) on the application until we have received payment. Payment easements for small, and medium enterprises Easements are available to SME for clinical investigations. At the point of submission of the application you must provide the MHRA SME approval letter for t"
-    },
-    "manufacturer_obligation": "",
-    "url": "https://www.gov.uk/guidance/notify-mhra-about-a-clinical-investigation-for-a-medical-device",
-    "revision_evidence": {
-      "status": "revision_history",
-      "current_url": "https://www.gov.uk/guidance/notify-mhra-about-a-clinical-investigation-for-a-medical-device",
-      "sections": [
-        {
-          "title": "2026-11-06",
-          "quote": "Added link to \"Guidance on bringing software as a medical device to market\"."
-        }
-      ]
-    },
-    "change_history": [
-      {
-        "date": "2026-11-06",
-        "note": "Added link to \"Guidance on bringing software as a medical device to market\"."
-      },
-      {
-        "date": "2026-08-12",
-        "note": "Adjusted fee waiver process to require SME status at time of eligibility check. Removed ‘pilot’ terminology from fee waiver section."
-      },
-      {
-        "date": "2026-07-23",
-        "note": "Minor clarifications. Minor change to SAE reporting section regarding studies conducted in both Great Britain and Northern Ireland."
-      },
-      {
-        "date": "2026-07-06",
-        "note": "Updated information: Applications for an investigative medicinal product and medical device - Parallel Review"
-      },
-      {
-        "date": "2026-05-19",
-        "note": "Notes added to section 'Fee waiver programme details'"
-      },
-      {
-        "date": "2026-05-14",
-        "note": "Updated the section ‘Applications for an investigative medicinal product and medical device - IMP+Device’ with latest guidance"
-      },
-      {
-        "date": "2026-04-28",
-        "note": "Added fee waiver cover letter requirement for a brief summary of the planned clinical investigation"
-      },
-      {
-        "date": "2026-04-19",
-        "note": "Updated the section Pilot of a medical device clinical investigation fee waiver programme for micro and small sized enterprises to add information on the fees waiver pilot "
-      },
-      {
-        "date": "2026-04-01",
-        "note": "Updated to reflect the Pilot of a medical device clinical investigation fee waiver programme for micro and small sized enterprises has now closed "
-      },
-      {
-        "date": "2026-01-14",
-        "note": "Updated to add latest version of QSR Template Guidance "
-      },
-      {
-        "date": "2026-01-12",
-        "note": "Updated documents: MP+Device Review Applications for an investigational medicinal product and investigational medical device IMP+Device review process flowchart"
-      },
-      {
-        "date": "2026-01-08",
-        "note": ""
-      }
-    ],
-    "change_event_count": 12,
-    "summary_status": "source_extracted",
-    "summary_pinned": true,
-    "summary_pinned_at": "2026-12-03T03:12:03+00:00",
-    "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
-    "summary_pinned_fields": [
-      "summary",
-      "summary_status"
-    ],
-    "summary_pinned_source_date": "2026-11-06",
-    "no": 28,
-    "taewoong_relevant": true,
-    "view_tab": "taewoong",
-    "doc_category": "수평규격/QMS"
-  },
-  {
-    "search_month": "2026-11",
     "publish_date": "2026-11-05",
     "effective_date": "2026-11-05",
     "publisher": "FDA (US)",
@@ -1009,7 +1184,7 @@
     "publish_date": "2026-11-05",
     "change_date": "2026-11-05",
     "source_updated_date": "2026-11-05",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-7d158b06da9d6d858841f93a",
@@ -1278,7 +1453,7 @@
     "publish_date": "2026-10-21",
     "change_date": "2026-10-21",
     "source_updated_date": "2026-10-21",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-00ddcc48dcee2da70678eaa6",
@@ -1323,7 +1498,7 @@
     "publish_date": "2026-02-16",
     "change_date": "2026-10-21",
     "source_updated_date": "2026-10-21",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-590adb1cf1ea14d0ad8c4496",
@@ -1606,7 +1781,7 @@
     "publish_date": "2021-10-27",
     "change_date": "2026-10-05",
     "source_updated_date": "2026-10-05",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-d1ff257e6ea1259dae459787",
@@ -2476,7 +2651,7 @@
     "publish_date": "2026-08-10",
     "change_date": "2026-08-10",
     "source_updated_date": "2026-08-10",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-1bead50d7b03c51a9dfc218e",
@@ -2631,17 +2806,23 @@
     "scope": "",
     "manufacturer_obligation": "",
     "summary": "[개정 이력 주요 내용: 버전 010 → 011]\n• QMS 프로세스의 위험기반 관리 요구사항을 Management task 7에서 task 1로 옮겼다. Task 7은 제품 전 수명주기의 위험관리 감독에 초점을 맞췄다.\n• 호주 TGA의 제조업체·스폰서 간 UDI 책임을 명확히 하고, task 6의 초점을 교육에서 역량으로 바꿨다.\n• PCCP의 AI 기기 한정 표현을 삭제하고, 사이버보안과 시판 후 피드백 관련 내용을 추가했다.\n• 기기 또는 포장 변경 시 새 UDI에 관한 FDA 요구사항을 추가했다. 설계 검토의 적합성 평가 부분에서는 독립 검토자에 관한 기존 FDA 요구사항을 삭제했다.\n• Annex 2에서 ‘critical supplier’를 ‘sterilization and laboratory service suppliers’로 바꿨다.\n위 내용은 공식 개정 이력의 일부이며 Jina Reader가 추출한 텍스트를 바탕으로 했다.",
-    "summary_status": "source_extracted",
+    "summary_status": "source_unavailable",
     "gap_analysis": "",
     "revision_evidence": {
-      "status": "revision_history",
-      "current_url": "https://www.mdsap.global/sites/default/files/2026-07/MDSAP%20AU%20P0002.011%20MDSAP%20Audit%20Approach.pdf",
-      "sections": [
-        {
-          "title": "Summary of Changes from Prior Revisions — Jina Reader 제3자 추출 텍스트 (PDF 바이트 미검증)",
-          "quote": "Changes from version 010 to 011 \n\nMinor wording clarifications throughout \n\nManagement, task 1 – moved the requirements for a risk-based approach to be applied to the control of the quality management system processes from Management task 7 to this task \n\nManagement, task 5 – clarified Australian (TGA) requirements for UDI responsibilities between manufacturer and sponsor \n\nManagement, task 6 – refocused task from training to competence \n\nManagement, task 7 – refocused task to management oversight of risk management throughout the product lifecycle; moved requirements for a risk-based control of QMS processes to Management, Task 1 \n\nDevice Marketing Authorization and Facility Registration, task 3 – revised Predetermined Change Control Plan (PCCP) to remove specificity for Artificial Intelligence enabled devices \n\nMeasurement, Analysis and Improvement, task 12 – added provisions for device cybersecurity and postmarket feedback \n\nDesign and Development, task 7 – added US FDA requirements for device cybersecurity; added  RDC ANVISA 848/2024: Art. 1 to the requirement for Brazil \n\nDesign and Development, task 12 - added US FDA requirements for device cybersecurity; added new linkage to Measurement, Analysis and Improvement \n\nDesign and Development, task 13 – added US FDA requirements for new UDI when the device or packaging changes \n\nDesign and Development, task 14 – removed the old US FDA requirement for an independent reviewer for design review in the “Assessing Conformity” section \n\nProduction and Service Control – task 1 – added Australian (TGA) requirements for UDI; moved assessing conformity for FDA UDI to the country-specific portion of the task \n\nProduction and Service Control – task 16 – amended Australian (TGA) requirements to incorporate UDI \n\nProduction and Service Control – task 18 – added FDA definition of “life-supporting, life-sustaining” device \n\nProduction and Service Control – task 26 – added provisions for devices with software functions to the “Assessing Conformity” for installation activities \n\nPurchasing – task 5 – pointed the reader to Management, task 5 where Australian (TGA) UDI responsibilities between manufacturer and sponsor are clarified \n\nAnnex 2 – replaced “critical supplier” with “sterilization and laboratory service suppliers” 164"
-        }
-      ]
+      "status": "discovery_incomplete",
+      "current_url": "https://www.mdsap.global/documents/library/audit-approach",
+      "detail": "P0002 현재 확인 실패: 422 Client Error: Unprocessable Entity for url: https://r.jina.ai/https://www.mdsap.global/documents/library/audit-approach",
+      "retained_evidence": {
+        "status": "revision_history",
+        "current_url": "https://www.mdsap.global/sites/default/files/2026-07/MDSAP%20AU%20P0002.011%20MDSAP%20Audit%20Approach.pdf",
+        "sections": [
+          {
+            "title": "Summary of Changes from Prior Revisions — Jina Reader 제3자 추출 텍스트 (PDF 바이트 미검증)",
+            "quote": "Changes from version 010 to 011 \n\nMinor wording clarifications throughout \n\nManagement, task 1 – moved the requirements for a risk-based approach to be applied to the control of the quality management system processes from Management task 7 to this task \n\nManagement, task 5 – clarified Australian (TGA) requirements for UDI responsibilities between manufacturer and sponsor \n\nManagement, task 6 – refocused task from training to competence \n\nManagement, task 7 – refocused task to management oversight of risk management throughout the product lifecycle; moved requirements for a risk-based control of QMS processes to Management, Task 1 \n\nDevice Marketing Authorization and Facility Registration, task 3 – revised Predetermined Change Control Plan (PCCP) to remove specificity for Artificial Intelligence enabled devices \n\nMeasurement, Analysis and Improvement, task 12 – added provisions for device cybersecurity and postmarket feedback \n\nDesign and Development, task 7 – added US FDA requirements for device cybersecurity; added  RDC ANVISA 848/2024: Art. 1 to the requirement for Brazil \n\nDesign and Development, task 12 - added US FDA requirements for device cybersecurity; added new linkage to Measurement, Analysis and Improvement \n\nDesign and Development, task 13 – added US FDA requirements for new UDI when the device or packaging changes \n\nDesign and Development, task 14 – removed the old US FDA requirement for an independent reviewer for design review in the “Assessing Conformity” section \n\nProduction and Service Control – task 1 – added Australian (TGA) requirements for UDI; moved assessing conformity for FDA UDI to the country-specific portion of the task \n\nProduction and Service Control – task 16 – amended Australian (TGA) requirements to incorporate UDI \n\nProduction and Service Control – task 18 – added FDA definition of “life-supporting, life-sustaining” device \n\nProduction and Service Control – task 26 – added provisions for devices with software functions to the “Assessing Conformity” for installation activities \n\nPurchasing – task 5 – pointed the reader to Management, task 5 where Australian (TGA) UDI responsibilities between manufacturer and sponsor are clarified \n\nAnnex 2 – replaced “critical supplier” with “sterilization and laboratory service suppliers” 164"
+          }
+        ]
+      },
+      "retained_evidence_stale": true
     },
     "summary_source": {
       "type": "third_party_extracted_official_revision_history",
@@ -2656,7 +2837,9 @@
     "no": 26,
     "taewoong_relevant": true,
     "view_tab": "taewoong",
-    "doc_category": "수평규격/QMS"
+    "doc_category": "수평규격/QMS",
+    "summary_retained_stale": true,
+    "summary_retained_stale_reason": "source_unavailable"
   },
   {
     "search_month": "2026-07",
@@ -2964,7 +3147,7 @@
     "publish_date": "2014-09-01",
     "change_date": "2026-07-20",
     "source_updated_date": "2026-07-20",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-b22e04e05ed5a19229affddf",
@@ -3014,7 +3197,7 @@
     "publish_date": "2013-08-16",
     "change_date": "2026-07-20",
     "source_updated_date": "2026-07-20",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-131a44b6d9fb645c931f0ae5",
@@ -3064,7 +3247,7 @@
     "publish_date": "2021-01-01",
     "change_date": "2026-07-17",
     "source_updated_date": "2026-07-17",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-e93ce43bb4d26665bd9bf13a",
@@ -3175,7 +3358,7 @@
     "publish_date": "2005-07-22",
     "change_date": "2026-07-14",
     "source_updated_date": "2026-07-14",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-abf21e74d23d2fd69a54ba50",
@@ -3580,7 +3763,7 @@
     "publish_date": "2015-01-19",
     "change_date": "2026-06-29",
     "source_updated_date": "2026-06-29",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ac087979ddf593cdd6ed4891",
@@ -4340,7 +4523,7 @@
     "publish_date": "2025-12-03",
     "change_date": "2026-06-11",
     "source_updated_date": "2026-06-11",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-65eeacce3d4bc847e7d81827",
@@ -5031,7 +5214,7 @@
     "publish_date": "2020-12-31",
     "change_date": "2026-05-13",
     "source_updated_date": "2026-05-13",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ba0258b1a7cc1a9918f85437",
@@ -5113,7 +5296,7 @@
     "publish_date": "2026-05-11",
     "change_date": "2026-05-11",
     "source_updated_date": "2026-05-11",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-bbbba75d4584a2fb432a3437",
@@ -5158,7 +5341,7 @@
     "publish_date": "2026-05-11",
     "change_date": "2026-05-11",
     "source_updated_date": "2026-05-11",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-5b4916fcee8c729607024e8e",
@@ -5933,7 +6116,7 @@
     "publish_date": "2015-10-16",
     "change_date": "2026-04-09",
     "source_updated_date": "2026-04-09",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-0c9333ec0780e9eeadea1c4e",
@@ -5943,7 +6126,7 @@
     "summary_source": {
       "type": "official_document_excerpt",
       "url": "https://www.gov.uk/drug-device-alerts",
-      "text": "Alerts, recalls and safety information: medicines and medical devices From: Medicines and Healthcare products Regulatory Agency Drug Safety Update Search Alerts, recalls and safety information: medicines and medical devices Search Filter results Skip to results Filter 1,479 messages Message type Message type Field safety notice National patient safety alert Device safety information Medicines recall/notification MHRA Safety Roundup Medical specialty Medical specialty Anaesthetics and intensive care Breastfeeding Cancer Cardiovascular disease and lipidology Care home staff Cosmetic surgery Critical care Dentistry Dermatology Dispensing GP practices Ear, nose and throat Emergency medicine Endocrinology, diabetology and metabolism General practice General surgery GI, hepatology and pancreatic disorders Haematology and oncology Immunology and vaccination Immunosuppression and transplantation Infection prevention Infectious disease Neurology Nutrition and dietetics Obstetrics & gynaecology and fertility Ophthalmology Orthopaedics Paediatrics and neonatology Pain management and palliation Pathology Pharmacy Physiotherapy and occupational therapy Pregnancy Psychiatry Radiology and imaging Renal medicine Respiratory disease and allergy Rheumatology Theatre practitioners Urology and nephrology Vascular and cardiac surgery Issued Issued after For example, 2005 or 21/11/2014 Issued before For example, 2005 or 21/11/2014 1,479 messages Clear all filters Go to search results Filter results 1,479 messages Skip to results Get emails Subscribe to feed 1,479 messages Field Safety Notices: 30 November to 4 December 2026 List of Field Safety Notices from 30 November to 4 December 2026. Alert type: Field safety notice Issued: 8 December 2026 Safe use of insulin pumps: important steps to prevent over- and under-infusion of insulin (DSI/2026/016) The MHRA has received reports of serious harm following unintended over- and under-infusion of insulin associated with priming issues, blockages and insulin leakages. In certain circumstances, alerts may not be triggered. Alert type: Device safety information Medical specialism: Endocrinology, diabetology and metabolism and 3 others Issued: 8 December 2026 Class 4 Medicines Defect Notification: Dawa Limited, Metronidazole 200mg Tablets, EL(26)A/53 Dawa Limited have informed the MHRA that a small number of packs of Metronidazole 200 mg Tablets have been incorrectly packed with the Patient Information Leaflet (PIL) for Metronidazole 500 mg Tablets. Alert type: Medicines recall/notification Medical specialism: Dispensing GP practices and 1 others Issued: 7 December 2026 Steriflush prefilled syringes supplied in Procedure Packs: stop using affected products and quarantine all remaining stock DSI/2026/015 Sterisets Manufacturing S.A. have initiated a recall of Steriflush prefilled syringes as directed by the Portuguese competent authority Infarmed. This follows regulatory concerns identified during an inspection. Users should… Alert type: Device safety information Medical specialism: Anaesthetics and intensive care and 10 others Issued: 3 December 2026 Field Safety Notices: 23 to 27 November 2026 List of Field Safety Notices from 23 to 27 November 2026. Alert type: Field safety notice Issued: 2 December 2026 MHRA Safety Roundup: November 2026 Summary of the latest safety advice for medicines and medical device users Alert type: MHRA Safety Roundup Medical specialism: Anaesthetics and intensive care and 39 others Issued: 26 November 2026 Class 4 Medicines Defect Notification: Takeda UK Limited, PROSTAP PD DCS 1.88 mg powder and solvent for prolonged-release suspension for injection in pre-filled syringe, EL(26)A/52 Takeda UK Limited has identified an error in the administration instructions and labelling for PROSTAP PD DCS 1.88 mg. The product should only be administered by subcutaneous injection. Alert type: Medicines recall/notification Medical specialism: Dispensing GP practices and 4 others Issued: 25 Novemb"
+      "text": "Alerts, recalls and safety information: medicines and medical devices From: Medicines and Healthcare products Regulatory Agency Drug Safety Update Search Alerts, recalls and safety information: medicines and medical devices Search Filter results Skip to results Filter 1,480 messages Message type Message type Field safety notice National patient safety alert Device safety information Medicines recall/notification MHRA Safety Roundup Medical specialty Medical specialty Anaesthetics and intensive care Breastfeeding Cancer Cardiovascular disease and lipidology Care home staff Cosmetic surgery Critical care Dentistry Dermatology Dispensing GP practices Ear, nose and throat Emergency medicine Endocrinology, diabetology and metabolism General practice General surgery GI, hepatology and pancreatic disorders Haematology and oncology Immunology and vaccination Immunosuppression and transplantation Infection prevention Infectious disease Neurology Nutrition and dietetics Obstetrics & gynaecology and fertility Ophthalmology Orthopaedics Paediatrics and neonatology Pain management and palliation Pathology Pharmacy Physiotherapy and occupational therapy Pregnancy Psychiatry Radiology and imaging Renal medicine Respiratory disease and allergy Rheumatology Theatre practitioners Urology and nephrology Vascular and cardiac surgery Issued Issued after For example, 2005 or 21/11/2014 Issued before For example, 2005 or 21/11/2014 1,480 messages Clear all filters Go to search results Filter results 1,480 messages Skip to results Get emails Subscribe to feed 1,480 messages Do not use heated or frozen tummy belts for baby colic: risk of serious burns (DSI/2026/017) Parents and caregivers should not use heated or frozen tummy belts on babies, including for the relief of colic, wind, reflux or associated discomfort. Suppliers must immediately cease sale and supply of these products. Alert type: Device safety information Medical specialism: Anaesthetics and intensive care and 8 others Issued: 9 December 2026 Field Safety Notices: 30 November to 4 December 2026 List of Field Safety Notices from 30 November to 4 December 2026. Alert type: Field safety notice Issued: 8 December 2026 Safe use of insulin pumps: important steps to prevent over- and under-infusion of insulin (DSI/2026/016) The MHRA has received reports of serious harm following unintended over- and under-infusion of insulin associated with priming issues, blockages and insulin leakages. In certain circumstances, alerts may not be triggered. Alert type: Device safety information Medical specialism: Endocrinology, diabetology and metabolism and 3 others Issued: 8 December 2026 Class 4 Medicines Defect Notification: Dawa Limited, Metronidazole 200mg Tablets, EL(26)A/53 Dawa Limited have informed the MHRA that a small number of packs of Metronidazole 200 mg Tablets have been incorrectly packed with the Patient Information Leaflet (PIL) for Metronidazole 500 mg Tablets. Alert type: Medicines recall/notification Medical specialism: Dispensing GP practices and 1 others Issued: 7 December 2026 Steriflush prefilled syringes supplied in Procedure Packs: stop using affected products and quarantine all remaining stock DSI/2026/015 Sterisets Manufacturing S.A. have initiated a recall of Steriflush prefilled syringes as directed by the Portuguese competent authority Infarmed. This follows regulatory concerns identified during an inspection. Users should… Alert type: Device safety information Medical specialism: Anaesthetics and intensive care and 10 others Issued: 3 December 2026 Field Safety Notices: 23 to 27 November 2026 List of Field Safety Notices from 23 to 27 November 2026. Alert type: Field safety notice Issued: 2 December 2026 MHRA Safety Roundup: November 2026 Summary of the latest safety advice for medicines and medical device users Alert type: MHRA Safety Roundup Medical specialism: Anaesthetics and intensive care and 39 others Issued: 26 November 2026 Class 4 Medicines Defect Notification: Take"
     },
     "manufacturer_obligation": "",
     "url": "https://www.gov.uk/drug-device-alerts",
@@ -6028,7 +6211,7 @@
     "publish_date": "2026-04-02",
     "change_date": "2026-04-02",
     "source_updated_date": "2026-04-02",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-1f0e8395320734980ec369eb",
@@ -6073,7 +6256,7 @@
     "publish_date": "2016-11-07",
     "change_date": "2026-04-01",
     "source_updated_date": "2026-04-01",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-f80e8892d80474ed0865e3c4",
@@ -6417,7 +6600,7 @@
     "publish_date": "2026-03-30",
     "change_date": "2026-03-30",
     "source_updated_date": "2026-07-23",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ea6bb355f82ffb46e4eb5009",
@@ -6758,7 +6941,7 @@
     "publish_date": "2022-10-25",
     "change_date": "2026-03-12",
     "source_updated_date": "2026-03-12",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-07b7de953b5528a936c5473b",
@@ -6812,7 +6995,7 @@
     "publish_date": "2025-10-01",
     "change_date": "2026-03-09",
     "source_updated_date": "2026-03-09",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-45e55c8d605f5d700e3f2aa4",
@@ -6968,7 +7151,7 @@
     "publish_date": "2017-08-29",
     "change_date": "2026-02-20",
     "source_updated_date": "2026-06-11",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-bed781541495c0faca6b249a",
@@ -7022,7 +7205,7 @@
     "publish_date": "2020-12-31",
     "change_date": "2026-02-20",
     "source_updated_date": "2026-02-20",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-088ac07be69f76a1a3661e50",
@@ -7101,7 +7284,7 @@
     "publish_date": "2026-02-16",
     "change_date": "2026-02-16",
     "source_updated_date": "2026-02-16",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-685af3320301b16864a8716d",
@@ -7146,7 +7329,7 @@
     "publish_date": "2026-02-16",
     "change_date": "2026-02-16",
     "source_updated_date": "2026-02-16",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-d1492682b465078d9bcff617",
@@ -7431,7 +7614,7 @@
     "publish_date": "2025-12-17",
     "change_date": "2026-01-20",
     "source_updated_date": "2026-01-20",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-e72f7ba96219387b46c671f0",
@@ -7624,7 +7807,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7661,7 +7844,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7698,7 +7881,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7735,7 +7918,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7772,7 +7955,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7805,12 +7988,17 @@
     "manufacturer_obligation": "",
     "url": "https://www.pmda.go.jp/files/000248606.pdf",
     "gap_analysis": {
-      "past_text": "This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 1 / 3 Tentative translation of MHLW MO 1 for Remanufactured Single-Use Devices Regulations for Enforcement of the Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices (MHW Ordinance No. 1, 1961) (Matters to be observed by marketing authorization holders of medical devices or in vitro diagnostics) Article 114-54 Matters to be observed by marketing authorization holders of medical devices or in vitro diagnostics specified in Paragraph 1, Article 23-2-15 of the Act are as follows. [4] A person with bacteriological knowledge shall be appointed as an assistant to the Marketing Supervisor-general of medical devices, etc. if none of the Marketing Supervisor- general of medical devices, etc., Domestic Quality Operation Manager, and Safety Management Supervisor of medical devices, etc. of a marketing authorization holder of biological products (limited to medical devices) or re-manufactured single-use medical devices has bacteriological knowledge. [9] Marketing authorization holders of re-manufactured single-use medical devices shall continuously check for any changes in raw materials of the original medical devices (single- use medical devices intended for re-manufacturing, which have not been re-manufactured yet; the same shall apply hereinafter) and any of the other changes that may affect the quality, effectiveness, and safety of re-manufactured single-use medical devices and take necessary measures, such as changes in design, to ensure the quality, effectiveness, and safety of re- manufactured single-use medical devices if such changes occur. [10] Marketing authorization holders of re-manufactured single-use medical devices shall continuously collect information on malfunctions and recalls of the original medical devices and other information on the quality, effectiveness, and safety of the devices, examine the impact on the quality, effectiveness, and safety of the re-manufactured single-use medical devices based on the collected information, and take measures necessary to prevent the occurrence or spread of hazards to the public health and hygiene. [11] Marketing authorization holders of re-manufactured single-use medical devices shall promptly provide the following information to marketing authorization holders of original medical devices, emergency approval holders of foreign manufactured medical devices, etc., or foreign manufacturers of designated specially-controlled medical devices, etc. A. Approval under Paragraph 1 or Paragraph 15, Article 23-2-5 of the Act for re- manufactured single-use medical devices (cases where a designated marketing This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 2 / 3 authorization holder of foreign manufactured medical devices, etc. is provided with information under Item 1, Paragraph 1, Article 114-76 for re-manufactured single-use medical devices) if granted B. Information on disposal, recall, discontinuation of marketing, provision of information, and other necessary measures taken for re-manufactured single-use medical devices due to quality-related reasons, etc. (excluding cases where the conduct of such measures is obviously attributable to re-manufacturing of the re-manufactured single-use medical devices) if implemented C. Information on planning and implementation of disposal, recall, discontinuation of marketing, revision of precautions, etc. (matters listed in each item of Paragraph 2, Article 63-2 of the Act or information on precautions, etc. specified in Paragraph 2, Article 68-2 of the Act) or other safety assurance measures considered to require provision of information to marketing authorization holders of original medical devices, emergency approval holders of foreign manufactured medical devices, etc., or foreign manufacturers of designated specially-controlled medical devices, etc. as well as safety management information examined in planning [12] When marketing authorization holders of re-manufactured single-use medical devices transport single-use medical devices used in medical institutions, which have not been cleaned and sterilized yet (excluding transportation by a vessel or airplane; the same shall apply hereinafter in this item), the following items shall be met. A. When transporting, enclose devices in containers. B. The containers specified in the preceding item shall meet the following criteria. (1) They can be handled easily and safely. (2) There is no risk of cracking and damage, etc. due to vibration and changes in temperature and internal pressure, etc. expected during transportation. (3) Measures, such as attaching a seal that does not break easily, are taken to prevent the containers from being opened without a reason. (4) The containers shall have sufficient strength and water resistance not to cause leakage of the contents. (5) When they are used repeatedly, it shall be easy to remove contamination by microorganisms, etc. which may be pathogenic. (6) The containers shall be labeled to indicate that single-use medical devices used in medical institutions are enclosed. C. Loading of cargoes onto vehicles, etc. shall be done so that safety will not be compromised by movement, turnover, and falling, etc. during transportation. This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 3 / 3 D. They shall be separated from the other cargoes during transportation to prevent them from being mixed with the other cargoes. E. A document that describes a method for handling cargoes, measures to be taken in the event of an accident, and other matters to be considered for transportation shall be carried out. F. If any contamination by microorganisms, etc. that may be pathogenic is caused by cargoes, the spread of the contamination should be promptly prevented, and decontamination should be performed. G. The date and method of transportation, consignee or consignor, and person who carries out the transportation, shall be recorded. The records should be retained for 5 years. H. When transportation is outsourced to a third party, the third party shall carry out the transportation by a method conforming to the following matters. (1) Do not subcontract. (2) A contract acceptor shall transport by a method conforming to the matters described in A to G. In addition, necessary matters for this shall be arranged and retained in writing. (Matters to be observed by manufacturers of medical devices) Article 114-54-2 Regarding matters to be observed by manufacturers of medical devices specified in Paragraph 3, Article 23-2-15 of the Act (including cases where it is applied mutatis mutandis pursuant to Article 23-2-19 of the Act), if the Medical Device Responsible Engineer Manager at a manufacturing site that manufactures re-manufactured single-use medical devices (excluding manufacturing sites related to manufacturing processes specified in E, Item 4, Paragraph 1, Article 114-8) is not a physician or has no bacteriological knowledge or expertise in sterilization of medical devices, a physician or person with such knowledge shall be appointed as an assistant to the Medical Device Responsible Engineer Manager.",
-      "present_text": "Tentative translation of MHLW MO1 (Regulations for Enforcement of the Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices)",
-      "diff_html": "<div class=\"diff-del\">This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 1 / 3 Tentative translation of MHLW MO 1 for Remanufactured Single-Use Devices Regulations for Enforcement of the Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices (MHW Ordinance No. 1, 1961) (Matters to be observed by marketing authorization holders of medical devices or in vitro diagnostics) Article 114-54 Matters to be observed by marketing authorization holders of medical devices or in vitro diagnostics specified in Paragraph 1, Article 23-2-15 of the Act are as follows. [4] A person with bacteriological knowledge shall be appointed as an assistant to the Marketing Supervisor-general of medical devices, etc. if none of the Marketing Supervisor- general of medical devices, etc., Domestic Quality Operation Manager, and Safety Management Supervisor of medical devices, etc. of a marketing authorization holder of biological products (limited to medical devices) or re-manufactured single-use medical devices has bacteriological knowledge. [9] Marketing authorization holders of re-manufactured single-use medical devices shall continuously check for any changes in raw materials of the original medical devices (single- use medical devices intended for re-manufacturing, which have not been re-manufactured yet; the same shall apply hereinafter) and any of the other changes that may affect the quality, effectiveness, and safety of re-manufactured single-use medical devices and take necessary measures, such as changes in design, to ensure the quality, effectiveness, and safety of re- manufactured single-use medical devices if such changes occur. [10] Marketing authorization holders of re-manufactured single-use medical devices shall continuously collect information on malfunctions and recalls of the original medical devices and other information on the quality, effectiveness, and safety of the devices, examine the impact on the quality, effectiveness, and safety of the re-manufactured single-use medical devices based on the collected information, and take measures necessary to prevent the occurrence or spread of hazards to the public health and hygiene. [11] Marketing authorization holders of re-manufactured single-use medical devices shall promptly provide the following information to marketing authorization holders of original medical devices, emergency approval holders of foreign manufactured medical devices, etc., or foreign manufacturers of designated specially-controlled medical devices, etc. A. Approval under Paragraph 1 or Paragraph 15, Article 23-2-5 of the Act for re- manufactured single-use medical devices (cases where a designated marketing This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 2 / 3 authorization holder of foreign manufactured medical devices, etc. is provided with information under Item 1, Paragraph 1, Article 114-76 for re-manufactured single-use medical devices) if granted B. Information on disposal, recall, discontinuation of marketing, provision of information, and other necessary measures taken for re-manufactured single-use medical devices due to quality-related reasons, etc. (excluding cases where the conduct of such measures is obviously attributable to re-manufacturing of the re-manufactured single-use medical devices) if implemented C. Information on planning and implementation of disposal, recall, discontinuation of marketing, revision of precautions, etc. (matters listed in each item of Paragraph 2, Article 63-2 of the Act or information on precautions, etc. specified in Paragraph 2, Article 68-2 of the Act) or other safety assurance measures considered to require provision of information to marketing authorization holders of original medical devices, emergency approval holders of foreign manufactured medical devices, etc., or foreign manufacturers of designated specially-controlled medical devices, etc. as well as safety management information examined in planning [12] When marketing authorization holders of re-manufactured single-use medical devices transport single-use medical devices used in medical institutions, which have not been cleaned and sterilized yet (excluding transportation by a vessel or airplane; the same shall apply hereinafter in this item), the following items shall be met. A. When transporting, enclose devices in containers. B. The containers specified in the preceding item shall meet the following criteria. (1) They can be handled easily and safely. (2) There is no risk of cracking and damage, etc. due to vibration and changes in temperature and internal pressure, etc. expected during transportation. (3) Measures, such as attaching a seal that does not break easily, are taken to prevent the containers from being opened without a reason. (4) The containers shall have sufficient strength and water resistance not to cause leakage of the contents. (5) When they are used repeatedly, it shall be easy to remove contamination by microorganisms, etc. which may be pathogenic. (6) The containers shall be labeled to indicate that single-use medical devices used in medical institutions are enclosed. C. Loading of cargoes onto vehicles, etc. shall be done so that safety will not be compromised by movement, turnover, and falling, etc. during transportation. This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 3 / 3 D. They shall be separated from the other cargoes during transportation to prevent them from being mixed with the other cargoes. E. A document that describes a method for handling cargoes, measures to be taken in the event of an accident, and other matters to be considered for transportation shall be carried out. F. If any contamination by microorganisms, etc. that may be pathogenic is caused by cargoes, the spread of the contamination should be promptly prevented, and decontamination should be performed. G. The date and method of transportation, consignee or consignor, and person who carries out the transportation, shall be recorded. The records should be retained for 5 years. H. When transportation is outsourced to a third party, the third party shall carry out the transportation by a method conforming to the following matters. (1) Do not subcontract. (2) A contract acceptor shall transport by a method conforming to the matters described in A to G. In addition, necessary matters for this shall be arranged and retained in writing. (Matters to be observed by manufacturers of medical devices) Article 114-54-2 Regarding matters to be observed by manufacturers of medical devices specified in Paragraph 3, Article 23-2-15 of the Act (including cases where it is applied mutatis mutandis pursuant to Article 23-2-19 of the Act), if the Medical Device Responsible Engineer Manager at a manufacturing site that manufactures re-manufactured single-use medical devices (excluding manufacturing sites related to manufacturing processes specified in E, Item 4, Paragraph 1, Article 114-8) is not a physician or has no bacteriological knowledge or expertise in sterilization of medical devices, a physician or person with such knowledge shall be appointed as an assistant to the Medical Device Responsible Engineer Manager.</div>\n<div class=\"diff-add\">Tentative translation of MHLW MO1 (Regulations for Enforcement of the Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices)</div>"
+      "past_text": "변경된 내용 없음",
+      "present_text": "변경된 내용 없음",
+      "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "date_note": "PDF 링크에 발행일·개정 연도 표기 없음 — 상시 참고문서",
+    "summary_source": {
+      "type": "official_document_excerpt",
+      "url": "https://www.pmda.go.jp/files/000248606.pdf",
+      "text": "This English document is only for reference purpose. In case of any discrepancy, the \nJapanese text shall prevail. \n \n1 / 3 \nTentative translation of MHLW MO 1 for Remanufactured Single-Use Devices \n \nRegulations for Enforcement of the Act on Securing Quality, Efficacy and Safety of \nProducts Including Pharmaceuticals and Medical Devices  \n(MHW Ordinance No. 1, 1961) \n \n(Matters to be observed by marketing authorization holders of medical devices or in vitro \ndiagnostics) \nArticle 114-54 Matters to be observed by marketing authorization holders of medical devices \nor in vitro diagnostics specified in Paragraph 1, Article 23-2-15 of the Act are as follows. \n[4] A person with bacteriological knowledge shall be appointed as an assistant to the \nMarketing Supervisor-general of medical devices, etc. if none of the Marketing Supervisor-\ngeneral of medical devices, etc., Domestic Quality Operation Manager, and Safety \nManagement Supervisor of medical devices, etc. of a marketing authorization holder of \nbiological products (limited to medical devices) or re-manufactured single-use medical \ndevices has bacteriological knowledge. \n[9] Marketing authorization holders of re-manufactured single-use medical devices shall \ncontinuously check for any changes in raw materials of the original medical devices (single-\nuse medical devices intended for re-manufacturing, which have not been re-manufactured \nyet; the same shall apply hereinafter) and any of the other changes that may affect the quality, \neffectiveness, and safety of re-manufactured single-use medical devices and take necessary \nmeasures, such as changes in design, to ensure the quality, effectiveness, and safety of re-\nmanufactured single-use medical devices if such changes occur. \n[10] Marketing authorization holders of re-manufactured single-use medical devices shall \ncontinuously collect information on malfunctions and recalls of the original medical devices \nand other information on the quality, effectiveness, and safety of the devices, examine the \nimpact on the quality, effectiveness, and safety of the re-manufactured single-use medical \ndevices based on the collected information, and take measures necessary to prevent the \noccurrence or spread of hazards to the public health and hygiene. \n[11] Marketing authorization holders of re-manufactured single-use medical devices shall \npromptly provide the following information to marketing authorization holders of original \nmedical devices, emergency approval holders of foreign manufactured medical devices, etc., \nor foreign manufacturers of designated specially-controlled medical devices, etc. \n A. Approval under Paragraph 1 or Paragraph 15, Article 23-2-5 of the Act for re-\nmanufactured single-use medical devices (cases where a designated marketing \nThis English document is only for reference purpose. In case of any discrepancy, the \nJapanese text shall prevail. \n \n2 / 3 \nauthorization holder of foreign manufactured medical devices, etc. is provided with \ninformation under Item 1, Paragraph 1, Article 114-76 for re-manufactured single-use medical \ndevices) if granted \n B. Information on disposal, recall, discontinuation of marketing, provision of information, \nand other necessary measures taken for re-manufactured single-use medical devices due to \nquality-related reasons, etc. (excluding cases where the conduct of such measures is \nobviously attributable to re-manufacturing of the re-manufactured single-use medical \ndevices) if implemented \n C. Information on planning and implementation of disposal, recall, discontinuation of \nmarketing, revision of precautions, etc. (matters listed in each item of Paragraph 2, Article \n63-2 of the Act or information on precautions, etc. specified in Paragraph 2, Article 68-2 of \nthe Act) or other safety assurance measures considered to require provision of information \nto marketing authorization holders of original medical devices, emergency approval holders \nof foreign manufactured medical devi"
+    },
     "summary_pinned": true,
     "summary_pinned_at": "2026-12-03T03:12:03+00:00",
     "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
@@ -7840,7 +8028,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-10",
     "date_note": "PDF 링크에 발행일·개정 연도 표기 없음 — 상시 참고문서",
     "summary_source": {
       "type": "official_document_excerpt",
