@@ -1,10 +1,46 @@
 [
   {
     "search_month": "2026-12",
+    "publish_date": "2026-12-11",
+    "change_date": "2026-12-11",
+    "source_updated_date": "2026-12-11",
+    "collected_date": "2026-12-11",
+    "effective_date": null,
+    "publisher": "MHRA (UK)",
+    "doc_no": "MHRA-711c080ff9c63697f454a171",
+    "title": "MHRA seeks views on software and AI medical devices improvements",
+    "summary": "[문서 목적] \n본 문서는 소프트웨어 및 AI 의료기기의 변경 절차를 유연하게 개선하기 위한 '사전 결정 변경 통제 계획(PCCP)' 초안 가이던스를 발표하고, 이에 대한 대중의 의견을 수렴하기 위해 작성되었습니다. 이는 National Commission의 권고안을 이행하기 위한 첫 번째 조치입니다.\n\n[핵심 내용]\n* PCCP를 도입하여 제조업체가 특정 변경 사항을 인증 단계에서 미리 승인받을 수 있게 함으로써, 매 변경마다 새로운 규제 절차를 거치는 번거로움을 해소하고자 합니다.\n* 변경의 범위(envelope)를 사전에 정의하여 제조업체가 새로운 데이터나 임상 현장의 요구에 신속하게 대응할 수 있는 환경을 조성합니다.\n* 유연한 접근 방식을 채택하되, 기기의 성능과 안전성을 유지하기 위한 증거, 테스트, 제어 및 모니터링 체계는 사전에 명확히 설정해야 합니다.\n* 규정된 변경 범위를 벗어나는 수정 사항은 기존의 일반적인 규제 요건을 동일하게 적용받습니다.\n\n[주요 요구사항 또는 변경사항]\n* 제조업체는 기기의 향후 변경 가능 범위, 변경 방법, 평가 절차 및 적용할 안전성 검증 자료를 사전에 계획하여 제시해야 합니다.\n* 인증 과정에서 승인 기관(Approved Bodies)과 사전에 합의된 계획(PCCP) 내에서 이루어지는 변경은 별도의 승인 절차 없이 수행 가능합니다.\n\n[적용 범위]\n* 적용 규정: AI가 포함된 소프트웨어 의료기기 관련 규제 체계\n* 적용 대상: 소프트웨어 및 AI 기술을 활용하는 의료기기 제조업체\n\n[Manufacturer obligation]\n제조업체는 기기의 변경 범위와 그에 따른 평가, 테스트, 제어, 모니터링 계획을 사전에 설정하고 문서화해야 할 의무가 있습니다. 또한, 합의된 계획(PCCP) 범위를 벗어나는 변경에 대해서는 기존의 표준 규제 요건을 준수해야 할 책임이 있습니다.\n\n[시행일 및 일정]\n* 의견 수렴 기간: 2026년 12월 11일 ~ 2027년 2월 12일\n* 시행일: 원문에서 확인되지 않음(현재는 초안에 대한 의견 수렴 단계임)\n\n[확인 필요 사항]\n* 제시된 PCCP 초안 가이던스의 구체적인 기술적 기준과 세부 요건은 기사에 명시된 공식 링크(https://www.gov.uk/government/consultations/draft-guidance-on-predetermined-change-control-plans-pccps)에 포함된 원문 가이던스를 확인해야 합니다.\n\n[최근 공식 변경 (2026-12-11)]\n처음 출판되었습니다.",
+    "scope": "",
+    "summary_source": {
+      "type": "official_document_excerpt",
+      "url": "https://www.gov.uk/government/news/mhra-seeks-views-on-software-and-ai-medical-devices-improvements",
+      "text": "Press release MHRA seeks views on software and AI medical devices improvements Draft guidance on Predetermined Change Control Plans marks first commitment delivered following Government’s response to National Commission's recommendations. From: Medicines and Healthcare products Regulatory Agency and James Frith MP Published: 11 December 2026 The Medicines and Healthcare products Regulatory Agency (MHRA) today published draft guidance for public comment that could make it easier for manufacturers to change software and artificial intelligence (AI) medical devices while maintaining clear safeguards for product performance and safety. The guidance covers the MHRA’s proposals for Predetermined Change Control Plans (PCCPs). These would let manufacturers plan certain changes to an AI-enabled medical device in advance, and agree them during the certification process with approved bodies, instead of going through a new regulatory process each time. It is the first named recommendation of the National Commission into the Regulation of AI in Healthcare being delivered, following the Government’s acceptance of all 44 recommendations. The proposals are going out for public comment just 2 months after the government accepted those recommendations. Software medical devices are often intended, and may need, to be changed much faster than traditional devices. New data, evidence or functionality can create opportunities to improve how they perform and the benefits they offer patients. Predetermined Change Control Plans (PCCPs) allow manufacturers to agree certain changes to medical devices in advance, without needing separate approval for every update. The approach builds on internationally recognised principles. The MHRA is taking these foundations further, proposing a more flexible approach for software medical devices, including those using AI. Manufacturers could propose a defined envelope of changes rather than specifying every update in advance, allowing them to respond more quickly to new evidence and real-world use while maintaining safety and performance. Under the proposed approach, manufacturers would set out in advance what could change in a device and how they would make and assess those changes. They would also set out what evidence, testing, controls and monitoring would apply. Any changes outside those boundaries would still need to meet the usual regulatory requirements. The MHRA believes this flexible approach could give innovators a clear, predictable mechanism to better support the pace of innovation. It could also help beneficial improvements reach patients and the NHS without unnecessary delay, while keeping safeguards in place. Minister for Health Innovation, James Frith said: “AI has enormous potential to transform healthcare, improve patient outcomes and give NHS staff more time to care. “Our regulatory system must keep pace with the technology it regulates. Patient safety and the pace of innovation should be mutually reinforcing, not competing ambitions. “AI will continue to evolve and improve, and our approach to regulation must reflect that. “This draft guidance is an important step in delivering the National Commission’s recommendations, giving manufacturers greater clarity and confidence to improve their technologies, within agreed safety parameters. “Innovation will be adopted at the speed of trust, bringing the benefits of advances in technology to patients and the NHS sooner. I encourage industry, clinicians, researchers and, importantly, patients and those who represent them to ensure their views are heard.” Lawrence Tallon, Chief Executive of the MHRA, said: “The National Commission set out a blueprint for regulating AI in healthcare, and this draft guidance is the first major milestone in our commitments. AI-enabled medical devices can improve quickly, and our proposed approach would allow planned changes within clear boundaries. That means greater agility for innovators and faster access to improvements for"
+    },
+    "manufacturer_obligation": "",
+    "url": "https://www.gov.uk/government/news/mhra-seeks-views-on-software-and-ai-medical-devices-improvements",
+    "revision_evidence": {
+      "status": "discovery_incomplete",
+      "current_url": "https://www.gov.uk/government/news/mhra-seeks-views-on-software-and-ai-medical-devices-improvements",
+      "detail": "First publication; prior version not established"
+    },
+    "change_history": [
+      {
+        "date": "2026-12-11",
+        "note": "First published."
+      }
+    ],
+    "change_event_count": 1,
+    "taewoong_relevant": true,
+    "view_tab": "taewoong",
+    "doc_category": "수평규격/QMS",
+    "no": 237
+  },
+  {
+    "search_month": "2026-12",
     "publish_date": "2014-12-18",
     "change_date": "2026-12-10",
     "source_updated_date": "2026-12-10",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-37a3b57edb7dc1cc9d8666f3",
@@ -133,9 +169,9 @@
       ]
     },
     "gap_analysis": {
-      "past_text": "과거 이력 확인 실패",
-      "present_text": "개정일자: 2026-12-10\n\n주요내용] - 가. 체외진단장비에 대한 제조(수입) 신고서 작성시 원재료 항목 기재 생략(안 제9조제2호) 1등급 신고 대상 체외진단의료기기 중 체외진단시약에 비해 상대적으로 원재료 관리 중요도가 낮은 체외진단장비는 제조(수입) 신고서의 원재료 항목 기재를 생략할 수 있도록 함 - 나. 임상적 성능시험자료에 대한 첨부자료 요건 추가(안 제27조제1항, 제2항) 1) 최근 국내 제조업체의 해외 풍토병 검사시약의 개발 및 수출 수요가 증가하고 있으나, 발생 국가 현지에서 수행된 임상 데이터의 국내 허가 진입장벽이 존재함 2) 이에 세계보건기구의 사전적격성평가(WHO-PQ) 당시 제출하여 인정되었거나 사전적격성평가(PQ) 등재 결정에 반영되었음을 확인한 임상적 성능시험 자료를 국내 허가를 위한 첨부자료의 요건에 추가하여 중복 임상시험 부담을 해소함으로써 신속한 제품화 지원을 통한 글로벌 규제 경쟁력 강화를 도모하고자 함 - 다. 공중보건 위기대응 체외진단의료기기의 판매업 신고 면제 범위 확대(안 제54조제3호) 개인용 코로나19 진단키트뿐 아니라 갑작스런 감염병 유행 등 공중보건 위기상황에서 진단시약에 대해 한시적으로 판매업 신고를 면제하여 신속한 공급이 이루어질 수 있도록 하고자 함 - 라. 품목허가를 재신청하는 경우의 신속 처리(안 제62조의2) 임상적 성능시험 자료가 미비한 사유만으로 품목허가신청서가 반려된 체외진단의료기기에 대해 품목허가를 재신청하는 경우, 이미 적합성을 확인한 자료의 중복 심사를 방지하고 보완된 자료만을 효율적으로 검토할 수 있는 근거를 마련함으로써 허가？심사의 효율성을 제고하여 우수한 체외진단의료기기가 적기에 시장에 진입할 수 있도록 지원하고자 함\n\n공식 개정 공고: https://www.mfds.go.kr/brd/m_207/view.do?seq=15214&srchFr=&srchTo=&srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&srchTp=0&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
-      "diff_html": "<div class=\"diff-del\">과거 이력 확인 실패</div>\n<div class=\"diff-add\">개정일자: 2026-12-10<br><br>주요내용] - 가. 체외진단장비에 대한 제조(수입) 신고서 작성시 원재료 항목 기재 생략(안 제9조제2호) 1등급 신고 대상 체외진단의료기기 중 체외진단시약에 비해 상대적으로 원재료 관리 중요도가 낮은 체외진단장비는 제조(수입) 신고서의 원재료 항목 기재를 생략할 수 있도록 함 - 나. 임상적 성능시험자료에 대한 첨부자료 요건 추가(안 제27조제1항, 제2항) 1) 최근 국내 제조업체의 해외 풍토병 검사시약의 개발 및 수출 수요가 증가하고 있으나, 발생 국가 현지에서 수행된 임상 데이터의 국내 허가 진입장벽이 존재함 2) 이에 세계보건기구의 사전적격성평가(WHO-PQ) 당시 제출하여 인정되었거나 사전적격성평가(PQ) 등재 결정에 반영되었음을 확인한 임상적 성능시험 자료를 국내 허가를 위한 첨부자료의 요건에 추가하여 중복 임상시험 부담을 해소함으로써 신속한 제품화 지원을 통한 글로벌 규제 경쟁력 강화를 도모하고자 함 - 다. 공중보건 위기대응 체외진단의료기기의 판매업 신고 면제 범위 확대(안 제54조제3호) 개인용 코로나19 진단키트뿐 아니라 갑작스런 감염병 유행 등 공중보건 위기상황에서 진단시약에 대해 한시적으로 판매업 신고를 면제하여 신속한 공급이 이루어질 수 있도록 하고자 함 - 라. 품목허가를 재신청하는 경우의 신속 처리(안 제62조의2) 임상적 성능시험 자료가 미비한 사유만으로 품목허가신청서가 반려된 체외진단의료기기에 대해 품목허가를 재신청하는 경우, 이미 적합성을 확인한 자료의 중복 심사를 방지하고 보완된 자료만을 효율적으로 검토할 수 있는 근거를 마련함으로써 허가？심사의 효율성을 제고하여 우수한 체외진단의료기기가 적기에 시장에 진입할 수 있도록 지원하고자 함<br><br>공식 개정 공고: https://www.mfds.go.kr/brd/m_207/view.do?seq=15214&amp;srchFr=&amp;srchTo=&amp;srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&amp;srchTp=0&amp;itm_seq_1=0&amp;itm_seq_2=0&amp;multi_itm_seq=0&amp;company_cd=&amp;company_nm=&amp;page=1<br><br><a href=\"https://www.mfds.go.kr/brd/m_207/view.do?seq=15214&amp;srchFr=&amp;srchTo=&amp;srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&amp;srchTp=0&amp;itm_seq_1=0&amp;itm_seq_2=0&amp;multi_itm_seq=0&amp;company_cd=&amp;company_nm=&amp;page=1\" target=\"_blank\">공식 MFDS 개정 공고 열기</a></div>"
+      "past_text": "변경된 내용 없음",
+      "present_text": "변경된 내용 없음",
+      "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
     "summary_source": {
       "type": "official_document_excerpt",
@@ -143,10 +179,10 @@
       "url": "https://www.mfds.go.kr/brd/m_207/view.do?seq=15214&srchFr=&srchTo=&srchWord=%EC%9D%98%EB%A3%8C%EA%B8%B0%EA%B8%B0&srchTp=0&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
       "sha256": "4eaacb007d5da86fde370eae353732b268c28812033453f7ac3d6655308a2146"
     },
+    "no": 236,
     "taewoong_relevant": false,
     "view_tab": "general",
-    "doc_category": "수평규격/QMS",
-    "no": 236
+    "doc_category": "수평규격/QMS"
   },
   {
     "search_month": "2026-12",
@@ -183,7 +219,7 @@
     "publisher": "FDA (US)",
     "doc_no": "2026-24984",
     "title": "Medical Devices; General Hospital and Personal Use Devices; Classification of the Body Temperature Sensing Software",
-    "summary": "[Federal Register 공식 초록 (영문)]\nThe Food and Drug Administration (FDA) is classifying the body temperature sensing software into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the body temperature sensing software. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+    "summary": "FDA는 체온 측정 소프트웨어를 2등급(특별 관리)으로 분류하며, 이는 기기의 안전성과 유효성을 보장하고 규제 부담을 줄여 혁신적인 기기에 대한 환자의 접근성을 높이기 위함입니다.",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24984/medical-devices-general-hospital-and-personal-use-devices-classification-of-the-body-temperature",
@@ -194,11 +230,15 @@
       "text": "The Food and Drug Administration (FDA) is classifying the body temperature sensing software into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the body temperature sensing software. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
       "sha256": "755b2eb4aab36ab60acfd509408704bfb398bd13adde2030dde5ea6df213f9e8"
     },
-    "summary_status": "summary_unavailable",
+    "summary_provenance": {
+      "identity": "055b4bea02b0b29d1235cc8c09df85f67da45b0e8b2d4a4190c2b43e67c24a7a",
+      "source_sha256": "755b2eb4aab36ab60acfd509408704bfb398bd13adde2030dde5ea6df213f9e8",
+      "source_type": "official_abstract"
+    },
+    "no": 231,
     "taewoong_relevant": false,
     "view_tab": "general",
-    "doc_category": "개별품목",
-    "no": 231
+    "doc_category": "개별품목"
   },
   {
     "search_month": "2026-12",
@@ -207,7 +247,7 @@
     "publisher": "FDA (US)",
     "doc_no": "2026-24983",
     "title": "Medical Devices; General and Plastic Surgery Devices; Classification of the Electromechanical System for Open Microsurgery",
-    "summary": "[Federal Register 공식 초록 (영문)]\nThe Food and Drug Administration (FDA) is classifying the electromechanical system for open microsurgery into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the electromechanical system for open microsurgery. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+    "summary": "FDA는 개방형 미세수술용 전기기계 시스템을 2등급(특별 관리)으로 분류하며, 이는 기기의 안전성과 유효성을 보장하고 규제 부담을 줄여 혁신적인 기기에 대한 환자의 접근성을 높이기 위함입니다.",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24983/medical-devices-general-and-plastic-surgery-devices-classification-of-the-electromechanical-system",
@@ -218,11 +258,15 @@
       "text": "The Food and Drug Administration (FDA) is classifying the electromechanical system for open microsurgery into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the electromechanical system for open microsurgery. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
       "sha256": "dca4622a473cc66d154b8fc15cf2dba67346a7f612f1591146cf25ed4c99cfe7"
     },
-    "summary_status": "summary_unavailable",
+    "summary_provenance": {
+      "identity": "78c35ae92b0507e18a78751e06a7959347ea9be42f1e862b60c700ddf36e4008",
+      "source_sha256": "dca4622a473cc66d154b8fc15cf2dba67346a7f612f1591146cf25ed4c99cfe7",
+      "source_type": "official_abstract"
+    },
+    "no": 232,
     "taewoong_relevant": false,
     "view_tab": "general",
-    "doc_category": "개별품목",
-    "no": 232
+    "doc_category": "개별품목"
   },
   {
     "search_month": "2026-12",
@@ -231,7 +275,7 @@
     "publisher": "FDA (US)",
     "doc_no": "2026-24982",
     "title": "Medical Devices; Orthopedic Devices; Classification of the Limb and Joint Salvage Device With Quaternary Ammonium Compound Coating",
-    "summary": "[Federal Register 공식 초록 (영문)]\nThe Food and Drug Administration (FDA) is classifying the limb and joint salvage device with quaternary ammonium compound coating into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the limb and joint salvage device with quaternary ammonium compound coating. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+    "summary": "FDA는 사지 및 관절 구제 장치(4급 암모늄 화합물 코팅)를 2등급(특별 관리)으로 분류하며, 이는 장치의 안전성과 유효성을 보장하고 규제 부담을 줄여 환자의 혁신 의료기기 접근성을 높이기 위함입니다.",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24982/medical-devices-orthopedic-devices-classification-of-the-limb-and-joint-salvage-device-with",
@@ -242,11 +286,15 @@
       "text": "The Food and Drug Administration (FDA) is classifying the limb and joint salvage device with quaternary ammonium compound coating into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the limb and joint salvage device with quaternary ammonium compound coating. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
       "sha256": "38249e1282c3ccc6e1f1c208ce23a0a97ec1301a5702ea31e18621675360f4e4"
     },
-    "summary_status": "summary_unavailable",
+    "summary_provenance": {
+      "identity": "d95ebf0a83d72f65132482f71944241736744733de06bb03b9aa708a7e9c5f5b",
+      "source_sha256": "38249e1282c3ccc6e1f1c208ce23a0a97ec1301a5702ea31e18621675360f4e4",
+      "source_type": "official_abstract"
+    },
+    "no": 233,
     "taewoong_relevant": false,
     "view_tab": "general",
-    "doc_category": "개별품목",
-    "no": 233
+    "doc_category": "개별품목"
   },
   {
     "search_month": "2026-12",
@@ -255,7 +303,7 @@
     "publisher": "FDA (US)",
     "doc_no": "2026-24981",
     "title": "Medical Devices; Ophthalmic Devices; Classification of the Home Monitoring Ophthalmic Imaging Device",
-    "summary": "[Federal Register 공식 초록 (영문)]\nThe Food and Drug Administration (FDA) is classifying the home monitoring ophthalmic imaging device into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the home monitoring ophthalmic imaging device. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+    "summary": "FDA는 가정용 안과 영상 진단 기기를 2등급(특별 관리)으로 분류하며, 이는 기기의 안전성과 유효성을 보장하고 규제 부담을 완화하여 환자의 혁신 기기 접근성을 높이기 위함입니다.",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24981/medical-devices-ophthalmic-devices-classification-of-the-home-monitoring-ophthalmic-imaging-device",
@@ -266,11 +314,15 @@
       "text": "The Food and Drug Administration (FDA) is classifying the home monitoring ophthalmic imaging device into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the home monitoring ophthalmic imaging device. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
       "sha256": "89d56a02bbc23dc6c230ee1f9b181fe66bea937e216526a835438deca478b9da"
     },
-    "summary_status": "summary_unavailable",
+    "summary_provenance": {
+      "identity": "b662b4f4e3d23d6ac8f832cad893a1ab2914ed338897a2541fdd24e4112c7d09",
+      "source_sha256": "89d56a02bbc23dc6c230ee1f9b181fe66bea937e216526a835438deca478b9da",
+      "source_type": "official_abstract"
+    },
+    "no": 234,
     "taewoong_relevant": false,
     "view_tab": "general",
-    "doc_category": "개별품목",
-    "no": 234
+    "doc_category": "개별품목"
   },
   {
     "search_month": "2026-12",
@@ -279,7 +331,7 @@
     "publisher": "FDA (US)",
     "doc_no": "2026-24980",
     "title": "Medical Devices; General Hospital and Personal Use Devices; Classification of the Software Device To Aid in the Prediction or Diagnosis of Sepsis",
-    "summary": "[Federal Register 공식 초록 (영문)]\nThe Food and Drug Administration (FDA) is classifying the software device to aid in the prediction or diagnosis of sepsis into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the software device to aid in the prediction or diagnosis of sepsis. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
+    "summary": "FDA는 패혈증 예측 및 진단 보조 소프트웨어 장치를 2등급(특별 관리)으로 분류하며, 이는 장치의 안전성과 유효성을 보장하고 규제 부담을 줄여 혁신적인 장치에 대한 환자의 접근성을 높이기 위함입니다.",
     "scope": "종합",
     "manufacturer_obligation": "",
     "url": "https://www.federalregister.gov/documents/2026/12/09/2026-24980/medical-devices-general-hospital-and-personal-use-devices-classification-of-the-software-device-to",
@@ -290,11 +342,15 @@
       "text": "The Food and Drug Administration (FDA) is classifying the software device to aid in the prediction or diagnosis of sepsis into class II (special controls). The special controls that apply to the device type are identified in this order and will be part of the codified language for classification of the software device to aid in the prediction or diagnosis of sepsis. We are taking this action because we have determined that classifying the device into class II will provide a reasonable assurance of the safety and effectiveness of the device. We believe this action will also enhance patients' access to beneficial innovative devices, in part by reducing regulatory burdens.",
       "sha256": "5e9da99077ba46a90c50b5edc225b69aff984a783b7b1c48a50ff247a61f33e1"
     },
-    "summary_status": "summary_unavailable",
+    "summary_provenance": {
+      "identity": "b368282cff439f9b36a8826ac4b765b725a68de8eee816a1c8825d1c89088475",
+      "source_sha256": "5e9da99077ba46a90c50b5edc225b69aff984a783b7b1c48a50ff247a61f33e1",
+      "source_type": "official_abstract"
+    },
+    "no": 235,
     "taewoong_relevant": false,
     "view_tab": "general",
-    "doc_category": "개별품목",
-    "no": 235
+    "doc_category": "개별품목"
   },
   {
     "search_month": "2026-12",
@@ -568,7 +624,7 @@
     "publish_date": "2020-06-29",
     "change_date": "2026-11-27",
     "source_updated_date": "2026-11-27",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-9325b9efb6f16c8ef34825e7",
@@ -813,12 +869,12 @@
     "publish_date": "2024-05-09",
     "change_date": "2026-11-23",
     "source_updated_date": "2026-11-23",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ab0a442b6d49b27fa51f3f52",
     "title": "AI Airlock: a regulatory sandbox for AI enabled Medical Devices",
-    "summary": "[문서 목적]\n이 문서는 MHRA가 AI 기반 의료기기의 규제 문제를 선제적·협력적으로 해결하기 위해 운영하는 규제 샌드박스인 AI Airlock 프로그램의 개요, 참여 방법, 운영 성과를 안내하기 위해 발행되었습니다. 본 프로그램은 향후 영국 내 AI 의료기기 규제 체계를 수립하기 위한 실증 데이터와 정책적 근거를 마련하는 것을 목적으로 합니다.\n\n[핵심 내용]\n* AI Airlock은 다학제적 전문가와 이해관계자가 참여하여 AI 의료기기 규제의 기술적·제도적 난제를 식별하고 해결책을 모색하는 탐색적 프로그램입니다.\n* 2024년 봄 출범 이후 파일럿 단계와 2단계를 거쳐 11개의 혁신 기술을 실증했으며, 현재 3단계 참여 신청을 접수하고 있습니다.\n* 최근 정신건강 분야 AI 기술에 특화된 별도의 'AI in Mental Health Airlock'을 신설하여 특정 영역의 규제 요구사항을 집중적으로 다루고 있습니다.\n* 프로그램의 성과물(보고서 및 워크숍 결과 등)은 공식 가이드라인이 아니며, 규제 프레임워크 개선을 위한 참고 자료로 활용됩니다.\n\n[주요 요구사항 또는 변경사항]\n* 3단계 프로그램은 시판 후 조사(Post-market surveillance) 및 의료기기 수명 주기 전반에 걸친 광범위한 감독 체계 확립을 핵심 과제로 설정하였습니다.\n* 다년간의 정부 자금 지원을 통해 더욱 도전적이고 장기적인 테스트 모델을 도입하여 가시적인 규제 성과 도출을 강화하고 있습니다.\n\n[적용 범위]\n* 규제 대상: AI 기반 의료기기\n* 참여 대상: 의료기기 제조업체, 학계, 관련 기술 개발자 등 AI 의료기기 규제 난제에 대한 해결책을 제시하고자 하는 혁신가 및 단체\n\n[Manufacturer obligation]\n* 원문에서 확인되지 않음. (단, 프로그램 참여자로서의 신청 및 선정 절차, 규제 이슈 해결을 위한 실증 참여 등의 역할은 명시되어 있으나, 제조업체의 법적 의무나 기록 관리 규정이 별도로 명시되지는 않음)\n\n[시행일 및 일정]\n* AI Airlock 3단계 및 AI in Mental Health Airlock 신청: 2026년 11월 23일부터 접수 시작\n* 프로그램 연혁: 파일럿(2025년 4월 종료), 2단계(2026년 5월 종료), 3단계(2026년 10월 6일 시작)\n\n[확인 필요 사항]\n* 신청서 제출을 위한 세부 양식 및 특정 제품의 적격성 판단 기준은 MHRA 공식 웹사이트 내 별도 링크된 신청 양식 및 첨부 파일을 통해 확인해야 합니다.\n* 본 프로그램에서 도출된 보고서가 향후 실제 규제 지침으로 언제, 어떻게 전환될지에 대한 구체적인 일정은 원문에서 확인되지 않습니다.\n\n[최근 공식 변경 (2026-11-23)]\n애플리케이션을 위한 Mental Health Airlock Call의 AI에 대한 세부정보가 추가되었습니다.",
+    "summary": "[문서 목적]\n이 문서는 MHRA가 AI 기반 의료기기의 규제 문제를 선제적·협력적으로 해결하기 위해 운영하는 규제 샌드박스인 AI Airlock 프로그램의 개요, 참여 방법, 운영 성과를 안내하기 위해 발행되었습니다. 본 프로그램은 향후 영국 내 AI 의료기기 규제 체계를 수립하기 위한 실증 데이터와 정책적 근거를 마련하는 것을 목적으로 합니다.\n\n[핵심 내용]\n* AI Airlock은 다학제적 전문가와 이해관계자가 참여하여 AI 의료기기 규제의 기술적·제도적 난제를 식별하고 해결책을 모색하는 탐색적 프로그램입니다.\n* 2024년 봄 출범 이후 파일럿 단계와 2단계를 거쳐 11개의 혁신 기술을 실증했으며, 현재 3단계 참여 신청을 접수하고 있습니다.\n* 최근 정신건강 분야 AI 기술에 특화된 별도의 'AI in Mental Health Airlock'을 신설하여 특정 영역의 규제 요구사항을 집중적으로 다루고 있습니다.\n* 프로그램의 성과물(보고서 및 워크숍 결과 등)은 공식 가이드라인이 아니며, 규제 프레임워크 개선을 위한 참고 자료로 활용됩니다.\n\n[주요 요구사항 또는 변경사항]\n* 3단계 프로그램은 시판 후 조사(Post-market surveillance) 및 의료기기 수명 주기 전반에 걸친 광범위한 감독 체계 확립을 핵심 과제로 설정하였습니다.\n* 다년간의 정부 자금 지원을 통해 더욱 도전적이고 장기적인 테스트 모델을 도입하여 가시적인 규제 성과 도출을 강화하고 있습니다.\n\n[적용 범위]\n* 규제 대상: AI 기반 의료기기\n* 참여 대상: 의료기기 제조업체, 학계, 관련 기술 개발자 등 AI 의료기기 규제 난제에 대한 해결책을 제시하고자 하는 혁신가 및 단체\n\n[Manufacturer obligation]\n* 원문에서 확인되지 않음. (단, 프로그램 참여자로서의 신청 및 선정 절차, 규제 이슈 해결을 위한 실증 참여 등의 역할은 명시되어 있으나, 제조업체의 법적 의무나 기록 관리 규정이 별도로 명시되지는 않음)\n\n[시행일 및 일정]\n* AI Airlock 3단계 및 AI in Mental Health Airlock 신청: 2026년 11월 23일부터 접수 시작\n* 프로그램 연혁: 파일럿(2025년 4월 종료), 2단계(2026년 5월 종료), 3단계(2026년 10월 6일 시작)\n\n[확인 필요 사항]\n* 신청서 제출을 위한 세부 양식 및 특정 제품의 적격성 판단 기준은 MHRA 공식 웹사이트 내 별도 링크된 신청 양식 및 첨부 파일을 통해 확인해야 합니다.\n* 본 프로그램에서 도출된 보고서가 향후 실제 규제 지침으로 언제, 어떻게 전환될지에 대한 구체적인 일정은 원문에서 확인되지 않습니다.\n\n[최근 공식 변경 (2026-11-23)]\n응용 프로그램을 위한 Mental Health Airlock Call의 AI에 대한 세부 정보가 추가되었습니다.",
     "scope": "",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -930,7 +986,7 @@
     "publish_date": "2020-12-31",
     "change_date": "2026-11-11",
     "source_updated_date": "2026-11-11",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-1978f622d438b140f683da1f",
@@ -1184,7 +1240,7 @@
     "publish_date": "2026-11-05",
     "change_date": "2026-11-05",
     "source_updated_date": "2026-11-05",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-7d158b06da9d6d858841f93a",
@@ -1453,7 +1509,7 @@
     "publish_date": "2026-10-21",
     "change_date": "2026-10-21",
     "source_updated_date": "2026-10-21",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-00ddcc48dcee2da70678eaa6",
@@ -1498,7 +1554,7 @@
     "publish_date": "2026-02-16",
     "change_date": "2026-10-21",
     "source_updated_date": "2026-10-21",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-590adb1cf1ea14d0ad8c4496",
@@ -1781,7 +1837,7 @@
     "publish_date": "2021-10-27",
     "change_date": "2026-10-05",
     "source_updated_date": "2026-10-05",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-d1ff257e6ea1259dae459787",
@@ -2651,7 +2707,7 @@
     "publish_date": "2026-08-10",
     "change_date": "2026-08-10",
     "source_updated_date": "2026-08-10",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-1bead50d7b03c51a9dfc218e",
@@ -2806,23 +2862,17 @@
     "scope": "",
     "manufacturer_obligation": "",
     "summary": "[개정 이력 주요 내용: 버전 010 → 011]\n• QMS 프로세스의 위험기반 관리 요구사항을 Management task 7에서 task 1로 옮겼다. Task 7은 제품 전 수명주기의 위험관리 감독에 초점을 맞췄다.\n• 호주 TGA의 제조업체·스폰서 간 UDI 책임을 명확히 하고, task 6의 초점을 교육에서 역량으로 바꿨다.\n• PCCP의 AI 기기 한정 표현을 삭제하고, 사이버보안과 시판 후 피드백 관련 내용을 추가했다.\n• 기기 또는 포장 변경 시 새 UDI에 관한 FDA 요구사항을 추가했다. 설계 검토의 적합성 평가 부분에서는 독립 검토자에 관한 기존 FDA 요구사항을 삭제했다.\n• Annex 2에서 ‘critical supplier’를 ‘sterilization and laboratory service suppliers’로 바꿨다.\n위 내용은 공식 개정 이력의 일부이며 Jina Reader가 추출한 텍스트를 바탕으로 했다.",
-    "summary_status": "source_unavailable",
+    "summary_status": "source_extracted",
     "gap_analysis": "",
     "revision_evidence": {
-      "status": "discovery_incomplete",
-      "current_url": "https://www.mdsap.global/documents/library/audit-approach",
-      "detail": "P0002 현재 확인 실패: 422 Client Error: Unprocessable Entity for url: https://r.jina.ai/https://www.mdsap.global/documents/library/audit-approach",
-      "retained_evidence": {
-        "status": "revision_history",
-        "current_url": "https://www.mdsap.global/sites/default/files/2026-07/MDSAP%20AU%20P0002.011%20MDSAP%20Audit%20Approach.pdf",
-        "sections": [
-          {
-            "title": "Summary of Changes from Prior Revisions — Jina Reader 제3자 추출 텍스트 (PDF 바이트 미검증)",
-            "quote": "Changes from version 010 to 011 \n\nMinor wording clarifications throughout \n\nManagement, task 1 – moved the requirements for a risk-based approach to be applied to the control of the quality management system processes from Management task 7 to this task \n\nManagement, task 5 – clarified Australian (TGA) requirements for UDI responsibilities between manufacturer and sponsor \n\nManagement, task 6 – refocused task from training to competence \n\nManagement, task 7 – refocused task to management oversight of risk management throughout the product lifecycle; moved requirements for a risk-based control of QMS processes to Management, Task 1 \n\nDevice Marketing Authorization and Facility Registration, task 3 – revised Predetermined Change Control Plan (PCCP) to remove specificity for Artificial Intelligence enabled devices \n\nMeasurement, Analysis and Improvement, task 12 – added provisions for device cybersecurity and postmarket feedback \n\nDesign and Development, task 7 – added US FDA requirements for device cybersecurity; added  RDC ANVISA 848/2024: Art. 1 to the requirement for Brazil \n\nDesign and Development, task 12 - added US FDA requirements for device cybersecurity; added new linkage to Measurement, Analysis and Improvement \n\nDesign and Development, task 13 – added US FDA requirements for new UDI when the device or packaging changes \n\nDesign and Development, task 14 – removed the old US FDA requirement for an independent reviewer for design review in the “Assessing Conformity” section \n\nProduction and Service Control – task 1 – added Australian (TGA) requirements for UDI; moved assessing conformity for FDA UDI to the country-specific portion of the task \n\nProduction and Service Control – task 16 – amended Australian (TGA) requirements to incorporate UDI \n\nProduction and Service Control – task 18 – added FDA definition of “life-supporting, life-sustaining” device \n\nProduction and Service Control – task 26 – added provisions for devices with software functions to the “Assessing Conformity” for installation activities \n\nPurchasing – task 5 – pointed the reader to Management, task 5 where Australian (TGA) UDI responsibilities between manufacturer and sponsor are clarified \n\nAnnex 2 – replaced “critical supplier” with “sterilization and laboratory service suppliers” 164"
-          }
-        ]
-      },
-      "retained_evidence_stale": true
+      "status": "revision_history",
+      "current_url": "https://www.mdsap.global/sites/default/files/2026-07/MDSAP%20AU%20P0002.011%20MDSAP%20Audit%20Approach.pdf",
+      "sections": [
+        {
+          "title": "Summary of Changes from Prior Revisions — Jina Reader 제3자 추출 텍스트 (PDF 바이트 미검증)",
+          "quote": "Changes from version 010 to 011 \n\nMinor wording clarifications throughout \n\nManagement, task 1 – moved the requirements for a risk-based approach to be applied to the control of the quality management system processes from Management task 7 to this task \n\nManagement, task 5 – clarified Australian (TGA) requirements for UDI responsibilities between manufacturer and sponsor \n\nManagement, task 6 – refocused task from training to competence \n\nManagement, task 7 – refocused task to management oversight of risk management throughout the product lifecycle; moved requirements for a risk-based control of QMS processes to Management, Task 1 \n\nDevice Marketing Authorization and Facility Registration, task 3 – revised Predetermined Change Control Plan (PCCP) to remove specificity for Artificial Intelligence enabled devices \n\nMeasurement, Analysis and Improvement, task 12 – added provisions for device cybersecurity and postmarket feedback \n\nDesign and Development, task 7 – added US FDA requirements for device cybersecurity; added  RDC ANVISA 848/2024: Art. 1 to the requirement for Brazil \n\nDesign and Development, task 12 - added US FDA requirements for device cybersecurity; added new linkage to Measurement, Analysis and Improvement \n\nDesign and Development, task 13 – added US FDA requirements for new UDI when the device or packaging changes \n\nDesign and Development, task 14 – removed the old US FDA requirement for an independent reviewer for design review in the “Assessing Conformity” section \n\nProduction and Service Control – task 1 – added Australian (TGA) requirements for UDI; moved assessing conformity for FDA UDI to the country-specific portion of the task \n\nProduction and Service Control – task 16 – amended Australian (TGA) requirements to incorporate UDI \n\nProduction and Service Control – task 18 – added FDA definition of “life-supporting, life-sustaining” device \n\nProduction and Service Control – task 26 – added provisions for devices with software functions to the “Assessing Conformity” for installation activities \n\nPurchasing – task 5 – pointed the reader to Management, task 5 where Australian (TGA) UDI responsibilities between manufacturer and sponsor are clarified \n\nAnnex 2 – replaced “critical supplier” with “sterilization and laboratory service suppliers” 164"
+        }
+      ]
     },
     "summary_source": {
       "type": "third_party_extracted_official_revision_history",
@@ -2837,9 +2887,7 @@
     "no": 26,
     "taewoong_relevant": true,
     "view_tab": "taewoong",
-    "doc_category": "수평규격/QMS",
-    "summary_retained_stale": true,
-    "summary_retained_stale_reason": "source_unavailable"
+    "doc_category": "수평규격/QMS"
   },
   {
     "search_month": "2026-07",
@@ -3147,7 +3195,7 @@
     "publish_date": "2014-09-01",
     "change_date": "2026-07-20",
     "source_updated_date": "2026-07-20",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-b22e04e05ed5a19229affddf",
@@ -3197,7 +3245,7 @@
     "publish_date": "2013-08-16",
     "change_date": "2026-07-20",
     "source_updated_date": "2026-07-20",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-131a44b6d9fb645c931f0ae5",
@@ -3247,7 +3295,7 @@
     "publish_date": "2021-01-01",
     "change_date": "2026-07-17",
     "source_updated_date": "2026-07-17",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-e93ce43bb4d26665bd9bf13a",
@@ -3358,7 +3406,7 @@
     "publish_date": "2005-07-22",
     "change_date": "2026-07-14",
     "source_updated_date": "2026-07-14",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-abf21e74d23d2fd69a54ba50",
@@ -3763,7 +3811,7 @@
     "publish_date": "2015-01-19",
     "change_date": "2026-06-29",
     "source_updated_date": "2026-06-29",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ac087979ddf593cdd6ed4891",
@@ -4523,7 +4571,7 @@
     "publish_date": "2025-12-03",
     "change_date": "2026-06-11",
     "source_updated_date": "2026-06-11",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-65eeacce3d4bc847e7d81827",
@@ -5214,7 +5262,7 @@
     "publish_date": "2020-12-31",
     "change_date": "2026-05-13",
     "source_updated_date": "2026-05-13",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ba0258b1a7cc1a9918f85437",
@@ -5296,7 +5344,7 @@
     "publish_date": "2026-05-11",
     "change_date": "2026-05-11",
     "source_updated_date": "2026-05-11",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-bbbba75d4584a2fb432a3437",
@@ -5341,7 +5389,7 @@
     "publish_date": "2026-05-11",
     "change_date": "2026-05-11",
     "source_updated_date": "2026-05-11",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-5b4916fcee8c729607024e8e",
@@ -6116,7 +6164,7 @@
     "publish_date": "2015-10-16",
     "change_date": "2026-04-09",
     "source_updated_date": "2026-04-09",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-0c9333ec0780e9eeadea1c4e",
@@ -6211,7 +6259,7 @@
     "publish_date": "2026-04-02",
     "change_date": "2026-04-02",
     "source_updated_date": "2026-04-02",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-1f0e8395320734980ec369eb",
@@ -6256,7 +6304,7 @@
     "publish_date": "2016-11-07",
     "change_date": "2026-04-01",
     "source_updated_date": "2026-04-01",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-f80e8892d80474ed0865e3c4",
@@ -6600,7 +6648,7 @@
     "publish_date": "2026-03-30",
     "change_date": "2026-03-30",
     "source_updated_date": "2026-07-23",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ea6bb355f82ffb46e4eb5009",
@@ -6941,7 +6989,7 @@
     "publish_date": "2022-10-25",
     "change_date": "2026-03-12",
     "source_updated_date": "2026-03-12",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-07b7de953b5528a936c5473b",
@@ -6995,7 +7043,7 @@
     "publish_date": "2025-10-01",
     "change_date": "2026-03-09",
     "source_updated_date": "2026-03-09",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-45e55c8d605f5d700e3f2aa4",
@@ -7151,7 +7199,7 @@
     "publish_date": "2017-08-29",
     "change_date": "2026-02-20",
     "source_updated_date": "2026-06-11",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-bed781541495c0faca6b249a",
@@ -7205,7 +7253,7 @@
     "publish_date": "2020-12-31",
     "change_date": "2026-02-20",
     "source_updated_date": "2026-02-20",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-088ac07be69f76a1a3661e50",
@@ -7284,7 +7332,7 @@
     "publish_date": "2026-02-16",
     "change_date": "2026-02-16",
     "source_updated_date": "2026-02-16",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-685af3320301b16864a8716d",
@@ -7329,7 +7377,7 @@
     "publish_date": "2026-02-16",
     "change_date": "2026-02-16",
     "source_updated_date": "2026-02-16",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-d1492682b465078d9bcff617",
@@ -7614,7 +7662,7 @@
     "publish_date": "2025-12-17",
     "change_date": "2026-01-20",
     "source_updated_date": "2026-01-20",
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-e72f7ba96219387b46c671f0",
@@ -7723,7 +7771,7 @@
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
     "change_date": "2024-12-09",
-    "collected_date": "2026-12-09",
+    "collected_date": "2026-12-11",
     "summary_source": {
       "type": "official_document_excerpt",
       "url": "https://www.tga.gov.au/products/medical-devices/overview/australian-regulatory-guidelines-medical-devices-argmd",
@@ -7807,7 +7855,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7844,7 +7892,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7881,7 +7929,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7918,7 +7966,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7955,7 +8003,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7992,7 +8040,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "date_note": "PDF 링크에 발행일·개정 연도 표기 없음 — 상시 참고문서",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -8024,17 +8072,12 @@
     "manufacturer_obligation": "",
     "url": "https://www.pmda.go.jp/files/000248607.pdf",
     "gap_analysis": {
-      "past_text": "변경된 내용 없음",
+      "past_text": "This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 1 / 4 Tentative translation of MHLW MA 261  Standards for Re-manufactured Single-use Medical Devices (July 31, 2017) (Ministerial Announcement No. 261 of the Ministry of Health, Labour and Welfare) Based on the provisions of Paragraph 2, Article 42 of the Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices (Act No. 145 of 1960), the Standards for Re-manufactured Single-use Medical Devices were established as follows and implemented starting from July 31, 2017.\n\nPart 1 Definitions 1 A \"recycled part\" is the whole or part of a single-use medical device, which is used at a medical institution and provided for re-manufacturing. 2 A \"replacement part\" means a newly manufactured part constituting a re-manufactured single-use medical device. 3 A \"serial number, etc.\" means a unique number, symbol, or other sign to identify an individual re-manufactured single-use medical device. Part 2 Scope These standards apply to re-manufactured single-use medical devices specified in Item 4, Article 114-8 of the Regulation for Enforcement of the Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices (MHW Ordinance No. 1, 1961). Part 3 Shape and structure 1 Recycled parts (1) The shape and structure of recycled parts shall be able to inactivate or remove pathogenic microorganisms and other disease-causing agents by validated methods during remanufacturing processes. 2 Replacement parts (1) The shape and structure of replacement parts shall be equivalent to those of the original medical device. 3 Re-manufactured single-use medical devices (1) The shape and structure of re-manufactured single-use medical devices shall be equivalent to those of the original medical device. Part 4 Performance and safety 1 Raw materials (recycled and replacement parts) (1) Recycled parts shall have been used at medical institutions in Japan. (2) Recycled parts shall not come into contact with the brain, spinal cord, dura mater, cerebral ganglion, spinal ganglion, retina, or optic nerve. (3) Recycled parts shall not be implanted in the human body. (4) Recycled parts shall not be used for treatment and testing, etc. of patients with Class I, II, III, or IV infection, infection such as pandemic influenza, designated infection, or new infectious disease specified in Article 6 of the Act on the Prevention of Infectious Diseases and Medical Care for Patients with Infectious Diseases (Act No. 114 of 1998) or persons specified in Paragraphs 1 to 3, Article 8 of the said Act. (5) Recycled parts shall be received from a medical institution by a marketing authorization holder of re-manufactured single-use medical devices in accordance with the method described in an approval certificate issued at the time of marketing This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 2 / 4 approval of a re-manufactured single-use medical device (hereinafter referred to as \"approval certificate\"). (6) Recycled parts shall be stored separately at a medical institution to prevent them from being damaged, deteriorated, or contaminated by pathogenic microorganisms or other causes of diseases that cannot be inactivated or removed in the manufacturing process. (7) For recycled parts, marketing authorization holders of re-manufactured single-use medical devices or emergency approval holders of foreign manufactured medical devices, etc. (hereinafter referred to as \"marketing authorization holders, etc.\") shall confirm that the matters listed in (5) and (6) have been performed appropriately. (8) Recycled parts shall be examined appropriately in light of the latest findings on infectious diseases to confirm that they are not contaminated by pathogenic microorganisms or other causes of diseases that cannot be inactivated or removed in the manufacturing process. (9) Recycled parts shall not be provided for re-manufacturing more than the number of times specified in an approval certificate of a re-manufactured single-use medical device manufactured using the parts. (10) Recycled parts shall be received from medical institutions and transported by a marketing authorization holder of re-manufactured single-use medical devices in a sealed, dedicated container designed to prevent breakage, deterioration, or contamination by pathogenic microorganisms or other causes of diseases that cannot be inactivated or removed in the manufacturing process. (11) Recycled parts and replacement parts shall have the quality, performance, and safety described in an approval certificate. (12) In addition to the items from (1) to (11), the requirements for securing the quality, performance, and safety of recycled parts and replacement parts described in an approval certificate shall be met. 2 Performance and safety (recycled parts, replacement parts, and re-manufactured single-use medical devices) (1) Recycled parts A  Recycled parts shall have the quality, performance, and safety required to ensure the quality, efficacy, and safety of re-manufactured single-use medical devices in consideration of deterioration, etc. in characteristics and performance, which may occur due to re-manufacturing. B Recycled parts shall satisfy the following requirements. (a) Marketing authorization holders, etc. of re-manufactured single-use medical devices continuously check the presence or absence of changes in raw materials of the original medical device and other changes that may affect the quality, efficacy, and safety of re-manufactured single-use medical devices, and if such changes occur, measures, such as changes in the re-manufacturing method of recycled parts, necessary to ensure the quality, efficacy, and safety of re- manufactured single-use medical devices have been taken. (b) Information on defects and recalls of the original medical device and other information on the quality, efficacy, and safety have been continuously collected by a marketing authorization holder, etc. of re-manufactured single-use medical devices, and based on the collected information, changes in the re-manufacturing method of recycled parts necessary to ensure the quality, efficacy, and safety of re-manufactured single-use medical devices and other measures have been taken. (2) Replacement parts A  Replacement parts shall have the quality, performance, and safety required to ensure the quality, efficacy, and safety of re-manufactured single-use medical This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 3 / 4 devices. B Replacement parts shall satisfy the following requirements. (a) Marketing authorization holders, etc. of re-manufactured single-use medical devices continuously check the presence or absence of changes in raw materials of the original medical device and other changes that may affect the quality, efficacy, and safety of re-manufactured single-use medical devices, and if such changes occur, measures, such as changes in the design of replacement parts, necessary to ensure the quality, efficacy, and safety of re-manufactured single- use medical devices have been taken. (b) Information on defects and recalls of the original medical device and other information on the quality, efficacy, and safety have been continuously collected by a marketing authorization holder, etc. of re-manufactured single-use medical devices, and based on the collected information, changes in the design of replacement parts necessary to ensure the quality, efficacy, and safety of re- manufactured single-use medical devices and other measures have been taken. (3) Re-manufactured single-use medical devices A  The intended use or effects of re-manufactured single-use medical devices shall not exceed the scope of the intended use or effects of the original medical device. B  Re-manufactured single-use medical devices shall have the quality, efficacy, and safety equivalent to those of the original medical device in consideration of deterioration, etc. in characteristics and performance, which may occur due to re- manufacturing. C Re-manufactured single-use medical devices shall satisfy the following requirements. (a) Marketing authorization holders, etc. of re-manufactured single-use medical devices continuously check the presence or absence of changes in raw materials of the original medical device and other changes that may affect the quality, efficacy, and safety of products, and if such changes occur, measures, such as changes in the design, necessary to ensure the quality, efficacy, and safety of re- manufactured single-use medical devices have been taken. (b) Information on defects and recalls of the original medical device and other information on the quality, efficacy, and safety have been continuously collected by a marketing authorization holder, etc. of re-manufactured single-use medical devices, and based on the collected information, changes in the design necessary to ensure the quality, efficacy, and safety of re-manufactured single-use medical devices and other measures have been taken. Part 5 Manufacturing method (1) Recycled parts shall be re-manufactured so that pathogenic microorganisms and other causes of diseases can be inactivated or removed by validated methods. (2) Re-manufactured single-use medical devices shall be re-manufactured to have the quality, efficacy, and safety equivalent to those of the original medical device. Part 6 Labeling, etc. 1 Labeling on medical devices (1) For re-manufactured single-use medical devices, a serial number, etc. shall be assigned and indicated on the main body to secure the traceability (history, application, or location; the same shall apply hereinafter) to the matters specified in 3 (2) of Part 6. (2) Re-manufactured single-use medical devices shall be identifiable as re- manufactured devices by an appropriate method, such as indicating \"re- manufactured\" on the body, to prevent confusion with the original medical device. 2 Information shown on immediate containers, etc. This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 4 / 4 (1) \"Re-manufactured\" shall be indicated on an immediate container or wrapper of a re-manufactured single-use medical device. (2) Information, such as precautions for re-manufactured single-use medical devices, or documents attached to the re-manufactured single-use medical devices shall include the following information. A Word, \"re-manufactured\" B Name of the original medical device C Approval number and date of approval of the original medical device, certification number and date of certification of the original medical device, or notification number and date of notification of the original medical device D Name of the marketing authorization holder of the original medical device, names of the emergency approval holder of foreign manufactured medical devices, etc. and designated marketing authorization holder of foreign manufactured medical devices, etc., or names of the foreign manufacturer of designated specially controlled medical devices and designated marketing authorization holder of designated foreign manufactured specially controlled medical devices 3 Records and storage (1) The following items related to recycled parts shall be recorded and stored. A  Name and address of a medical institution where single-use medical devices used for re-manufacturing were used B  Date on which a marketing authorization holder of re-manufactured single-use medical devices received recycled parts from a medical institution C Serial numbers, etc. of recycled parts if they have already been re-manufactured D Number of times that recycled parts were re-manufactured E  Results of confirmation of compliance with the matters listed in 1 (1) to (12) of Part 4 F  Matters necessary for ensuring the quality, performance, and safety of recycled parts in addition to those listed in A through E (2) For re-manufactured single-use medical devices, the traceability shall be ensured by properly preparing and retaining records of recycled parts, inspections, manufacturing, work environment conditions, and distribution.",
       "present_text": "변경된 내용 없음",
-      "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
+      "diff_html": "<div class=\"diff-del\">This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 1 / 4 Tentative translation of MHLW MA 261  Standards for Re-manufactured Single-use Medical Devices (July 31, 2017) (Ministerial Announcement No. 261 of the Ministry of Health, Labour and Welfare) Based on the provisions of Paragraph 2, Article 42 of the Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices (Act No. 145 of 1960), the Standards for Re-manufactured Single-use Medical Devices were established as follows and implemented starting from July 31, 2017.</div>\n<div class=\"diff-del\">Part 1 Definitions 1 A &quot;recycled part&quot; is the whole or part of a single-use medical device, which is used at a medical institution and provided for re-manufacturing. 2 A &quot;replacement part&quot; means a newly manufactured part constituting a re-manufactured single-use medical device. 3 A &quot;serial number, etc.&quot; means a unique number, symbol, or other sign to identify an individual re-manufactured single-use medical device. Part 2 Scope These standards apply to re-manufactured single-use medical devices specified in Item 4, Article 114-8 of the Regulation for Enforcement of the Act on Securing Quality, Efficacy and Safety of Products Including Pharmaceuticals and Medical Devices (MHW Ordinance No. 1, 1961). Part 3 Shape and structure 1 Recycled parts (1) The shape and structure of recycled parts shall be able to inactivate or remove pathogenic microorganisms and other disease-causing agents by validated methods during remanufacturing processes. 2 Replacement parts (1) The shape and structure of replacement parts shall be equivalent to those of the original medical device. 3 Re-manufactured single-use medical devices (1) The shape and structure of re-manufactured single-use medical devices shall be equivalent to those of the original medical device. Part 4 Performance and safety 1 Raw materials (recycled and replacement parts) (1) Recycled parts shall have been used at medical institutions in Japan. (2) Recycled parts shall not come into contact with the brain, spinal cord, dura mater, cerebral ganglion, spinal ganglion, retina, or optic nerve. (3) Recycled parts shall not be implanted in the human body. (4) Recycled parts shall not be used for treatment and testing, etc. of patients with Class I, II, III, or IV infection, infection such as pandemic influenza, designated infection, or new infectious disease specified in Article 6 of the Act on the Prevention of Infectious Diseases and Medical Care for Patients with Infectious Diseases (Act No. 114 of 1998) or persons specified in Paragraphs 1 to 3, Article 8 of the said Act. (5) Recycled parts shall be received from a medical institution by a marketing authorization holder of re-manufactured single-use medical devices in accordance with the method described in an approval certificate issued at the time of marketing This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 2 / 4 approval of a re-manufactured single-use medical device (hereinafter referred to as &quot;approval certificate&quot;). (6) Recycled parts shall be stored separately at a medical institution to prevent them from being damaged, deteriorated, or contaminated by pathogenic microorganisms or other causes of diseases that cannot be inactivated or removed in the manufacturing process. (7) For recycled parts, marketing authorization holders of re-manufactured single-use medical devices or emergency approval holders of foreign manufactured medical devices, etc. (hereinafter referred to as &quot;marketing authorization holders, etc.&quot;) shall confirm that the matters listed in (5) and (6) have been performed appropriately. (8) Recycled parts shall be examined appropriately in light of the latest findings on infectious diseases to confirm that they are not contaminated by pathogenic microorganisms or other causes of diseases that cannot be inactivated or removed in the manufacturing process. (9) Recycled parts shall not be provided for re-manufacturing more than the number of times specified in an approval certificate of a re-manufactured single-use medical device manufactured using the parts. (10) Recycled parts shall be received from medical institutions and transported by a marketing authorization holder of re-manufactured single-use medical devices in a sealed, dedicated container designed to prevent breakage, deterioration, or contamination by pathogenic microorganisms or other causes of diseases that cannot be inactivated or removed in the manufacturing process. (11) Recycled parts and replacement parts shall have the quality, performance, and safety described in an approval certificate. (12) In addition to the items from (1) to (11), the requirements for securing the quality, performance, and safety of recycled parts and replacement parts described in an approval certificate shall be met. 2 Performance and safety (recycled parts, replacement parts, and re-manufactured single-use medical devices) (1) Recycled parts A  Recycled parts shall have the quality, performance, and safety required to ensure the quality, efficacy, and safety of re-manufactured single-use medical devices in consideration of deterioration, etc. in characteristics and performance, which may occur due to re-manufacturing. B Recycled parts shall satisfy the following requirements. (a) Marketing authorization holders, etc. of re-manufactured single-use medical devices continuously check the presence or absence of changes in raw materials of the original medical device and other changes that may affect the quality, efficacy, and safety of re-manufactured single-use medical devices, and if such changes occur, measures, such as changes in the re-manufacturing method of recycled parts, necessary to ensure the quality, efficacy, and safety of re- manufactured single-use medical devices have been taken. (b) Information on defects and recalls of the original medical device and other information on the quality, efficacy, and safety have been continuously collected by a marketing authorization holder, etc. of re-manufactured single-use medical devices, and based on the collected information, changes in the re-manufacturing method of recycled parts necessary to ensure the quality, efficacy, and safety of re-manufactured single-use medical devices and other measures have been taken. (2) Replacement parts A  Replacement parts shall have the quality, performance, and safety required to ensure the quality, efficacy, and safety of re-manufactured single-use medical This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 3 / 4 devices. B Replacement parts shall satisfy the following requirements. (a) Marketing authorization holders, etc. of re-manufactured single-use medical devices continuously check the presence or absence of changes in raw materials of the original medical device and other changes that may affect the quality, efficacy, and safety of re-manufactured single-use medical devices, and if such changes occur, measures, such as changes in the design of replacement parts, necessary to ensure the quality, efficacy, and safety of re-manufactured single- use medical devices have been taken. (b) Information on defects and recalls of the original medical device and other information on the quality, efficacy, and safety have been continuously collected by a marketing authorization holder, etc. of re-manufactured single-use medical devices, and based on the collected information, changes in the design of replacement parts necessary to ensure the quality, efficacy, and safety of re- manufactured single-use medical devices and other measures have been taken. (3) Re-manufactured single-use medical devices A  The intended use or effects of re-manufactured single-use medical devices shall not exceed the scope of the intended use or effects of the original medical device. B  Re-manufactured single-use medical devices shall have the quality, efficacy, and safety equivalent to those of the original medical device in consideration of deterioration, etc. in characteristics and performance, which may occur due to re- manufacturing. C Re-manufactured single-use medical devices shall satisfy the following requirements. (a) Marketing authorization holders, etc. of re-manufactured single-use medical devices continuously check the presence or absence of changes in raw materials of the original medical device and other changes that may affect the quality, efficacy, and safety of products, and if such changes occur, measures, such as changes in the design, necessary to ensure the quality, efficacy, and safety of re- manufactured single-use medical devices have been taken. (b) Information on defects and recalls of the original medical device and other information on the quality, efficacy, and safety have been continuously collected by a marketing authorization holder, etc. of re-manufactured single-use medical devices, and based on the collected information, changes in the design necessary to ensure the quality, efficacy, and safety of re-manufactured single-use medical devices and other measures have been taken. Part 5 Manufacturing method (1) Recycled parts shall be re-manufactured so that pathogenic microorganisms and other causes of diseases can be inactivated or removed by validated methods. (2) Re-manufactured single-use medical devices shall be re-manufactured to have the quality, efficacy, and safety equivalent to those of the original medical device. Part 6 Labeling, etc. 1 Labeling on medical devices (1) For re-manufactured single-use medical devices, a serial number, etc. shall be assigned and indicated on the main body to secure the traceability (history, application, or location; the same shall apply hereinafter) to the matters specified in 3 (2) of Part 6. (2) Re-manufactured single-use medical devices shall be identifiable as re- manufactured devices by an appropriate method, such as indicating &quot;re- manufactured&quot; on the body, to prevent confusion with the original medical device. 2 Information shown on immediate containers, etc. This English document is only for reference purpose. In case of any discrepancy, the Japanese text shall prevail. 4 / 4 (1) &quot;Re-manufactured&quot; shall be indicated on an immediate container or wrapper of a re-manufactured single-use medical device. (2) Information, such as precautions for re-manufactured single-use medical devices, or documents attached to the re-manufactured single-use medical devices shall include the following information. A Word, &quot;re-manufactured&quot; B Name of the original medical device C Approval number and date of approval of the original medical device, certification number and date of certification of the original medical device, or notification number and date of notification of the original medical device D Name of the marketing authorization holder of the original medical device, names of the emergency approval holder of foreign manufactured medical devices, etc. and designated marketing authorization holder of foreign manufactured medical devices, etc., or names of the foreign manufacturer of designated specially controlled medical devices and designated marketing authorization holder of designated foreign manufactured specially controlled medical devices 3 Records and storage (1) The following items related to recycled parts shall be recorded and stored. A  Name and address of a medical institution where single-use medical devices used for re-manufacturing were used B  Date on which a marketing authorization holder of re-manufactured single-use medical devices received recycled parts from a medical institution C Serial numbers, etc. of recycled parts if they have already been re-manufactured D Number of times that recycled parts were re-manufactured E  Results of confirmation of compliance with the matters listed in 1 (1) to (12) of Part 4 F  Matters necessary for ensuring the quality, performance, and safety of recycled parts in addition to those listed in A through E (2) For re-manufactured single-use medical devices, the traceability shall be ensured by properly preparing and retaining records of recycled parts, inspections, manufacturing, work environment conditions, and distribution.</div>"
     },
-    "collected_date": "2026-12-10",
+    "collected_date": "2026-12-11",
     "date_note": "PDF 링크에 발행일·개정 연도 표기 없음 — 상시 참고문서",
-    "summary_source": {
-      "type": "official_document_excerpt",
-      "url": "https://www.pmda.go.jp/files/000248607.pdf",
-      "text": "This English document is only for reference purpose. In case of any discrepancy, the \nJapanese text shall prevail. \n \n1 / 4 \nTentative translation of MHLW MA 261 \n \n Standards for Re-manufactured Single-use Medical Devices \n(July 31, 2017) \n(Ministerial Announcement No. 261 of the Ministry of Health, Labour and Welfare) \n \nBased on the provisions of Paragraph 2, Article 42 of the Act on Securing Quality, Efficacy \nand Safety of Products Including Pharmaceuticals and Medical Devices (Act No. 145 of 1960), \nthe Standards for Re-manufactured Single-use Medical Devices were established as follows \nand implemented starting from July 31, 2017. \n \nStandards for Re-manufactured Single-use Medical Devices \n \nPart 1 Definitions \n1 A \"recycled part\" is the whole or part of a single-use medical device, which is used at \na medical institution and provided for re-manufacturing. \n2 A \"replacement part\" means a newly manufactured part constituting a re-manufactured \nsingle-use medical device. \n3 A \"serial number, etc.\" means a unique number, symbol, or other sign to identify an \nindividual re-manufactured single-use medical device. \n \nPart 2 Scope \nThese standards apply to re-manufactured single-use medical devices specified in Item \n4, Article 114-8 of the Regulation for Enforcement of the Act on Securing Quality, Efficacy \nand Safety of Products Including Pharmaceuticals and Medical Devices (MHW Ordinance \nNo. 1, 1961). \n \nPart 3 Shape and structure \n1 Recycled parts \n(1) The shape and structure of recycled parts shall be able to inactivate or remove \npathogenic microorganisms and other disease-causing agents by validated methods \nduring remanufacturing processes. \n2 Replacement parts \n(1) The shape and structure of replacement parts shall be equivalent to those of the \noriginal medical device. \n3 Re-manufactured single-use medical devices \n(1) The shape and structure of re-manufactured single-use medical devices shall be \nequivalent to those of the original medical device. \n \nPart 4 Performance and safety \n1 Raw materials (recycled and replacement parts) \n(1) Recycled parts shall have been used at medical institutions in Japan. \n(2) Recycled parts shall not come into contact with the brain, spinal cord, dura mater, \ncerebral ganglion, spinal ganglion, retina, or optic nerve. \n(3) Recycled parts shall not be implanted in the human body. \n(4) Recycled parts shall not be used for treatment and testing, etc. of patients with \nClass I, II, III, or IV infection, infection such as pandemic influenza, designated \ninfection, or new infectious disease specified in Article 6 of the Act on the Prevention \nof Infectious Diseases and Medical Care for Patients with Infectious Diseases (Act No. \n114 of 1998) or persons specified in Paragraphs 1 to 3, Article 8 of the said Act. \n(5) Recycled parts shall be received from a medical institution by a marketing \nauthorization holder of re-manufactured single-use medical devices in accordance \nwith the method described in an approval certificate issued at the time of marketing \nThis English document is only for reference purpose. In case of any discrepancy, the \nJapanese text shall prevail. \n \n2 / 4 \napproval of a re-manufactured single-use medical device (hereinafter referred to as \n\"approval certificate\"). \n(6) Recycled parts shall be stored separately at a medical institution to prevent them \nfrom being damaged, deteriorated, or contaminated by pathogenic microorganisms or \nother causes of diseases that cannot be inactivated or removed in the manufacturing \nprocess. \n(7) For recycled parts, marketing authorization holders of re-manufactured single-use \nmedical devices or emergency approval holders of foreign manufactured medical \ndevices, etc. (hereinafter referred to as \"marketing authorization holders, etc.\") shall \nconfirm that the matters listed in (5) and (6) have been performed appropriately. \n(8) Recycled parts shall be examined appropriately in light of the latest findings on \ninfectious diseases to "
-    },
     "summary_pinned": true,
     "summary_pinned_at": "2026-12-03T03:12:03+00:00",
     "summary_pinned_note": "영문 원문을 확인해 한국어 요약으로 다시 작성(2026-12-03)",
