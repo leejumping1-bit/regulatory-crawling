@@ -1,10 +1,239 @@
 [
   {
     "search_month": "2026-12",
+    "publish_date": "2020-06-29",
+    "change_date": "2026-12-15",
+    "source_updated_date": "2026-12-15",
+    "collected_date": "2026-12-15",
+    "effective_date": null,
+    "publisher": "MHRA (UK)",
+    "doc_no": "MHRA-9325b9efb6f16c8ef34825e7",
+    "title": "Medical devices given exceptional use authorisations",
+    "summary": "[문서 목적]\n이 문서는 영국 내 의료기기의 원활한 공급을 보장하기 위해 MHRA가 승인한 ‘예외적 사용 승인(Exceptional use authorisations)’ 대상 제조업체 및 의료기기 목록을 제공하여 투명성을 확보하는 데 목적이 있습니다.\n\n[핵심 내용]\n* MHRA는 CE 마크를 획득했거나 이미 파생(derogated)된 대체 제품을 구할 수 없는 경우에 한해, 명확한 임상적 필요성이 있을 때만 예외적 사용 승인을 검토합니다.\n* 승인된 기기는 NHS(영국 국민보건서비스) 및 사회적 돌봄(social care) 환경에서 판매 및 공급이 가능합니다.\n* 매주(변경 사항이 있을 경우) 승인된 기기 목록과 유효기간 만료, 철회, 취소된 기기 목록을 업데이트하여 공개합니다.\n\n[주요 요구사항 또는 변경사항]\n* 예외적 사용 승인은 해당 의료기기 제조업체에 직접 발행되며, 일반적으로 유통업체를 통한 판매는 허용되지 않습니다.\n* 규제 대상 기기가 규제 요구사항을 준수하게 되어 적합성을 회복하는 경우, 파생(derogation) 상태가 종료되고 해당 목록에서 제외됩니다.\n\n[적용 범위]\n* 대상 기관: MHRA(Medicines and Healthcare products Regulatory Agency)\n* 적용 제품군: 임상적 필요성이 입증되었으나 대체 가능한 CE 인증 제품이 존재하지 않는 의료기기 전반\n* 적용 지역: 영국(UK) 내 NHS 및 사회적 돌봄 시설\n\n[Manufacturer obligation]\n* 예외적 사용 승인 신청은 제조업체가 직접 수행해야 하며, 승인 또한 제조업체 앞으로 발행됩니다.\n* 원문에서 문서화 및 기록 유지에 대한 구체적인 내부 표준 운영 절차(SOP)는 언급되지 않았으나, 승인 유지 및 종료는 기기의 규제 적합성 상태에 따라 관리됩니다.\n\n[시행일 및 일정]\n* 최초 발행일: 2020년 6월 29일\n* 최신 업데이트일: 2026년 12월 15일\n* 유예기간/일정: 각 기기별로 부여된 승인 유효기간 및 연장 일정이 각각 상이하며, 이는 주기적으로 발행되는 공식 목록을 통해 관리됩니다.\n\n[확인 필요 사항]\n* 현재 승인 상태인 기기의 구체적인 명칭과 만료일은 본문에 첨부된 공식 HTML 링크(List of medical devices given exceptional use authorisations)에서 실시간으로 확인해야 합니다.\n* 종료된 승인 내역은 ‘List of medical devices that are no longer covered by an exceptional use authorisation’에서 2개월간 추가 확인할 수 있습니다.\n\n[최근 공식 변경 (2026-12-15)]\n'예외적 사용 승인을 받은 의료기기 목록'에 DEU/011/2026/001을 추가했습니다. '예외 사용 승인이 부여된 의료기기 목록'의 연장 날짜가 DEU/009/2022/005로 업데이트되었습니다.",
+    "scope": "",
+    "summary_source": {
+      "type": "official_document_excerpt",
+      "url": "https://www.gov.uk/government/publications/medical-devices-given-exceptional-use-authorisations",
+      "text": "Decision Medical devices given exceptional use authorisations List of manufacturers and their medical devices granted an exemption by MHRA. The list also includes manufacturers whose exemption expired or was cancelled. From: Medicines and Healthcare products Regulatory Agency Published: 29 June 2020 Last updated: 15 December 2026 — See all updates Get emails about this page Documents List of medical devices given exceptional use authorisations HTML List of medical devices that are no longer covered by an exceptional use authorisation HTML Details To ensure transparency around the supply of medical devices in the UK, we are now providing a list of manufacturers and devices granted an exceptional use application. We also provide a list of recently expired, withdrawn or cancelled authorisations for a 2-month period. Medical devices granted an exceptional use authorisation can be sold to the NHS and within the social care setting to ensure a continued supply of medical devices. Exceptional use authorisations will be issued directly to the manufacturer of the medical device and normally do not allow for distributor sales. We only consider applications where there is a clear clinical need and there is no available supply of CE marked or already derogated alternatives. We publish an updated list weekly (if there are any changes to report) to reflect any new, withdrawn or expired applications. Updates to this page Last updated: 15 December 2026 Show all updates 15 December 2026 Added DEU/011/2026/001 to ‘List of medical devices given exceptional use authorisations’. Updated extension date to DEU/009/2022/005 on ‘List of medical devices given exceptional use authorisations’. 27 November 2026 Updated details on DEU/003/2026/001 in the attachment 'List of medical devices that are no longer covered by an exceptional use authorisation'. 23 November 2026 Updated attachment \"List of medical devices given exceptional use authorisations\". Moved 'DEU/011/2025/002' from Open to Closed list. Reason: Device has come into conformity; derogation no longer required. 17 November 2026 Updated attachment \"List of medical devices given exceptional use authorisations\". 6 November 2026 Moved 'DEU/006/2026/002' from Open to Closed list. Reason: Device has come into conformity; derogation no longer required 5 November 2026 Updated 'List of medical devices given exceptional use authorisations' and 'List of medical devices that are no longer covered by an exceptional use authorisation'. 27 October 2026 List of medical devices given exceptional use authorisations and list of medical devices that are no longer covered by an exceptional use authorisation have both been updated. 9 October 2026 Modified BD BodyGuard™ Accessory Products - ‘Bolus Cable’ as extension issued 2 October 2026 Open list - Extension issued for DEU/002/2026/001 Closed list - DEU/011/2025/005 removed - Derogation closed following return to conformity within the derogation period 28 September 2026 Andocor NV - Extension issued 11 September 2026 Updates to list of medical devices given exceptional use authorisations, to add extension to reference number DEU/002/2026/002 9 September 2026 Updated list of medical devices given exceptional use authorisations to latest version 28 August 2026 Updated 'List of medical devices given exceptional use authorisations' & 'List of medical devices that are no longer covered by an exceptional use authorisation' 24 August 2026 List of medical devices given exceptional use authorisations changes: Added Clinisys Inc: WinPath 2023.3, WinPath v5 and WinPath v7 Ammeded American Surgical Company LLC: Radiopaque Cotton Balls to extend to 20 February 2027 List of medical devices that are no longer covered by an exceptional use authorisiation Removed: ICU Medical Inc. ClearGuard HD Antimicrobial Cap (CGHD-100) 14 August 2026 Changes made to 'List of medical devices given exceptional use authorisations': - DEU/010/2023/002 (extension issued - 6 February 2027) - DEU/002/2"
+    },
+    "manufacturer_obligation": "",
+    "url": "https://www.gov.uk/government/publications/medical-devices-given-exceptional-use-authorisations",
+    "revision_evidence": {
+      "status": "revision_history",
+      "current_url": "https://www.gov.uk/government/publications/medical-devices-given-exceptional-use-authorisations",
+      "sections": [
+        {
+          "title": "2026-12-15",
+          "quote": "Added DEU/011/2026/001 to ‘List of medical devices given exceptional use authorisations’. Updated extension date to DEU/009/2022/005 on ‘List of medical devices given exceptional use authorisations’."
+        }
+      ]
+    },
+    "change_history": [
+      {
+        "date": "2026-12-15",
+        "note": "Added DEU/011/2026/001 to ‘List of medical devices given exceptional use authorisations’. Updated extension date to DEU/009/2022/005 on ‘List of medical devices given exceptional use authorisations’."
+      },
+      {
+        "date": "2026-11-27",
+        "note": "Updated details on DEU/003/2026/001 in the attachment 'List of medical devices that are no longer covered by an exceptional use authorisation'. "
+      },
+      {
+        "date": "2026-11-23",
+        "note": "Updated attachment \"List of medical devices given exceptional use authorisations\". Moved 'DEU/011/2025/002' from Open to Closed list. Reason: Device has come into conformity; derogation no longer required."
+      },
+      {
+        "date": "2026-11-17",
+        "note": "Updated attachment \"List of medical devices given exceptional use authorisations\"."
+      },
+      {
+        "date": "2026-11-06",
+        "note": "Moved 'DEU/006/2026/002' from Open to Closed list. Reason: Device has come into conformity; derogation no longer required"
+      },
+      {
+        "date": "2026-11-05",
+        "note": "Updated 'List of medical devices given exceptional use authorisations' and 'List of medical devices that are no longer covered by an exceptional use authorisation'."
+      },
+      {
+        "date": "2026-10-27",
+        "note": "List of medical devices given exceptional use authorisations and list of medical devices that are no longer covered by an exceptional use authorisation have both been updated."
+      },
+      {
+        "date": "2026-10-09",
+        "note": "Modified BD BodyGuard™ Accessory Products - ‘Bolus Cable’ as extension issued"
+      },
+      {
+        "date": "2026-10-02",
+        "note": "Closed list - DEU/011/2025/005 removed - Derogation closed following return to conformity within the derogation period"
+      },
+      {
+        "date": "2026-09-28",
+        "note": "Andocor NV - Extension issued"
+      },
+      {
+        "date": "2026-09-11",
+        "note": ""
+      },
+      {
+        "date": "2026-09-09",
+        "note": "Updated list of medical devices given exceptional use authorisations to latest version "
+      },
+      {
+        "date": "2026-08-28",
+        "note": "Updated 'List of medical devices given exceptional use authorisations' & 'List of medical devices that are no longer covered by an exceptional use authorisation'"
+      },
+      {
+        "date": "2026-08-24",
+        "note": ""
+      },
+      {
+        "date": "2026-08-14",
+        "note": "- DEU/004/2022/003 (extension issued - 13 February 2027)"
+      },
+      {
+        "date": "2026-07-31",
+        "note": "Removed Integra CRW® Precision Arc Stereotactic System"
+      },
+      {
+        "date": "2026-07-24",
+        "note": "Removed Smiths Medical ASD from closed list."
+      },
+      {
+        "date": "2026-07-17",
+        "note": "Updated lists for devices exceptional use, and devices no longer covered by exceptional use "
+      },
+      {
+        "date": "2026-07-10",
+        "note": "Changed to add updated information to exceptional use and expired exceptional use lists. "
+      },
+      {
+        "date": "2026-06-23",
+        "note": "Integra CRW® Precision Arc Stereotactic System - disposable head ring screws: DHRSS5 and DHRSL5 removed from open list and added to closed list due to expiry"
+      },
+      {
+        "date": "2026-06-12",
+        "note": "Updated BioAccess, Inc MH-2150—Marrow Collection System to extension issued to 10th December 2026 "
+      },
+      {
+        "date": "2026-06-08",
+        "note": "Updated expiry date for product on the list of devices given exceptional use "
+      },
+      {
+        "date": "2026-06-05",
+        "note": "Updated exceptional use list to add new closure date extension to one authorisation "
+      },
+      {
+        "date": "2026-05-29",
+        "note": " "
+      },
+      {
+        "date": "2026-05-12",
+        "note": "Manufacturer: Embody Orthopaedic Limited - H1 Instruments (DEU/001/2025/002)"
+      },
+      {
+        "date": "2026-05-01",
+        "note": ""
+      },
+      {
+        "date": "2026-04-28",
+        "note": "Moved from Open to Closed list - DEU/011/2022/007"
+      },
+      {
+        "date": "2026-04-15",
+        "note": "Removal of entry from the closed list."
+      },
+      {
+        "date": "2026-03-27",
+        "note": "Updated both the open and expired lists of medical devices given exceptional use authorisations  "
+      },
+      {
+        "date": "2026-03-23",
+        "note": "Updates to both lists (Medical devices given exceptional use authorisations, and Medical devices that are no longer covered by an exceptional use authorisation)"
+      },
+      {
+        "date": "2026-03-13",
+        "note": "Updated the 'open' devices exceptional list to add Medlogical Innovations Pty. Ltd, ProFocal System"
+      },
+      {
+        "date": "2026-03-06",
+        "note": "Updated open and closed lists for devices uses exceptional"
+      },
+      {
+        "date": "2026-02-27",
+        "note": "Made extension date changes to exceptional devices open list and added one entry to closed list "
+      },
+      {
+        "date": "2026-02-13",
+        "note": "Updated to add extension to Caesarea Medical Electronics Ltd / Becton, Dickinson U.K. Limited"
+      },
+      {
+        "date": "2026-02-06",
+        "note": "Updates to both the Open and Closed list for Devices Exceptional Use "
+      },
+      {
+        "date": "2026-01-30",
+        "note": "Updated to add NuMed Inc to the List of medical devices given exceptional use authorisations "
+      },
+      {
+        "date": "2026-01-26",
+        "note": "Update to Wockhardt Ltd closure date in 'exceptional use' list "
+      },
+      {
+        "date": "2026-01-15",
+        "note": "Also modified Medgyn International Inc/Medgyn Word Bartholin Catheter "
+      },
+      {
+        "date": "2026-01-07",
+        "note": "Updated to remove Greiner Bio-One GmbH from the list of medical devices that are no longer covered by an exceptional use authorisation."
+      }
+    ],
+    "change_event_count": 39,
+    "no": 31,
+    "taewoong_relevant": false,
+    "view_tab": "general",
+    "doc_category": "대장/참고"
+  },
+  {
+    "search_month": "2026-12",
+    "publish_date": "2026-12-14",
+    "change_date": "2026-12-14",
+    "source_updated_date": "2026-12-14",
+    "collected_date": "2026-12-15",
+    "effective_date": null,
+    "publisher": "MHRA (UK)",
+    "doc_no": "MHRA-7ffd4dea829d64f7e77207c1",
+    "title": "New medical device regulations to strengthen patient safety laid before Parliament",
+    "summary": "[문서 목적]\n이 문서는 환자 안전 강화와 의료기기 접근성 향상을 목적으로 Medicines and Healthcare products Regulatory Agency(MHRA)가 영국 의회에 제출한 의료기기 규제 개정안의 주요 내용을 알리기 위해 발행되었습니다.\n\n[핵심 내용]\n* 영국(GB) 시장에 진입하는 의료기기에 대한 안전성 및 성능 요구사항이 강화됩니다.\n* 의료기기의 오도된 광고나 표시를 금지하는 규정이 신설됩니다.\n* 고유식별코드(UDI) 도입 및 이식형 기기 환자용 카드 제공을 통해 제품의 추적성과 환자 정보 접근성이 향상됩니다.\n* 호주, 캐나다, 미국 등 주요 국가의 승인 사항을 인정하는 국제적 의존 경로(International reliance pathways)를 마련하여 시장 접근성을 개선합니다.\n\n[주요 요구사항 또는 변경사항]\n* 기존 대비 강화된 안전 및 성능 기준 충족 의무가 부여됩니다.\n* 의료기기 및 진단 테스트의 안전성, 성능, 용도에 관한 과장되거나 잘못된 정보 제공이 엄격히 금지됩니다.\n* 적합성 평가 과정에서 국제적 규제기관의 승인 결과를 활용하는 비례적 평가 절차가 도입됩니다.\n\n[적용 범위]\n* 영국(Great Britain) 시장에 유통되는 의료기기 및 진단 테스트 제품군과 해당 제조업체에 적용됩니다.\n\n[Manufacturer obligation]\n* 제조업체는 강화된 안전 및 성능 요구사항을 준수해야 하며, 제품의 추적성을 위해 UDI를 적용해야 합니다. 또한, 이식형 의료기기 사용 환자에게 제품 정보를 담은 이식 카드를 제공해야 하며, 허위 또는 오도된 마케팅 문구를 사용하지 않아야 합니다.\n\n[시행일 및 일정]\n* 해당 규정은 의회 승인을 전제로 하며, 승인 후 6개월 뒤부터 시행됩니다. 시행 이후에는 특정 제품군과 진행 중인 인증 신청에 대하여 기존 규정을 일부 허용하는 별도의 전환 기간이 제공될 예정입니다.\n\n[확인 필요 사항]\n* 규정의 법적 효력 발생 여부(의회 승인 과정), 전환 기간의 구체적인 대상 제품군 및 세부 범위, 그리고 규제 준수를 돕기 위해 MHRA가 추후 발행할 예정인 세부 지침(guidance) 내용을 확인해야 합니다.\n\n[최근 공식 변경 (2026-12-14)]\n처음 출판되었습니다.",
+    "scope": "",
+    "summary_source": {
+      "type": "official_document_excerpt",
+      "url": "https://www.gov.uk/government/news/new-medical-device-regulations-to-strengthen-patient-safety-laid-before-parliament",
+      "text": "News story New medical device regulations to strengthen patient safety laid before Parliament Patients will benefit from stronger safety requirements and better information about medical devices under new regulations laid before Parliament today (14 December). From: Medicines and Healthcare products Regulatory Agency Published: 14 December 2026 The proposed regulations form part of the Medicines and Healthcare products Regulatory Agency’s (MHRA) wider programme of medical device regulatory reforms. The draft rules will strengthen the requirements manufacturers must meet before their devices can be placed on the Great Britain (GB) market, alongside measures to improve traceability and give patients clearer information about implanted devices. They will also create new routes to the GB market for certain devices already approved by comparable international regulators, using a more proportionate assessment process while maintaining appropriate safeguards. The changes include: Stronger safety and performance requirements for medical devices before they enter the GB market. New rules against misleading claims about what medical devices and diagnostic tests are for, how safe they are or how well they work. Improved traceability through introducing unique device identifiers (UDIs), making devices easier to identify and trace. Implant cards to give patients information about the medical devices they’ve had implanted. International reliance pathways for certain devices approved by comparable international regulators in Australia, Canada, and the USA, supporting more proportionate access to the GB market. The draft regulations are designed to strengthen patient safety, support innovation and improve access to safe and effective medical technologies, while reducing unnecessary regulatory burdens on manufacturers. They build on post-market surveillance requirements, introduced in June 2025 , which improved how the safety and performance of medical devices are monitored once they are in use. Taken together, the reforms are intended to provide appropriate oversight throughout a medical device’s lifecycle, supporting the development and availability of innovative medical technologies and bringing GB’s framework more closely into line with international best practice. The draft regulations are subject to Parliamentary approval and will not become law unless approved. Once approved, these regulations would come into force six months later, in line with The World Trade Organization’s Technical Barriers to Trade obligations. Once the new rules take effect, separate transitional periods would allow certain devices to remain on the GB market without immediately meeting all the new requirements and allow certain pending certification applications to be assessed under the existing rules. The MHRA also intends to publish a suite of guidance to support compliance with the new requirements. Share this page The following links open in a new tab Share on Facebook (opens in new tab) Share on X (opens in new tab)"
+    },
+    "manufacturer_obligation": "★",
+    "url": "https://www.gov.uk/government/news/new-medical-device-regulations-to-strengthen-patient-safety-laid-before-parliament",
+    "revision_evidence": {
+      "status": "discovery_incomplete",
+      "current_url": "https://www.gov.uk/government/news/new-medical-device-regulations-to-strengthen-patient-safety-laid-before-parliament",
+      "detail": "First publication; prior version not established"
+    },
+    "change_history": [
+      {
+        "date": "2026-12-14",
+        "note": "First published."
+      }
+    ],
+    "change_event_count": 1,
+    "taewoong_relevant": true,
+    "view_tab": "taewoong",
+    "doc_category": "수평규격/QMS",
+    "no": 238
+  },
+  {
+    "search_month": "2026-12",
     "publish_date": "2026-12-11",
     "change_date": "2026-12-11",
     "source_updated_date": "2026-12-11",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-711c080ff9c63697f454a171",
@@ -40,7 +269,7 @@
     "publish_date": "2014-12-18",
     "change_date": "2026-12-10",
     "source_updated_date": "2026-12-10",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-37a3b57edb7dc1cc9d8666f3",
@@ -621,195 +850,6 @@
   },
   {
     "search_month": "2026-11",
-    "publish_date": "2020-06-29",
-    "change_date": "2026-11-27",
-    "source_updated_date": "2026-11-27",
-    "collected_date": "2026-12-14",
-    "effective_date": null,
-    "publisher": "MHRA (UK)",
-    "doc_no": "MHRA-9325b9efb6f16c8ef34825e7",
-    "title": "Medical devices given exceptional use authorisations",
-    "summary": "[문서 목적]\n이 문서는 영국 내 의료기기 공급의 투명성을 확보하기 위해 MHRA로부터 예외적 사용 승인(Exceptional use authorisations)을 받은 의료기기 및 제조업체 목록을 공개합니다. 또한, 승인 만료·철회·취소된 기기 목록을 별도로 제공하여 현재 예외적 승인이 유효한지 여부를 확인하게 합니다.\n\n[핵심 내용]\n*   **공급 보장:** 임상적 필요성이 명확하고 CE 마킹 제품 또는 이미 승인된 대체재를 사용할 수 없는 경우에 한해 승인이 결정됩니다.\n*   **공급 경로:** 승인은 제조업체에 직접 발행되며, 일반적으로 유통업체를 통한 판매는 허용되지 않습니다.\n*   **투명성 관리:** 승인 상태의 변경(신규, 철회, 만료 등)을 반영하여 매주 관련 목록을 갱신합니다.\n*   **결과 공고:** 승인 효력이 정지(만료, 철회, 취소)된 제품은 해당 목록에서 제외되어 2개월 동안 '별도 목록'에서 관리됩니다.\n\n[주요 요구사항 또는 변경사항]\n*   **변경 내용:** 승인된 의료기기의 추가, 승인 기간 연장, 또는 순응성 회복으로 인한 승인 종료 등의 내용이 지속적으로 업데이트됩니다.\n*   **대상:** 예외적 사용 승인을 신청한 의료기기 제조업체 및 해당 제품.\n\n[적용 범위]\n*   **규제 기관:** MHRA(Medicines and Healthcare products Regulatory Agency)\n*   **적용 대상:** 영국 내 NHS(National Health Service) 및 사회 복지(social care) 환경에서 사용되는 의료기기.\n\n[Manufacturer obligation]\n*   **문서화 및 기록:** 제조업체는 예외적 사용 승인 신청의 주체로서 MHRA에 임상적 필요성을 증명해야 합니다.\n*   **책임:** 승인은 제조업체별로 개별 발행되며, 제조업체는 부여된 승인 조건 및 기간을 준수할 책임이 있습니다. 승인 조건이 충족되어 제품이 CE 마킹 등 규제 순응성을 회복하는 경우, 더 이상 예외적 승인이 요구되지 않습니다.\n\n[시행일 및 일정]\n*   **시행일:** 2020년 6월 29일 발행되어 현재까지 최신화되고 있음(최종 업데이트: 2026년 11월 27일).\n*   **유예 및 기한:** 승인된 각 제품별로 고유한 유효기간이 설정되어 있으며, 필요 시 연장 승인이 발행되거나 승인 종료 사유가 발생할 경우 해당 목록에서 제외됩니다.\n\n[확인 필요 사항]\n*   특정 의료기기의 승인 여부, 유효기간, 연장 여부 등은 본 문서에 첨부된 두 가지 공식 목록(List of medical devices given exceptional use authorisations / List of medical devices that are no longer covered by an exceptional use authorisation)을 통해 매주 확인해야 합니다.\n\n[최근 공식 변경 (2026-11-27)]\n첨부된 '예외 사용 허가가 더 이상 적용되지 않는 의료기기 목록'의 DEU/003/2026/001에 대한 세부 정보가 업데이트되었습니다.",
-    "scope": "",
-    "summary_source": {
-      "type": "official_document_excerpt",
-      "url": "https://www.gov.uk/government/publications/medical-devices-given-exceptional-use-authorisations",
-      "text": "Decision Medical devices given exceptional use authorisations List of manufacturers and their medical devices granted an exemption by MHRA. The list also includes manufacturers whose exemption expired or was cancelled. From: Medicines and Healthcare products Regulatory Agency Published: 29 June 2020 Last updated: 27 November 2026 — See all updates Get emails about this page Documents List of medical devices given exceptional use authorisations HTML List of medical devices that are no longer covered by an exceptional use authorisation HTML Details To ensure transparency around the supply of medical devices in the UK, we are now providing a list of manufacturers and devices granted an exceptional use application. We also provide a list of recently expired, withdrawn or cancelled authorisations for a 2-month period. Medical devices granted an exceptional use authorisation can be sold to the NHS and within the social care setting to ensure a continued supply of medical devices. Exceptional use authorisations will be issued directly to the manufacturer of the medical device and normally do not allow for distributor sales. We only consider applications where there is a clear clinical need and there is no available supply of CE marked or already derogated alternatives. We publish an updated list weekly (if there are any changes to report) to reflect any new, withdrawn or expired applications. Updates to this page Last updated: 27 November 2026 Show all updates 27 November 2026 Updated details on DEU/003/2026/001 in the attachment 'List of medical devices that are no longer covered by an exceptional use authorisation'. 23 November 2026 Updated attachment \"List of medical devices given exceptional use authorisations\". Moved 'DEU/011/2025/002' from Open to Closed list. Reason: Device has come into conformity; derogation no longer required. 17 November 2026 Updated attachment \"List of medical devices given exceptional use authorisations\". 6 November 2026 Moved 'DEU/006/2026/002' from Open to Closed list. Reason: Device has come into conformity; derogation no longer required 5 November 2026 Updated 'List of medical devices given exceptional use authorisations' and 'List of medical devices that are no longer covered by an exceptional use authorisation'. 27 October 2026 List of medical devices given exceptional use authorisations and list of medical devices that are no longer covered by an exceptional use authorisation have both been updated. 9 October 2026 Modified BD BodyGuard™ Accessory Products - ‘Bolus Cable’ as extension issued 2 October 2026 Open list - Extension issued for DEU/002/2026/001 Closed list - DEU/011/2025/005 removed - Derogation closed following return to conformity within the derogation period 28 September 2026 Andocor NV - Extension issued 11 September 2026 Updates to list of medical devices given exceptional use authorisations, to add extension to reference number DEU/002/2026/002 9 September 2026 Updated list of medical devices given exceptional use authorisations to latest version 28 August 2026 Updated 'List of medical devices given exceptional use authorisations' & 'List of medical devices that are no longer covered by an exceptional use authorisation' 24 August 2026 List of medical devices given exceptional use authorisations changes: Added Clinisys Inc: WinPath 2023.3, WinPath v5 and WinPath v7 Ammeded American Surgical Company LLC: Radiopaque Cotton Balls to extend to 20 February 2027 List of medical devices that are no longer covered by an exceptional use authorisiation Removed: ICU Medical Inc. ClearGuard HD Antimicrobial Cap (CGHD-100) 14 August 2026 Changes made to 'List of medical devices given exceptional use authorisations': - DEU/010/2023/002 (extension issued - 6 February 2027) - DEU/002/2024/002 (extension issued - 6 February 2027) - DEU/004/2022/003 (extension issued - 13 February 2027) 31 July 2026 Updated Open List Extension Issued to mypen® 2 Removed ClearGuard HD Updated Closed List Added Clear G"
-    },
-    "manufacturer_obligation": "",
-    "url": "https://www.gov.uk/government/publications/medical-devices-given-exceptional-use-authorisations",
-    "revision_evidence": {
-      "status": "revision_history",
-      "current_url": "https://www.gov.uk/government/publications/medical-devices-given-exceptional-use-authorisations",
-      "sections": [
-        {
-          "title": "2026-11-27",
-          "quote": "Updated details on DEU/003/2026/001 in the attachment 'List of medical devices that are no longer covered by an exceptional use authorisation'. "
-        }
-      ]
-    },
-    "change_history": [
-      {
-        "date": "2026-11-27",
-        "note": "Updated details on DEU/003/2026/001 in the attachment 'List of medical devices that are no longer covered by an exceptional use authorisation'. "
-      },
-      {
-        "date": "2026-11-23",
-        "note": "Updated attachment \"List of medical devices given exceptional use authorisations\". Moved 'DEU/011/2025/002' from Open to Closed list. Reason: Device has come into conformity; derogation no longer required."
-      },
-      {
-        "date": "2026-11-17",
-        "note": "Updated attachment \"List of medical devices given exceptional use authorisations\"."
-      },
-      {
-        "date": "2026-11-06",
-        "note": "Moved 'DEU/006/2026/002' from Open to Closed list. Reason: Device has come into conformity; derogation no longer required"
-      },
-      {
-        "date": "2026-11-05",
-        "note": "Updated 'List of medical devices given exceptional use authorisations' and 'List of medical devices that are no longer covered by an exceptional use authorisation'."
-      },
-      {
-        "date": "2026-10-27",
-        "note": "List of medical devices given exceptional use authorisations and list of medical devices that are no longer covered by an exceptional use authorisation have both been updated."
-      },
-      {
-        "date": "2026-10-09",
-        "note": "Modified BD BodyGuard™ Accessory Products - ‘Bolus Cable’ as extension issued"
-      },
-      {
-        "date": "2026-10-02",
-        "note": "Closed list - DEU/011/2025/005 removed - Derogation closed following return to conformity within the derogation period"
-      },
-      {
-        "date": "2026-09-28",
-        "note": "Andocor NV - Extension issued"
-      },
-      {
-        "date": "2026-09-11",
-        "note": ""
-      },
-      {
-        "date": "2026-09-09",
-        "note": "Updated list of medical devices given exceptional use authorisations to latest version "
-      },
-      {
-        "date": "2026-08-28",
-        "note": "Updated 'List of medical devices given exceptional use authorisations' & 'List of medical devices that are no longer covered by an exceptional use authorisation'"
-      },
-      {
-        "date": "2026-08-24",
-        "note": ""
-      },
-      {
-        "date": "2026-08-14",
-        "note": "- DEU/004/2022/003 (extension issued - 13 February 2027)"
-      },
-      {
-        "date": "2026-07-31",
-        "note": "Removed Integra CRW® Precision Arc Stereotactic System"
-      },
-      {
-        "date": "2026-07-24",
-        "note": "Removed Smiths Medical ASD from closed list."
-      },
-      {
-        "date": "2026-07-17",
-        "note": "Updated lists for devices exceptional use, and devices no longer covered by exceptional use "
-      },
-      {
-        "date": "2026-07-10",
-        "note": "Changed to add updated information to exceptional use and expired exceptional use lists. "
-      },
-      {
-        "date": "2026-06-23",
-        "note": "Integra CRW® Precision Arc Stereotactic System - disposable head ring screws: DHRSS5 and DHRSL5 removed from open list and added to closed list due to expiry"
-      },
-      {
-        "date": "2026-06-12",
-        "note": "Updated BioAccess, Inc MH-2150—Marrow Collection System to extension issued to 10th December 2026 "
-      },
-      {
-        "date": "2026-06-08",
-        "note": "Updated expiry date for product on the list of devices given exceptional use "
-      },
-      {
-        "date": "2026-06-05",
-        "note": "Updated exceptional use list to add new closure date extension to one authorisation "
-      },
-      {
-        "date": "2026-05-29",
-        "note": " "
-      },
-      {
-        "date": "2026-05-12",
-        "note": "Manufacturer: Embody Orthopaedic Limited - H1 Instruments (DEU/001/2025/002)"
-      },
-      {
-        "date": "2026-05-01",
-        "note": ""
-      },
-      {
-        "date": "2026-04-28",
-        "note": "Moved from Open to Closed list - DEU/011/2022/007"
-      },
-      {
-        "date": "2026-04-15",
-        "note": "Removal of entry from the closed list."
-      },
-      {
-        "date": "2026-03-27",
-        "note": "Updated both the open and expired lists of medical devices given exceptional use authorisations  "
-      },
-      {
-        "date": "2026-03-23",
-        "note": "Updates to both lists (Medical devices given exceptional use authorisations, and Medical devices that are no longer covered by an exceptional use authorisation)"
-      },
-      {
-        "date": "2026-03-13",
-        "note": "Updated the 'open' devices exceptional list to add Medlogical Innovations Pty. Ltd, ProFocal System"
-      },
-      {
-        "date": "2026-03-06",
-        "note": "Updated open and closed lists for devices uses exceptional"
-      },
-      {
-        "date": "2026-02-27",
-        "note": "Made extension date changes to exceptional devices open list and added one entry to closed list "
-      },
-      {
-        "date": "2026-02-13",
-        "note": "Updated to add extension to Caesarea Medical Electronics Ltd / Becton, Dickinson U.K. Limited"
-      },
-      {
-        "date": "2026-02-06",
-        "note": "Updates to both the Open and Closed list for Devices Exceptional Use "
-      },
-      {
-        "date": "2026-01-30",
-        "note": "Updated to add NuMed Inc to the List of medical devices given exceptional use authorisations "
-      },
-      {
-        "date": "2026-01-26",
-        "note": "Update to Wockhardt Ltd closure date in 'exceptional use' list "
-      },
-      {
-        "date": "2026-01-15",
-        "note": "Also modified Medgyn International Inc/Medgyn Word Bartholin Catheter "
-      },
-      {
-        "date": "2026-01-07",
-        "note": "Updated to remove Greiner Bio-One GmbH from the list of medical devices that are no longer covered by an exceptional use authorisation."
-      }
-    ],
-    "change_event_count": 38,
-    "no": 31,
-    "taewoong_relevant": false,
-    "view_tab": "general",
-    "doc_category": "대장/참고"
-  },
-  {
-    "search_month": "2026-11",
     "publish_date": "2026-11-26",
     "date_precision": "day",
     "effective_date": null,
@@ -869,7 +909,7 @@
     "publish_date": "2024-05-09",
     "change_date": "2026-11-23",
     "source_updated_date": "2026-11-23",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ab0a442b6d49b27fa51f3f52",
@@ -986,7 +1026,7 @@
     "publish_date": "2020-12-31",
     "change_date": "2026-11-11",
     "source_updated_date": "2026-11-11",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-1978f622d438b140f683da1f",
@@ -1240,7 +1280,7 @@
     "publish_date": "2026-11-05",
     "change_date": "2026-11-05",
     "source_updated_date": "2026-11-05",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-7d158b06da9d6d858841f93a",
@@ -1509,7 +1549,7 @@
     "publish_date": "2026-10-21",
     "change_date": "2026-10-21",
     "source_updated_date": "2026-10-21",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-00ddcc48dcee2da70678eaa6",
@@ -1554,7 +1594,7 @@
     "publish_date": "2026-02-16",
     "change_date": "2026-10-21",
     "source_updated_date": "2026-10-21",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-590adb1cf1ea14d0ad8c4496",
@@ -1837,7 +1877,7 @@
     "publish_date": "2021-10-27",
     "change_date": "2026-10-05",
     "source_updated_date": "2026-10-05",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-d1ff257e6ea1259dae459787",
@@ -2707,7 +2747,7 @@
     "publish_date": "2026-08-10",
     "change_date": "2026-08-10",
     "source_updated_date": "2026-08-10",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-1bead50d7b03c51a9dfc218e",
@@ -3195,7 +3235,7 @@
     "publish_date": "2014-09-01",
     "change_date": "2026-07-20",
     "source_updated_date": "2026-07-20",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-b22e04e05ed5a19229affddf",
@@ -3245,7 +3285,7 @@
     "publish_date": "2013-08-16",
     "change_date": "2026-07-20",
     "source_updated_date": "2026-07-20",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-131a44b6d9fb645c931f0ae5",
@@ -3295,7 +3335,7 @@
     "publish_date": "2021-01-01",
     "change_date": "2026-07-17",
     "source_updated_date": "2026-07-17",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-e93ce43bb4d26665bd9bf13a",
@@ -3406,7 +3446,7 @@
     "publish_date": "2005-07-22",
     "change_date": "2026-07-14",
     "source_updated_date": "2026-07-14",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-abf21e74d23d2fd69a54ba50",
@@ -3811,7 +3851,7 @@
     "publish_date": "2015-01-19",
     "change_date": "2026-06-29",
     "source_updated_date": "2026-06-29",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ac087979ddf593cdd6ed4891",
@@ -4571,7 +4611,7 @@
     "publish_date": "2025-12-03",
     "change_date": "2026-06-11",
     "source_updated_date": "2026-06-11",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-65eeacce3d4bc847e7d81827",
@@ -5262,7 +5302,7 @@
     "publish_date": "2020-12-31",
     "change_date": "2026-05-13",
     "source_updated_date": "2026-05-13",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ba0258b1a7cc1a9918f85437",
@@ -5344,7 +5384,7 @@
     "publish_date": "2026-05-11",
     "change_date": "2026-05-11",
     "source_updated_date": "2026-05-11",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-bbbba75d4584a2fb432a3437",
@@ -5389,7 +5429,7 @@
     "publish_date": "2026-05-11",
     "change_date": "2026-05-11",
     "source_updated_date": "2026-05-11",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-5b4916fcee8c729607024e8e",
@@ -6164,7 +6204,7 @@
     "publish_date": "2015-10-16",
     "change_date": "2026-04-09",
     "source_updated_date": "2026-04-09",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-0c9333ec0780e9eeadea1c4e",
@@ -6174,7 +6214,7 @@
     "summary_source": {
       "type": "official_document_excerpt",
       "url": "https://www.gov.uk/drug-device-alerts",
-      "text": "Alerts, recalls and safety information: medicines and medical devices From: Medicines and Healthcare products Regulatory Agency Drug Safety Update Search Alerts, recalls and safety information: medicines and medical devices Search Filter results Skip to results Filter 1,480 messages Message type Message type Field safety notice National patient safety alert Device safety information Medicines recall/notification MHRA Safety Roundup Medical specialty Medical specialty Anaesthetics and intensive care Breastfeeding Cancer Cardiovascular disease and lipidology Care home staff Cosmetic surgery Critical care Dentistry Dermatology Dispensing GP practices Ear, nose and throat Emergency medicine Endocrinology, diabetology and metabolism General practice General surgery GI, hepatology and pancreatic disorders Haematology and oncology Immunology and vaccination Immunosuppression and transplantation Infection prevention Infectious disease Neurology Nutrition and dietetics Obstetrics & gynaecology and fertility Ophthalmology Orthopaedics Paediatrics and neonatology Pain management and palliation Pathology Pharmacy Physiotherapy and occupational therapy Pregnancy Psychiatry Radiology and imaging Renal medicine Respiratory disease and allergy Rheumatology Theatre practitioners Urology and nephrology Vascular and cardiac surgery Issued Issued after For example, 2005 or 21/11/2014 Issued before For example, 2005 or 21/11/2014 1,480 messages Clear all filters Go to search results Filter results 1,480 messages Skip to results Get emails Subscribe to feed 1,480 messages Do not use heated or frozen tummy belts for baby colic: risk of serious burns (DSI/2026/017) Parents and caregivers should not use heated or frozen tummy belts on babies, including for the relief of colic, wind, reflux or associated discomfort. Suppliers must immediately cease sale and supply of these products. Alert type: Device safety information Medical specialism: Anaesthetics and intensive care and 8 others Issued: 9 December 2026 Field Safety Notices: 30 November to 4 December 2026 List of Field Safety Notices from 30 November to 4 December 2026. Alert type: Field safety notice Issued: 8 December 2026 Safe use of insulin pumps: important steps to prevent over- and under-infusion of insulin (DSI/2026/016) The MHRA has received reports of serious harm following unintended over- and under-infusion of insulin associated with priming issues, blockages and insulin leakages. In certain circumstances, alerts may not be triggered. Alert type: Device safety information Medical specialism: Endocrinology, diabetology and metabolism and 3 others Issued: 8 December 2026 Class 4 Medicines Defect Notification: Dawa Limited, Metronidazole 200mg Tablets, EL(26)A/53 Dawa Limited have informed the MHRA that a small number of packs of Metronidazole 200 mg Tablets have been incorrectly packed with the Patient Information Leaflet (PIL) for Metronidazole 500 mg Tablets. Alert type: Medicines recall/notification Medical specialism: Dispensing GP practices and 1 others Issued: 7 December 2026 Steriflush prefilled syringes supplied in Procedure Packs: stop using affected products and quarantine all remaining stock DSI/2026/015 Sterisets Manufacturing S.A. have initiated a recall of Steriflush prefilled syringes as directed by the Portuguese competent authority Infarmed. This follows regulatory concerns identified during an inspection. Users should… Alert type: Device safety information Medical specialism: Anaesthetics and intensive care and 10 others Issued: 3 December 2026 Field Safety Notices: 23 to 27 November 2026 List of Field Safety Notices from 23 to 27 November 2026. Alert type: Field safety notice Issued: 2 December 2026 MHRA Safety Roundup: November 2026 Summary of the latest safety advice for medicines and medical device users Alert type: MHRA Safety Roundup Medical specialism: Anaesthetics and intensive care and 39 others Issued: 26 November 2026 Class 4 Medicines Defect Notification: Take"
+      "text": "Alerts, recalls and safety information: medicines and medical devices From: Medicines and Healthcare products Regulatory Agency Drug Safety Update Search Alerts, recalls and safety information: medicines and medical devices Search Filter results Skip to results Filter 1,482 messages Message type Message type Field safety notice National patient safety alert Device safety information Medicines recall/notification MHRA Safety Roundup Medical specialty Medical specialty Anaesthetics and intensive care Breastfeeding Cancer Cardiovascular disease and lipidology Care home staff Cosmetic surgery Critical care Dentistry Dermatology Dispensing GP practices Ear, nose and throat Emergency medicine Endocrinology, diabetology and metabolism General practice General surgery GI, hepatology and pancreatic disorders Haematology and oncology Immunology and vaccination Immunosuppression and transplantation Infection prevention Infectious disease Neurology Nutrition and dietetics Obstetrics & gynaecology and fertility Ophthalmology Orthopaedics Paediatrics and neonatology Pain management and palliation Pathology Pharmacy Physiotherapy and occupational therapy Pregnancy Psychiatry Radiology and imaging Renal medicine Respiratory disease and allergy Rheumatology Theatre practitioners Urology and nephrology Vascular and cardiac surgery Issued Issued after For example, 2005 or 21/11/2014 Issued before For example, 2005 or 21/11/2014 1,482 messages Clear all filters Go to search results Filter results 1,482 messages Skip to results Get emails Subscribe to feed 1,482 messages Field Safety Notices: 07 to 11 December 2026 List of Field Safety Notices from 07 to 11 December 2026. Alert type: Field safety notice Issued: 15 December 2026 Class 2 Medicines Recall: Ennogen IP Ltd., UNIPHYLLIN 200mg prolonged release tablets, EL(26)A/54 Ennogen IP Ltd is recalling two batches of Uniphyllin 200 mg tablets, batches 10029464 and 10029465, as a precaution following stability testing that identified faster than expected drug release. Alert type: Medicines recall/notification Medical specialism: Anaesthetics and intensive care and 31 others Issued: 14 December 2026 Do not use heated or frozen tummy belts for baby colic: risk of serious burns (DSI/2026/017) Parents and caregivers should not use heated or frozen tummy belts on babies, including for the relief of colic, wind, reflux or associated discomfort. Suppliers must immediately cease sale and supply of these products. Alert type: Device safety information Medical specialism: Anaesthetics and intensive care and 8 others Issued: 9 December 2026 Field Safety Notices: 30 November to 4 December 2026 List of Field Safety Notices from 30 November to 4 December 2026. Alert type: Field safety notice Issued: 8 December 2026 Safe use of insulin pumps: important steps to prevent over- and under-infusion of insulin (DSI/2026/016) The MHRA has received reports of serious harm following unintended over- and under-infusion of insulin associated with priming issues, blockages and insulin leakages. In certain circumstances, alerts may not be triggered. Alert type: Device safety information Medical specialism: Endocrinology, diabetology and metabolism and 3 others Issued: 8 December 2026 Class 4 Medicines Defect Notification: Dawa Limited, Metronidazole 200mg Tablets, EL(26)A/53 Dawa Limited have informed the MHRA that a small number of packs of Metronidazole 200 mg Tablets have been incorrectly packed with the Patient Information Leaflet (PIL) for Metronidazole 500 mg Tablets. Alert type: Medicines recall/notification Medical specialism: Dispensing GP practices and 1 others Issued: 7 December 2026 Steriflush prefilled syringes supplied in Procedure Packs: stop using affected products and quarantine all remaining stock DSI/2026/015 Sterisets Manufacturing S.A. have initiated a recall of Steriflush prefilled syringes as directed by the Portuguese competent authority Infarmed. This follows regulatory concerns identified during an in"
     },
     "manufacturer_obligation": "",
     "url": "https://www.gov.uk/drug-device-alerts",
@@ -6259,7 +6299,7 @@
     "publish_date": "2026-04-02",
     "change_date": "2026-04-02",
     "source_updated_date": "2026-04-02",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-1f0e8395320734980ec369eb",
@@ -6304,7 +6344,7 @@
     "publish_date": "2016-11-07",
     "change_date": "2026-04-01",
     "source_updated_date": "2026-04-01",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-f80e8892d80474ed0865e3c4",
@@ -6648,7 +6688,7 @@
     "publish_date": "2026-03-30",
     "change_date": "2026-03-30",
     "source_updated_date": "2026-07-23",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-ea6bb355f82ffb46e4eb5009",
@@ -6989,7 +7029,7 @@
     "publish_date": "2022-10-25",
     "change_date": "2026-03-12",
     "source_updated_date": "2026-03-12",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-07b7de953b5528a936c5473b",
@@ -7043,7 +7083,7 @@
     "publish_date": "2025-10-01",
     "change_date": "2026-03-09",
     "source_updated_date": "2026-03-09",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-45e55c8d605f5d700e3f2aa4",
@@ -7199,7 +7239,7 @@
     "publish_date": "2017-08-29",
     "change_date": "2026-02-20",
     "source_updated_date": "2026-06-11",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-bed781541495c0faca6b249a",
@@ -7253,7 +7293,7 @@
     "publish_date": "2020-12-31",
     "change_date": "2026-02-20",
     "source_updated_date": "2026-02-20",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-088ac07be69f76a1a3661e50",
@@ -7332,7 +7372,7 @@
     "publish_date": "2026-02-16",
     "change_date": "2026-02-16",
     "source_updated_date": "2026-02-16",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-685af3320301b16864a8716d",
@@ -7377,7 +7417,7 @@
     "publish_date": "2026-02-16",
     "change_date": "2026-02-16",
     "source_updated_date": "2026-02-16",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-d1492682b465078d9bcff617",
@@ -7662,7 +7702,7 @@
     "publish_date": "2025-12-17",
     "change_date": "2026-01-20",
     "source_updated_date": "2026-01-20",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "effective_date": null,
     "publisher": "MHRA (UK)",
     "doc_no": "MHRA-e72f7ba96219387b46c671f0",
@@ -7766,16 +7806,15 @@
     "manufacturer_obligation": "★",
     "url": "https://www.tga.gov.au/products/medical-devices/overview/australian-regulatory-guidelines-medical-devices-argmd",
     "gap_analysis": {
-      "past_text": "변경된 내용 없음",
-      "present_text": "변경된 내용 없음",
-      "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
+      "past_text": "The Australian Regulatory Guidelines for Medical Devices (ARGMD) is an index of Guidance. Last updated 9 December 2024 &url= The Australian Regulatory Guidelines for Medical Devices (ARGMD) is an index of Guidance relating to medical devices in Australia. This includes the Essential Principles, Conformity Assessment, classification, post market and more. Medical device inclusion Find out what's needed to import, export, and supply medical devices in Australia: Medical device inclusion process Manufacturer evidence What classification is my device? Fees and charges Global Medical Device Nomenclature (GMDN) Terms requirements\") The use of GMDN codes for IVD medical devices in Australia Global Medical Device Nomenclature (GMDN) Term GMDN provides regulators, manufacturers, and others with a common language to communicate and share information.\n\nEssential Principles The Essential Principles are legislative requirements.\n\nWe have created an Essential Principles checklist.\n\nSearch the ARTG\") Search products cancelled from the ARTG at the sponsor's request Varying entries in the ARTG Changing the sponsor/transferring therapeutic goods Post market As long as a medical device is in the ARTG, it has to keep meeting all requirements.\n\nHere's what sponsors and manufacturers need to know about post-market: Distribution records Report an adverse event\") Post market reviews Annual reports Recalls Annual Charge Exemption (ACE) scheme Product types In vitro diagnostic devices Topics Manufacturing Main navigation",
+      "present_text": "Title: Australian Regulatory Guidelines for Medical Devices (ARGMD) URL Source: Published Time: 2025-04-07T16:47:07+10:00 Markdown Content: The Australian Regulatory Guidelines for Medical Devices (ARGMD) is an index of Guidance relating to medical devices in Australia. This includes the Essential Principles, Conformity Assessment, classification, post market, Unique Device Identification (UDI), Consent to Supply and more. Medical device inclusion Find out what's needed to import, export, and supply medical devices in Australia: Medical device inclusion process Manufacturer evidence What classification is my device? Fees and charges Global Medical Device Nomenclature (GMDN) Terms requirements\") The use of GMDN codes for IVD medical devices in Australia Meeting UDI requirements hub\") Global Medical Device Nomenclature (GMDN) Term GMDN provides regulators, manufacturers, and others with a common language to communicate and share information.\n\nEssential Principles TheEssential Principles\") are legislative requirements.\n\nWe have created anEssential Principles checklist.\n\nSearch the ARTG\") Search products cancelled from the ARTG at the sponsor's request Varying entries in the ARTG Changing the sponsor/transferring therapeutic goods Unique Device Identification Device labels and all applicable levels of packaging for applicable medical devices and IVDs are required to have a unique device identifier.Unique Device Identification (UDI) facilitates medical device traceability through a unique device identifier for each model of medical device. UDI requirements are being introduced in phases, with compliance for high-risk medical devices first, followed by lower risk devices. Sponsors or manufacturers submit the UDI-Device Identifiers (UDI-DIs) and related device data to the Australian UDI Database (AusUDID). The data in the AusUDID links to the relevant entry (or entries) in the Australian Register of Therapeutic Goods (ARTG). For detailed information about requirements and timeframes for supplying UDI compliant medical devices in Australia, see the: UDI guidance documents. For more information, please visit the UDI Hub hub\"): Sponsor and manufacturer obligations Submitting and managing UDI records in the AusUDID UDI and Consent to Supply AusUDID technical resources UDI and other TGA processes Post market As long as a medical device is in the ARTG, it has to keep meeting all requirements.\n\nHere's what sponsors and manufacturers need to know about post-market: Distribution records Report an adverse event\") Post market reviews Annual reports Recalls Annual Charge Exemption (ACE) scheme",
+      "diff_html": "<div class=\"diff-del\">The Australian Regulatory Guidelines for Medical Devices (ARGMD) is an index of Guidance. Last updated 9 December 2024 &amp;url= The Australian Regulatory Guidelines for Medical Devices (ARGMD) is an index of Guidance relating to medical devices in Australia. This includes the Essential Principles, Conformity Assessment, classification, post market and more. Medical device inclusion Find out what&#x27;s needed to import, export, and supply medical devices in Australia: Medical device inclusion process Manufacturer evidence What classification is my device? Fees and charges Global Medical Device Nomenclature (GMDN) Terms requirements&quot;) The use of GMDN codes for IVD medical devices in Australia Global Medical Device Nomenclature (GMDN) Term GMDN provides regulators, manufacturers, and others with a common language to communicate and share information.</div>\n<div class=\"diff-add\">Title: Australian Regulatory Guidelines for Medical Devices (ARGMD) URL Source: Published Time: 2025-04-07T16:47:07+10:00 Markdown Content: The Australian Regulatory Guidelines for Medical Devices (ARGMD) is an index of Guidance relating to medical devices in Australia. This includes the Essential Principles, Conformity Assessment, classification, post market, Unique Device Identification (UDI), Consent to Supply and more. Medical device inclusion Find out what&#x27;s needed to import, export, and supply medical devices in Australia: Medical device inclusion process Manufacturer evidence What classification is my device? Fees and charges Global Medical Device Nomenclature (GMDN) Terms requirements&quot;) The use of GMDN codes for IVD medical devices in Australia Meeting UDI requirements hub&quot;) Global Medical Device Nomenclature (GMDN) Term GMDN provides regulators, manufacturers, and others with a common language to communicate and share information.</div>\n<div class=\"diff-del\">Essential Principles The Essential Principles are legislative requirements.</div>\n<div class=\"diff-add\">Essential Principles TheEssential Principles&quot;) are legislative requirements.</div>\n<div class=\"diff-del\">We have created an Essential Principles checklist.</div>\n<div class=\"diff-add\">We have created anEssential Principles checklist.</div>\n<div class=\"diff-del\">Search the ARTG&quot;) Search products cancelled from the ARTG at the sponsor&#x27;s request Varying entries in the ARTG Changing the sponsor/transferring therapeutic goods Post market As long as a medical device is in the ARTG, it has to keep meeting all requirements.</div>\n<div class=\"diff-add\">Search the ARTG&quot;) Search products cancelled from the ARTG at the sponsor&#x27;s request Varying entries in the ARTG Changing the sponsor/transferring therapeutic goods Unique Device Identification Device labels and all applicable levels of packaging for applicable medical devices and IVDs are required to have a unique device identifier.Unique Device Identification (UDI) facilitates medical device traceability through a unique device identifier for each model of medical device. UDI requirements are being introduced in phases, with compliance for high-risk medical devices first, followed by lower risk devices. Sponsors or manufacturers submit the UDI-Device Identifiers (UDI-DIs) and related device data to the Australian UDI Database (AusUDID). The data in the AusUDID links to the relevant entry (or entries) in the Australian Register of Therapeutic Goods (ARTG). For detailed information about requirements and timeframes for supplying UDI compliant medical devices in Australia, see the: UDI guidance documents. For more information, please visit the UDI Hub hub&quot;): Sponsor and manufacturer obligations Submitting and managing UDI records in the AusUDID UDI and Consent to Supply AusUDID technical resources UDI and other TGA processes Post market As long as a medical device is in the ARTG, it has to keep meeting all requirements.</div>\n<div class=\"diff-del\">Here&#x27;s what sponsors and manufacturers need to know about post-market: Distribution records Report an adverse event&quot;) Post market reviews Annual reports Recalls Annual Charge Exemption (ACE) scheme Product types In vitro diagnostic devices Topics Manufacturing Main navigation</div>\n<div class=\"diff-add\">Here&#x27;s what sponsors and manufacturers need to know about post-market: Distribution records Report an adverse event&quot;) Post market reviews Annual reports Recalls Annual Charge Exemption (ACE) scheme</div>"
     },
-    "change_date": "2024-12-09",
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "summary_source": {
       "type": "official_document_excerpt",
       "url": "https://www.tga.gov.au/products/medical-devices/overview/australian-regulatory-guidelines-medical-devices-argmd",
-      "text": "The Australian Regulatory Guidelines for Medical Devices (ARGMD) is an index of Guidance. Last updated 9 December 2024 &url= The Australian Regulatory Guidelines for Medical Devices (ARGMD) is an index of Guidance relating to medical devices in Australia. This includes the Essential Principles, Conformity Assessment, classification, post market and more. Medical device inclusion Find out what's needed to import, export, and supply medical devices in Australia: Medical device inclusion process Manufacturer evidence What classification is my device? Fees and charges Global Medical Device Nomenclature (GMDN) Terms requirements\") The use of GMDN codes for IVD medical devices in Australia Global Medical Device Nomenclature (GMDN) Term GMDN provides regulators, manufacturers, and others with a common language to communicate and share information. A GMDN is needed to apply for ARTG inclusion. Essential Principles The Essential Principles are legislative requirements. They relate to safety and performance characteristics of medical devices. These also include in vitro diagnostic (IVD) devices. We have created an Essential Principles checklist. This tool helps medical device manufacturers prove compliance with the Essential Principles. Conformity Assessment Conformity Assessment is the systematic and ongoing examination of evidence and procedures. Conformity Assessment is how manufacturers show that their devices (including IVDs) comply with the Essential Principles. Medical device manufacturers (including IVDs) need: appropriate documentation demonstrating compliance of the device with the Essential Principles class 1 IVD and class I medical device manufacturers must make a declaration of conformity higher class medical device manufacturers need an appropriately certified quality management system higher class medical device manufacturers need either a TGA-issued Conformity Assessment certificate or Conformity Assessment documents from a comparable overseas regulator. The following contain information for manufacturers: Using assessments from comparable overseas regulators for medical devices Conformity Assessment overview Conformity Assessment overview (IVDs) Application for Conformity Assessment certificates Changing or transferring Conformity Assessment certificates Declaration of conformity templates (medical devices)\") Reduction of assessment fees for medical devices Understanding Conformity Assessment for in-vitro diagnostic medical devices (IVDs) Completing Conformity Assessment for immunohaematology reagents (IHRs)\") Other information relevant to submitting evidence to support the application: Standard orders and medical devices Defining joint replacement medical devices and ancillary medical devices In Vitro Fertilisation (IVF) solutions solutions\") Transmissible Spongiform Encephalopathies (TSE): TGA approach to minimising the risk of exposure: TGA approach to minimising the risk of exposure\") Supplying electronic instructions for use (eIFU) for medical devices for medical devices\") Supplying or manufacturing medical devices containing poisons Clinical evidence guidelines: medical devices Understanding regulation of software-based medical devices Complying with regulatory requirements for system or procedure packs Custom-made medical devices Defining joint replacement medical devices and ancillary medical devices HIV testing in Australia Classification of IVD medical devices Delays in medical device Conformity Assessment recertification Personalised medical devices (including 3D-printed devices)\") Regulatory affairs consultants Search the ARTG\") Search products cancelled from the ARTG at the sponsor's request Varying entries in the ARTG Changing the sponsor/transferring therapeutic goods Australian Register of Therapeutic Goods (ARTG) Therapeutic goods that can be legally supplied in Australia are listed in the ARTG. Search the ARTG\") Search products cancelled from the ARTG at the sponsor's request Varying entries in the ART"
+      "text": "Title: Australian Regulatory Guidelines for Medical Devices (ARGMD) URL Source: Published Time: 2025-04-07T16:47:07+10:00 Markdown Content: The Australian Regulatory Guidelines for Medical Devices (ARGMD) is an index of Guidance relating to medical devices in Australia. This includes the Essential Principles, Conformity Assessment, classification, post market, Unique Device Identification (UDI), Consent to Supply and more. Medical device inclusion Find out what's needed to import, export, and supply medical devices in Australia: Medical device inclusion process Manufacturer evidence What classification is my device? Fees and charges Global Medical Device Nomenclature (GMDN) Terms requirements\") The use of GMDN codes for IVD medical devices in Australia Meeting UDI requirements hub\") Global Medical Device Nomenclature (GMDN) Term GMDN provides regulators, manufacturers, and others with a common language to communicate and share information. A GMDN is needed to apply for ARTG inclusion. Essential Principles TheEssential Principles\") are legislative requirements. They relate to safety and performance characteristics of medical devices. These also include in vitro diagnostic (IVD) devices. We have created anEssential Principles checklist. This tool helps medical device manufacturers prove compliance with the Essential Principles. Conformity Assessment Conformity Assessment is the systematic and ongoing examination of evidence and procedures. Conformity Assessment is how manufacturers show that their devices (including IVDs) comply with the Essential Principles. Medical device manufacturers (including IVDs) need: appropriate documentation demonstrating compliance of the device with the Essential Principles class 1 IVD and class I medical device manufacturers must make a declaration of conformity higher class medical device manufacturers need an appropriately certified quality management system higher class medical device manufacturers need either a TGA-issued Conformity Assessment certificate or Conformity Assessment documents from a comparable overseas regulator. The following contain information for manufacturers: Using assessments from comparable overseas regulators for medical devices Conformity Assessment overview Conformity Assessment overview (IVDs) Application for Conformity Assessment certificates Changing or transferring Conformity Assessment certificates Declaration of conformity templates (medical devices)\") Reduction of assessment fees for medical devices Understanding Conformity Assessment for in-vitro diagnostic medical devices (IVDs) Completing Conformity Assessment for immunohaematology reagents (IHRs)\") Other information relevant to submitting evidence to support the application: Standard orders and medical devices Defining joint replacement medical devices and ancillary medical devices In Vitro Fertilisation (IVF) solutions solutions\") Transmissible Spongiform Encephalopathies (TSE): TGA approach to minimising the risk of exposure: TGA approach to minimising the risk of exposure\") Supplying electronic instructions for use (eIFU) for medical devices for medical devices\") Supplying or manufacturing medical devices containing poisons Clinical evidence guidelines: medical devices Understanding regulation of software-based medical devices Complying with regulatory requirements for system or procedure packs Custom-made medical devices Defining joint replacement medical devices and ancillary medical devices HIV testing in Australia Classification of IVD medical devices Delays in medical device Conformity Assessment recertification Personalised medical devices (including 3D-printed devices)\") Regulatory affairs consultants Search the ARTG\") Search products cancelled from the ARTG at the sponsor's request Varying entries in the ARTG Changing the sponsor/transferring therapeutic goods Australian Register of Therapeutic Goods (ARTG) Therapeutic goods that can be legally supplied in Australia are listed in the ARTG. Search t"
     },
     "date_note": "TGA 페이지 표기 기준(Last updated / Published Time)",
     "collection_route": "jina",
@@ -7855,7 +7894,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7892,7 +7931,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7929,7 +7968,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -7966,7 +8005,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -8003,7 +8042,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "date_note": "상시 참고문서 — 제목 기재 개정 연도 2021 (발행일 아님)",
     "revision_year": 2021,
     "summary_source": {
@@ -8040,7 +8079,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "date_note": "PDF 링크에 발행일·개정 연도 표기 없음 — 상시 참고문서",
     "summary_source": {
       "type": "official_document_excerpt",
@@ -8076,7 +8115,7 @@
       "present_text": "변경된 내용 없음",
       "diff_html": "<div class=\"diff-omit\">변경된 문단이 없습니다. 동일한 원문은 생략했습니다.</div>"
     },
-    "collected_date": "2026-12-14",
+    "collected_date": "2026-12-15",
     "date_note": "PDF 링크에 발행일·개정 연도 표기 없음 — 상시 참고문서",
     "summary_source": {
       "type": "official_document_excerpt",
