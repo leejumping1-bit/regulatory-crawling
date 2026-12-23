@@ -1,0 +1,125 @@
+Medical Devices      
+Medical Device Coordination Group Document                           MDCG  2026-8
+   
+Page 1 of 4 
+ 
+ 
+ 
+ 
+ 
+ 
+MDCG  2026-8 
+Position paper on how to handle device registrations in 
+Eudamed where functionalities are not yet available   
+            
+ 
+ 
+ December 2026 
+ 
+ 
+ 
+ 
+ 
+This document has been endorsed by the Medical Device Coordination Group (MDCG) 
+established by Article 103 of Regulation (EU) 2017/745. The MDCG is composed of 
+representatives of all Member States and it is chaired by a representative of the 
+European Commission. 
+The document is not a European Commission document and it cannot be regarded as 
+reflecting the official position of the European Commission. Any views expressed in 
+this document are not legally binding and only the Court of Justice of the European 
+Union can give binding interpretations of Union law. 
+ 
+ 
+ 
+Medical Devices      
+Medical Device Coordination Group Document                           MDCG  2026-8
+   
+Page 2 of 4 
+ 
+Mergers and acquisitions 
+Background: 
+With the mandatory use of EUDAMED, it is essential that manufacturers are able to provide 
+accurate data relating to their legal entity and to their devices.  
+Currently, in case of mergers or acquisitions, EUDAMED does not provide the necessary 
+functionality for indicating in the UDI/Device module the transfer of devices, or systems and 
+procedure packs, from one manufacturer or producer to another keeping the same Basic UDI-
+DI and UDI-DI. 
+Mergers or acquisition that involve a transfer of devices or systems and procedure pack without 
+keeping their Basic UDI-DI and UDI-DIs, meaning that new Basic UDIs and UDI-DIs are 
+assigned, are not affected by the missing functionality. The acquiring manufacturer/producer 
+needs to record their devices or systems and procedure packs with their new Basic UDI and 
+UDI-DI assigned like any other device or system and procedure pack.  
+ 
+Current situation in EUDAMED: 
+Eudamed currently offers the functionality to record merges or acquisitions at the level of the 
+economic operators. This is performed in the Actor module, where a link between the two 
+economic operators is established. This includes the type of relation they have (acquirer or 
+acquiree), as well as information on the type of merger or acquisition (partial or full).  
+Planned functionality in the UDI/Device module will enable the transfer of devices, systems, 
+and procedure packs, including their Basic UDI-DIs and UDI-DIs. This ensures that existing 
+unique identifiers in EUDAMED are preserved for the acquiring manufacturer or producer.  
+This functionality is currently being developed, with an expected delivery in Q2 2027.   
+ 
+Timeline for implementation in EUDAMED: 
+It is recommended therefore, that for this interim period, manufacturers or producers record 
+in EUDAMED’s Actor module any merger or acquisition that may arise, when they arise.  
+When a merger or acquisition involves devices, systems or procedure packs which imply the 
+transfer of the Basic UDI-DI and UDI-DIs, the corresponding data in Eudamed should be 
+updated (via a transfer action) in the UDI/Device module no later than 6 months from the 
+date when the relevant functionality is available in EUDAMED1.  
+ 
+ 
+1 This exception is only applicable in case the placing on the market of the acquired devices/systems/procedure 
+packs takes place during the period before the availability in EUDAMED of the functionality. 
+Medical Devices      
+Medical Device Coordination Group Document                           MDCG  2026-8
+   
+Page 3 of 4 
+ 
+ 
+NOTE: The discard functionality should not be used in the context of mergers and acquisitions. 
+Notified Body certificates concerning devices or systems and procedure packs related to 
+Mergers or acquisition referencing Basic UDI-DI(s) that are not in EUDAMED due to the above 
+reason, should be registered as soon as possible after the referenced Basic UDI-DI(s) are 
+in EUDAMED.  
+ 
+UDI triggers  
+Some data fields for registered devices, systems or procedure packs are currently non-
+editable, even though they should be. This specifically applies to fields for data which should 
+not trigger the assignment of a new (Basic) UDI-DI, if changed. This includes e.g. the field 
+determining whether a device is a class IIb implantable Well-Established Technology (WET). 
+This may result in manufacturers experiencing difficulties ensuring that their device data is 
+accurate/correct.  
+During 2027 changes will be made to EUDAMED to enable the editing of some fields in the 
+UDI/Device module. 
+Until this functionality is available, the manufacturer or producer can request the Commission 
+to perform such changes via a “database intervention”. Requests will be assessed and 
+performed whenever acceptable and possible, normally within one month from the date of 
+the request by the user. 
+NOTE: The discard functionality should not be used for updates, but only for corrections. 
+ 
+Spectacles 
+Spectacle devices are considered as “highly individualised devices” for which a Master UDI-
+DI is to be assigned instead of a UDI-DI, as described in guidance document MDCG 2025-82. 
+These devices have special registration rules in EUDAMED. This applies to the following 
+special device types: “Spectacle frames”, “Standard spectacle lenses”, “Made-to-order 
+spectacle lenses” or “Ready-to-wear reading spectacles”.  
+A transition period for Master UDI-DI assignment and registration in EUDAMED is specified in 
+the Position paper MDCG 2025-73.  
+ 
+ 
+2 Guidance on the implementation of the Master UDI-DI solution for spectacle frames, spectacle lenses and 
+ready-to-wear reading spectacles 
+3 Timelines of the implementation of ‘Master UDI-DI’ to contact lenses and spectacle frames, spectacle lenses 
+and ready-to-wear reading spectacles 
+Medical Devices      
+Medical Device Coordination Group Document                           MDCG  2026-8
+   
+Page 4 of 4 
+ 
+ 
+The functionality allowing registration of spectacles with Master UDI-DI is not yet available in 
+EUDAMED. Until this functionality is available, no spectacles must be registered in 
+EUDAMED.  
+Spectacles must be registered as regulation devices in EUDAMED, only with a Master UDI-DI 
+(never with a UDI-DI). They should never be registered as legacy devices.
