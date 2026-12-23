@@ -1,1 +1,9 @@
-{"status": "error", "checked_at": "2026-12-23T04:16:46.257432+00:00", "sources": {"p0002": "error", "documents_rss": "error", "news_rss": "error"}}
+{
+  "status": "error",
+  "checked_at": "2026-12-23T07:16:41.531780+00:00",
+  "sources": {
+    "p0002": "error",
+    "documents_rss": "error",
+    "news_rss": "error"
+  }
+}
